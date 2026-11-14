@@ -238,7 +238,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li>你按外部编号识别时的编号（例如 TMDB、IMDb、TVDB 编号），以及资料和片名的语言；</li>
 <li>海报、剧照等图片的请求，图片也经由这项服务取回。</li>
 </ul>
-<p>App 不会发送你的影片文件。服务分两个区：中国大陆（<code>www.nsurator.com.cn</code>）和美国（<code>meta-us.nsurator.com</code>）。在支持的设备上，App 用 Apple 的 App Attest 证明请求来自正版 Nsuve，换取一个 24 小时有效的访问令牌；这个过程不带你的 Apple 账户信息。</p>
+<p>App 不会发送你的影片文件。服务分两个区：中国大陆（<code>www.nsurator.com.cn</code>）和美国（<code>meta-us.nsurator.com</code>）。在支持的设备上，App 用 Apple 的 App Attest 证明请求来自正版 Nsuve，换取一个 24 小时有效的访问令牌；这个过程不带你的 Apple 账户信息。为了防止滥用和限流，服务会按这台设备上 Nsuve 的证明密钥编号（经过单向处理）记录请求次数，最长保存约 9 天，不和你的身份或问题报告对上。</p>
 <p>服务不记录完整的请求地址、片名、令牌或原始 IP 地址，资料和图片的访问日志是关闭的，只记录错误；为了限流，服务在处理请求时会短暂用到你的 IP 地址。资料来自 TMDB 和 Bangumi 番组计划：服务用自己的连接向它们查询（大陆区经由 Nsurator 在 Cloudflare 上的出口），它们看不到你的设备和 IP 地址。</p>
 <p>iPhone、iPad 第一次联网认片前会先征得你的同意。要关掉联网识别：iPhone、iPad 上在「管理 → 影视资料」关掉「联网识别」；Mac 上把文件夹的资料来源设为「只用本地」。</p>
 <h3>你自己的 TMDB 密钥（选填）</h3>
@@ -252,7 +252,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>报告正文、设备与版本文字、开发者回复、附件名和附件内容都在服务端加密保存（AES-256-GCM）。附件 180 天后自动删除；报告文字、处理状态和开发者回复会保留，供你在「已反馈的问题」里查看。服务不记录请求正文、请求号、查询参数或原始 IP 地址；为了限流，会短暂用到 IP 地址。</p>
 <p>你打开「已反馈的问题」或「消息」时，以及每天最多一次的自动检查中，App 只带着报告的请求号去查询进度和回复。「已反馈的问题」列表经你自己的 iCloud 在你的 Mac 之间同步，见<a href="#zh-icloud">第 7 节</a>。</p>
 <h3>iPhone、iPad</h3>
-<p>报告通过「邮件」发到 support@nsurator.com，附件里有诊断信息和本机播放日志，同样可能包含私密空间里的名称。邮件由你的邮件服务商和我们的邮箱服务商传递和保存。</p>
+<p>报告通过「邮件」发到 support@nsurator.com，我们会收到你的发件地址，以及你在「邮件」里设的发件人名字。附件里有诊断信息和本机播放日志：播放日志记着最近打开了哪些视频、来自哪个媒体源、播了多久，同样可能包含私密空间里的名称。邮件由你的邮件服务商和我们的邮箱服务商传递和保存。</p>
 <h3>用途</h3>
 <p>报告只用来查找和修复你报告的问题，不会公开。想删除服务器上的某份报告，请写信给我们并附上报告编号。</p>
 </section>
@@ -382,7 +382,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li>an external ID when you identify a title by one (such as a TMDB, IMDb or TVDB ID), and the languages you want the information and titles in;</li>
 <li>requests for posters, stills and other images, which are also fetched through the service.</li>
 </ul>
-<p>The app never sends your video files. The service runs in two regions: mainland China (<code>www.nsurator.com.cn</code>) and the United States (<code>meta-us.nsurator.com</code>). On devices that support it, the app uses Apple's App Attest to prove that requests come from a genuine copy of Nsuve, and receives an access token valid for 24 hours; this does not involve your Apple Account details.</p>
+<p>The app never sends your video files. The service runs in two regions: mainland China (<code>www.nsurator.com.cn</code>) and the United States (<code>meta-us.nsurator.com</code>). On devices that support it, the app uses Apple's App Attest to prove that requests come from a genuine copy of Nsuve, and receives an access token valid for 24 hours; this does not involve your Apple Account details. To prevent abuse and enforce rate limits, the service counts requests by a one-way processed identifier of Nsuve's attestation key on this device, keeps the count for up to about 9 days, and never links it to your identity or to a problem report.</p>
 <p>The service does not log full request URLs, titles, tokens or raw IP addresses; access logs for information and image requests are turned off, and only errors are recorded. To enforce rate limits, the service briefly uses your IP address while it handles a request. The data comes from TMDB and Bangumi: the service queries them over its own connections (in the mainland China region, through Nsurator's own outbound relay on Cloudflare), so they don't see your device or IP address.</p>
 <p>On iPhone and iPad, the app asks for your consent before its first online recognition. To turn online recognition off: on iPhone and iPad, turn off Recognize Online in Manage → Movie &amp; Show Info; on the Mac, set a folder's information source to Local only.</p>
 <h3>Your own TMDB key (optional)</h3>
@@ -396,7 +396,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>The report text, device and version details, developer replies, attachment names and attachment contents are stored encrypted on the server (AES-256-GCM). Attachments are deleted automatically after 180 days; the report text, its status and developer replies are kept so you can see them in Sent Reports. The service does not log request bodies, request IDs, query parameters or raw IP addresses; it briefly uses IP addresses to enforce rate limits.</p>
 <p>When you open Sent Reports or Notifications, and in an automatic check at most once a day, the app sends only the report's request ID to fetch its status and replies. The Sent Reports list syncs between your Macs through your own iCloud; see <a href="#en-icloud">section 7</a>.</p>
 <h3>iPhone and iPad</h3>
-<p>Reports are sent by Mail to support@nsurator.com, with diagnostics and the on-device playback log attached; these may also include names from Private Space. The email is carried and stored by your email provider and ours.</p>
+<p>Reports are sent by Mail to support@nsurator.com, so we receive your sending address and the sender name set in Mail. Diagnostics and the on-device playback log are attached: the playback log records which videos were opened recently, from which media source and for how long, and these may also include names from Private Space. The email is carried and stored by your email provider and ours.</p>
 <h3>Use</h3>
 <p>Reports are used only to find and fix the problem you reported, and are never made public. To have a report deleted from the server, email us with its report number.</p>
 </section>
