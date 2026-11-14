@@ -502,7 +502,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="oss-s2" data-s="s2">
 <h2>Mac · 播放核心</h2>
-<p>从 2026 年 10 月 9 日起，Mac 版的 FFmpeg、libbluray、libudfread 与 dav1d 打包在一个动态框架 <code>NsuratorPlayerCoreFFmpegRuntime.framework</code> 里（构建 2026.10.09.1），放在 <code>Nsuve.app/Contents/Frameworks</code> 中，由 App 和它的解码辅助进程加载，不再静态链接进 App 本身。硬件解码走系统的 VideoToolbox，不在此列。</p>
+<p>从 2026 年 10 月 9 日起，Mac 版的 FFmpeg、libbluray、libudfread 与 dav1d 打包在一个动态框架 <code>NsuratorPlayerCoreFFmpegRuntime.framework</code> 里（现在用的构建是 2026.11.12.1），放在 <code>Nsuve.app/Contents/Frameworks</code> 中，由 App 和它的解码辅助进程加载，不再静态链接进 App 本身。硬件解码走系统的 VideoToolbox，不在此列。</p>
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>组件</th><th>许可</th><th>用途</th></tr></thead>
 <tbody>
@@ -565,7 +565,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="oss-s6" data-s="s6">
 <h2>iPhone 与 iPad · 播放组件</h2>
-<p>iPhone、iPad 版把 FFmpeg、libbluray（含 libudfread）与 dav1d 链接成一个动态框架 <code>NsuratorPlayerCoreFFmpegRuntime.framework</code>（运行时 2026.10.10.1），LGPL 程序库因此留在 App 主程序之外。使用的源码包与 Mac 版相同。</p>
+<p>iPhone、iPad 版把 FFmpeg、libbluray（含 libudfread）与 dav1d 链接成一个动态框架 <code>NsuratorPlayerCoreFFmpegRuntime.framework</code>（运行时 2026.11.09.1），LGPL 程序库因此留在 App 主程序之外。使用的源码包与 Mac 版相同。</p>
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>组件</th><th>许可</th><th>用途</th></tr></thead>
 <tbody>
@@ -615,13 +615,13 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>平台</th><th>内容</th><th>Release</th></tr></thead>
 <tbody>
-<tr><td>Mac</td><td>播放核心的运行时框架（2026.10.09.1）</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.10.09.1">macos-ffmpeg-artifact-2026.10.09.1</a></td></tr>
+<tr><td>Mac</td><td>播放核心的运行时框架（2026.11.12.1）</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.11.12.1">macos-ffmpeg-artifact-2026.11.12.1</a></td></tr>
 <tr><td>Mac</td><td>附带的 ffmpeg / ffprobe</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1">macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1</a></td></tr>
-<tr><td>iPhone、iPad</td><td>播放组件的运行时框架（2026.10.10.1）</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-ffmpeg-runtime-2026.10.10.1-80fcefa1">ios-ffmpeg-runtime-2026.10.10.1-80fcefa1</a></td></tr>
+<tr><td>iPhone、iPad</td><td>播放组件的运行时框架（2026.11.09.1）</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2">ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2</a></td></tr>
 <tr><td>iPhone、iPad</td><td>AMSMB2 与 libsmb2</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6">ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6</a></td></tr>
 </tbody>
 </table></div></div>
-<p>更早的 Mac 构建把播放核心静态链接在 App 里，它们对应的是 <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.09.24.1">macos-ffmpeg-artifact-2026.09.24.1</a>。全部 Release 见 <a href="https://github.com/imranulhSH/lgpl-sources/releases">lgpl-sources</a>。</p>
+<p>更早的 Mac 构建把播放核心静态链接在 App 里，它们对应的是 <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.09.24.1">macos-ffmpeg-artifact-2026.09.24.1</a>；旧版 Mac 应用在 5.9.17 (8) 之后的构建对应的是 <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.10.09.1">macos-ffmpeg-artifact-2026.10.09.1</a>。全部 Release 见 <a href="https://github.com/imranulhSH/lgpl-sources/releases">lgpl-sources</a>。</p>
 <p>Mac 上，这些程序库以动态方式链接：App 和它的解码辅助进程从 <code>Contents/Frameworks/NsuratorPlayerCoreFFmpegRuntime.framework</code> 加载它们，你可以用对应源代码构建的框架（改过或没改过都行）替换它，不需要重新链接 App；附带的 ffmpeg / ffprobe 是独立程序，可以直接换成你自己用同一份源码构建的版本。各 Release 的说明里写了怎么构建、怎么替换，以及替换后怎么重新签名。</p>
 <p>在终端里对 Mac 版附带的 ffmpeg 运行 <code>ffmpeg -version</code>，能看到 <code>libavutil license: LGPL version 2.1 or later</code>。</p>
 <p>获取源码遇到问题，请写信到 <a href="mailto:support@nsurator.com">support@nsurator.com</a>，并注明平台和 App 版本号。</p>

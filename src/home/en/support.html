@@ -502,7 +502,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="oss-s2" data-s="s2">
 <h2>Mac · Playback core</h2>
-<p>Since October 9, 2026, the Mac app has carried FFmpeg, libbluray, libudfread and dav1d in one dynamic framework, <code>NsuratorPlayerCoreFFmpegRuntime.framework</code> (build 2026.10.09.1), in <code>Nsuve.app/Contents/Frameworks</code>. The app and its decoder helper load it; it is no longer statically linked into the app. Hardware decoding uses the system's VideoToolbox, which is not listed.</p>
+<p>Since October 9, 2026, the Mac app has carried FFmpeg, libbluray, libudfread and dav1d in one dynamic framework, <code>NsuratorPlayerCoreFFmpegRuntime.framework</code> (currently build 2026.11.12.1), in <code>Nsuve.app/Contents/Frameworks</code>. The app and its decoder helper load it; it is no longer statically linked into the app. Hardware decoding uses the system's VideoToolbox, which is not listed.</p>
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>Component</th><th>License</th><th>Used for</th></tr></thead>
 <tbody>
@@ -565,7 +565,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="oss-s6" data-s="s6">
 <h2>iPhone and iPad · Playback</h2>
-<p>The iPhone and iPad app links FFmpeg, libbluray (with libudfread) and dav1d into one dynamic framework, <code>NsuratorPlayerCoreFFmpegRuntime.framework</code> (runtime 2026.10.10.1), so the LGPL libraries stay outside the app's executable. It is built from the same source archives as the Mac's.</p>
+<p>The iPhone and iPad app links FFmpeg, libbluray (with libudfread) and dav1d into one dynamic framework, <code>NsuratorPlayerCoreFFmpegRuntime.framework</code> (runtime 2026.11.09.1), so the LGPL libraries stay outside the app's executable. It is built from the same source archives as the Mac's.</p>
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>Component</th><th>License</th><th>Used for</th></tr></thead>
 <tbody>
@@ -615,13 +615,13 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>Platform</th><th>Contents</th><th>Release</th></tr></thead>
 <tbody>
-<tr><td>Mac</td><td>Playback core runtime framework (2026.10.09.1)</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.10.09.1">macos-ffmpeg-artifact-2026.10.09.1</a></td></tr>
+<tr><td>Mac</td><td>Playback core runtime framework (2026.11.12.1)</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.11.12.1">macos-ffmpeg-artifact-2026.11.12.1</a></td></tr>
 <tr><td>Mac</td><td>Bundled ffmpeg / ffprobe</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1">macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1</a></td></tr>
-<tr><td>iPhone, iPad</td><td>Playback runtime framework (2026.10.10.1)</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-ffmpeg-runtime-2026.10.10.1-80fcefa1">ios-ffmpeg-runtime-2026.10.10.1-80fcefa1</a></td></tr>
+<tr><td>iPhone, iPad</td><td>Playback runtime framework (2026.11.09.1)</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2">ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2</a></td></tr>
 <tr><td>iPhone, iPad</td><td>AMSMB2 and libsmb2</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6">ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6</a></td></tr>
 </tbody>
 </table></div></div>
-<p>Earlier Mac builds linked the playback core statically into the app; their release is <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.09.24.1">macos-ffmpeg-artifact-2026.09.24.1</a>. All releases are listed at <a href="https://github.com/imranulhSH/lgpl-sources/releases">lgpl-sources</a>.</p>
+<p>Earlier Mac builds linked the playback core statically into the app; their release is <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.09.24.1">macos-ffmpeg-artifact-2026.09.24.1</a>; builds of the earlier Mac app after 5.9.17 (8) use <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.10.09.1">macos-ffmpeg-artifact-2026.10.09.1</a>. All releases are listed at <a href="https://github.com/imranulhSH/lgpl-sources/releases">lgpl-sources</a>.</p>
 <p>On the Mac these libraries are linked dynamically: the app and its decoder helper load them from <code>Contents/Frameworks/NsuratorPlayerCoreFFmpegRuntime.framework</code>, and you can replace that framework with one built from the corresponding source, modified or not, without relinking the app. The bundled ffmpeg and ffprobe are separate programs and can be replaced directly with your own builds of the same source. Each release explains how to build, how to replace, and how to sign the app again afterwards.</p>
 <p>Running <code>ffmpeg -version</code> on the ffmpeg bundled with the Mac app shows <code>libavutil license: LGPL version 2.1 or later</code>.</p>
 <p>If you have trouble getting the source, email <a href="mailto:support@nsurator.com">support@nsurator.com</a> with the platform and app version.</p>
