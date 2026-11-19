@@ -206,7 +206,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="zh-device">
 <h2>2. 留在你设备上的资料</h2>
-<p>Nsuve 会在你的设备上保存片库信息，包括文件路径、片名及其他影视资料、人物、合集、标签、评分、收藏、笔记、观看记录与进度、缩略图、缓存、安全作用域书签和 App 设置。免费版的播放次数也只记在这台设备上。Mac 上的人脸特征与人脸底库、MetricKit 性能记录和本机日志同样只存在本机；日志只在你发送问题报告时附上最近的一段。</p>
+<p>Nsuve 会在你的设备上保存片库信息，包括文件路径、片名及其他影视资料、人物、合集、标签、评分、收藏、笔记、观看记录与进度、缩略图、缓存、安全作用域书签和 App 设置。免费版的播放次数也只记在这台设备上。Mac 上的人脸特征与人脸底库、MetricKit 性能记录和本机日志同样只存在本机；日志只在你发送问题报告时附上最近的一段。iPhone、iPad 上开着 iCloud 同步时，其中一部分也加密存在你自己的 iCloud 里，见第 7 节。</p>
 <p>你的视频文件不会上传到 Nsurator 运营的服务器。</p>
 <h3>私密空间</h3>
 <ul>
@@ -278,11 +278,11 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h2>7. iCloud 同步</h2>
 <p>同步的数据存在你自己 iCloud 账户里 Nsuve 的私有数据库中，我们读不到；Apple 按它的隐私政策处理 iCloud 数据。</p>
 <ul>
-<li><b>iPhone、iPad 的影视资料</b>：在「管理 → 影视资料」打开「在我的设备间同步」后，同步哪个文件是哪部片子、手动修正、版本合并、每台 NAS 的识别方式，以及 NAS 上的片子看到哪儿；NAS 和文件名只以哈希形式存放。海报、扫描清单、NAS 的地址和密码、你的 TMDB 密钥和「问哪边」、私密空间里的东西都不在这项同步里。点「删除 iCloud 里的识别结果」可以把它们从 iCloud 删掉，这台设备上的不受影响。NAS 等媒体源的地址和密码怎么同步，见下一条。</li>
-<li><b>iPhone、iPad 的媒体源</b>：新添加的媒体源默认经 iCloud 同步到同一个 Apple 账户下你的其他 iPhone、iPad，同步的是地址、名称、线路等设置。只想把它留在这台设备上，就在这个媒体源的「同步到其他设备」里关掉「用 iCloud 同步这个媒体源」。「密码也一起同步」默认打开：这时它的密码等登录信息存进 iCloud 钥匙串，由 Apple 端到端加密，我们读不到。SFTP 的私钥从不同步。在这项功能推出前保存的媒体源不会同步，除非你自己把它的同步打开。</li>
+<li><b>iPhone、iPad 的影视资料</b>：「管理 → 影视资料」里的「在我的设备间同步」默认打开，同步识别结果、手动修正、版本合并、每台 NAS 的识别方式、NAS 上的观看进度，以及每台 NAS 最近一次扫描的文件清单（文件夹和文件的名字、大小、时间），都加密存放，只有你的设备读得到。NAS 的地址和密码、私密空间、海报、你的 TMDB 密钥和「问哪边」不在其中。在同一页可以把它们从 iCloud 删掉，这台设备上的不动。</li>
+<li><b>iPhone、iPad 的媒体源</b>：新添加的媒体源默认经 iCloud 同步到同一个 Apple 账户下你的其他 iPhone、iPad，同步的是地址、名称、线路等设置。只想把它留在这台设备上，就在这个媒体源的「同步到其他设备」里关掉「用 iCloud 同步这个媒体源」。「密码也一起同步」默认打开：密码等登录信息加密同步，只有你的设备读得到，收到后存进各台设备自己的钥匙串。SFTP 的私钥从不同步。这项功能推出前保存的媒体源，更新后也会打开同步，你关掉过的除外。</li>
 <li><b>Mac</b>：「已反馈的问题」列表经你的 iCloud 同步，文字存在加密字段里。</li>
 </ul>
-<p>iCloud 里 Nsuve 的私有数据库不放密码、私密空间、图片、诊断、日志和截图。媒体源的密码只在这个媒体源同步、并且打开了「密码也一起同步」时，才存进 iCloud 钥匙串。</p>
+<p>iCloud 里 Nsuve 的私有数据库不放私密空间、图片、诊断、日志和截图。</p>
 </section>
 
 <section id="zh-other">
@@ -323,7 +323,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="zh-choices">
 <h2>11. 你的选择与权利</h2>
-<p>你可以在不启用任何可选联网功能的情况下使用本地影片库：关掉联网识别，不连接媒体源，不打开 iCloud 同步，不发送报告。你可以移除已配置的媒体源、撤销第三方授权、删除本地影片库数据、在 App 提供相关功能时清除历史和缓存，或在「访达」或「文件」里删除文件；iPhone、iPad 上还可以删除 iCloud 里的识别结果。要删除服务器上的问题报告，请写信并附上报告编号。</p>
+<p>你可以在不启用任何可选联网功能的情况下使用本地影片库：关掉联网识别，不连接媒体源，关掉 iCloud 同步，不发送报告。你可以移除已配置的媒体源、撤销第三方授权、删除本地影片库数据、在 App 提供相关功能时清除历史和缓存，或在「访达」或「文件」里删除文件；iPhone、iPad 上还可以删除 iCloud 里的识别结果。要删除服务器上的问题报告，请写信并附上报告编号。</p>
 <p>根据你所在地区的法律，你还可能有权请求访问、更正、删除或限制由 Nsurator 运营服务处理的数据，并了解相关处理情况。</p>
 </section>
 
@@ -350,7 +350,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="en-device">
 <h2>2. What stays on your device</h2>
-<p>Nsuve stores library information on your device, including file paths, titles and other film and TV information, people, collections, tags, ratings, favorites, notes, watch history and progress, thumbnails, caches, security-scoped bookmarks and app settings. The free version's play count is also kept only on the device. On the Mac, face features and the face library, MetricKit performance records and on-device logs also stay on the Mac; the most recent part of the log is attached only when you send a problem report.</p>
+<p>Nsuve stores library information on your device, including file paths, titles and other film and TV information, people, collections, tags, ratings, favorites, notes, watch history and progress, thumbnails, caches, security-scoped bookmarks and app settings. The free version's play count is also kept only on the device. On the Mac, face features and the face library, MetricKit performance records and on-device logs also stay on the Mac; the most recent part of the log is attached only when you send a problem report. On iPhone and iPad, while iCloud sync is on, part of it is also kept, encrypted, in your own iCloud; see section 7.</p>
 <p>Your video files are not uploaded to Nsurator-operated servers.</p>
 <h3>Private Space</h3>
 <ul>
@@ -422,11 +422,11 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h2>7. iCloud sync</h2>
 <p>Synced data is kept in Nsuve's private database in your own iCloud account, which we cannot read; Apple processes iCloud data under its own privacy policy.</p>
 <ul>
-<li><b>Movie &amp; Show Info on iPhone and iPad</b>: when you turn on Sync Across My Devices in Manage → Movie &amp; Show Info, Nsuve syncs which file is which title, your manual corrections, merged versions, how each NAS is recognized, and how far you've watched titles on a NAS; NAS and file names are stored only as hashes. Posters, scan lists, NAS addresses and passwords, your TMDB key and Ask setting, and anything in Private Space are not part of this sync. Delete Recognition Results from iCloud removes them from iCloud without touching this device. How the address and password of a NAS or other media source sync is described in the next item.</li>
-<li><b>Media sources on iPhone and iPad</b>: a media source you add syncs through iCloud by default to your other iPhones and iPads on the same Apple Account, with its address, name, routes and other settings. To keep a source on this device only, turn off Sync This Source with iCloud on that source's Sync to Other Devices page. Sync Passwords Too is on by default; while it is on, the source's password and other sign-in details are stored in iCloud Keychain, which Apple encrypts end to end and we cannot read. An SFTP private key never syncs. Sources saved before this feature existed don't sync unless you turn syncing on for them.</li>
+<li><b>Movie &amp; Show Info on iPhone and iPad</b>: Sync Across My Devices in Manage → Movie &amp; Show Info is on by default. It syncs recognition results, manual corrections, merged versions, how each NAS is recognized, watch progress for titles on a NAS, and the file list from each NAS's latest scan (folder and file names, sizes and dates), all encrypted and readable only by your devices. NAS addresses and passwords, Private Space, posters, your TMDB key and Ask setting are not included. You can delete them from iCloud on the same page without touching this device.</li>
+<li><b>Media sources on iPhone and iPad</b>: a media source you add syncs through iCloud by default to your other iPhones and iPads on the same Apple Account, with its address, name, routes and other settings. To keep a source on this device only, turn off Sync This Source with iCloud on that source's Sync to Other Devices page. Sync Passwords Too is on by default: passwords and other sign-in details sync encrypted, readable only by your devices, and each device keeps them in its own Keychain. An SFTP private key never syncs. Sources saved before this feature existed also start syncing after the update, unless you turned syncing off for them.</li>
 <li><b>Mac</b>: the Sent Reports list syncs through your iCloud, with its text in encrypted fields.</li>
 </ul>
-<p>Nothing in Nsuve's private database in iCloud includes passwords, Private Space, images, diagnostics, logs or screenshots. A media source's password goes into iCloud Keychain only when that source syncs with Sync Passwords Too turned on.</p>
+<p>Nothing in Nsuve's private database in iCloud includes Private Space, images, diagnostics, logs or screenshots.</p>
 </section>
 
 <section id="en-other">
@@ -467,7 +467,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="en-choices">
 <h2>11. Your choices and rights</h2>
-<p>You can use the local library without enabling any optional online feature: turn off online recognition, connect no sources, leave iCloud sync off and send no reports. You may remove a configured source, revoke third-party authorization, delete local library data, clear history and caches in the app where available, or delete files in Finder or Files; on iPhone and iPad you can also delete the recognition results stored in iCloud. To have a problem report deleted from the server, email us with its report number.</p>
+<p>You can use the local library without enabling any optional online feature: turn off online recognition, connect no sources, turn off iCloud sync and send no reports. You may remove a configured source, revoke third-party authorization, delete local library data, clear history and caches in the app where available, or delete files in Finder or Files; on iPhone and iPad you can also delete the recognition results stored in iCloud. To have a problem report deleted from the server, email us with its report number.</p>
 <p>Depending on where you live, you may have rights to request access, correction, deletion, restriction, or information about data processed by Nsurator-operated services.</p>
 </section>
 
