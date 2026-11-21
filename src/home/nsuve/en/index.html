@@ -134,7 +134,7 @@ html[data-layout=desktop] body{background:#1B1714}
 .wp-site .wp-prog{position:fixed;left:0;right:0;top:0;width:auto}
 .wp-site .wp-links a,.wp-site .wp-lg,.wp-site .wp-mark{text-decoration:none}
 /* the Nsuve corner mark: hidden until the hero wordmark has shrunk into it (see the shrink script) */
-.wp-site .wp-mark{width:110px;visibility:hidden}
+.wp-site .wp-mark{width:107px;visibility:hidden}
 .wp-site .wp-mark.wps-on{visibility:visible}
 .wp-site .wph-wordmark{transform-origin:0 0}
 .wp-site .wp-lg{color:#645C50}
@@ -201,7 +201,7 @@ html[lang=en] .wp-eb{text-transform:uppercase}
 @keyframes wph-word{from{opacity:0;transform:translateY(30px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -12% 0)}}
 
 /* ---- left column: the Nsuve wordmark leads ---- */
-.wph-wordmark{position:absolute;left:58px;top:140px;height:132px;width:426.7px;display:block;z-index:20;animation:wph-rise .8s cubic-bezier(.2,.8,.2,1) .18s backwards}
+.wph-wordmark{position:absolute;left:58px;top:140px;height:132px;width:414.8px;display:block;z-index:20;animation:wph-rise .8s cubic-bezier(.2,.8,.2,1) .18s backwards}
 .wph-copy{position:absolute;left:64px;top:560px;width:520px;z-index:20}
 .wph-sub{margin:0;font-size:16px;line-height:1.75;font-weight:500;color:#474238;animation:wph-rise .65s cubic-bezier(.2,.9,.25,1) .95s backwards}
 .wph-cta{margin-top:24px;display:flex;align-items:center;gap:18px}
@@ -1032,7 +1032,7 @@ html[data-layout=phone] body{background:#F5EAD8}
 .wm-root button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .wm-head{position:sticky;top:0;z-index:60;height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;background:rgba(245,234,216,.84);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);transition:background .3s}
 .wm-head[data-tone=dark]{background:rgba(27,23,20,.8)}
-.wm-mark{position:relative;display:block;width:84px;height:26px;margin-right:auto;visibility:hidden}
+.wm-mark{position:relative;display:block;width:82px;height:26px;margin-right:auto;visibility:hidden}
 .wm-mark.wps-on{visibility:visible}
 .wm-mark img{position:absolute;left:0;top:0;height:26px;width:auto;max-width:none;transition:opacity .3s}
 .wm-mark .wm-mark-cream{opacity:0}
@@ -1075,7 +1075,7 @@ html[lang=en] .wm-eb{text-transform:uppercase}
 .wm-links{display:none}
 @media (min-width:700px){
   .wm-head{height:calc(64px + env(safe-area-inset-top,0px));padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px));gap:14px}
-  .wm-mark{width:98px;height:30px}
+  .wm-mark{width:95px;height:30px}
   .wm-sec{padding:88px max(40px,env(safe-area-inset-right,0px)) 88px max(40px,env(safe-area-inset-left,0px));scroll-margin-top:64px}
   .wm-wrap{max-width:920px}
   .wm-eb{font-size:14px}
@@ -1097,7 +1097,7 @@ html[lang=en] .wm-eb{text-transform:uppercase}
 /* ===== phone hero ===== */
 .wm-hero{padding-top:30px;padding-bottom:0}
 .wm-hero .wm-hero-paper{display:none}
-.wm-hero .wm-hero-mark{display:block;width:200px;height:auto;margin-left:-4px}
+.wm-hero .wm-hero-mark{display:block;width:194.5px;height:auto;margin-left:-4px}
 .wm-hero .wm-hero-h{margin:28px 0 0;font:400 clamp(38px,11vw,72px)/1.12 Caprasimo,'PingFang SC','Noto Sans SC',sans-serif;letter-spacing:-.005em;color:#201E1D}
 .wm-hero .wm-hero-l1,.wm-hero .wm-hero-l2{display:block;white-space:nowrap}
 .wm-hero .wm-hero-l2{position:relative;width:max-content;margin-top:.24em}
@@ -1154,7 +1154,7 @@ html[lang=en] .wm-eb{text-transform:uppercase}
 /* ---- tablet, tall (700–939): the same stack, larger; sub-copy and badge share a row; rows run edge to edge ---- */
 @media (min-width:700px){
   .wm-hero{padding-top:44px}
-  .wm-hero .wm-hero-mark{width:232px}
+  .wm-hero .wm-hero-mark{width:225.6px}
   .wm-hero .wm-hero-h{margin-top:34px;font-size:clamp(72px,11.6vw,100px)}
   .wm-hero .wm-hero-strip{left:calc(-1 * max(40px,(100vw - 920px) / 2))}
   .wm-hero .wm-hero-below{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:48px;align-items:start;margin-top:40px}
@@ -1177,7 +1177,7 @@ html[lang=en] .wm-eb{text-transform:uppercase}
   .wm-hero{display:grid;grid-template-columns:56% 44%;min-height:640px;min-height:clamp(560px,calc(100svh - 64px),800px);padding:0}
   .wm-hero .wm-hero-paper{display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
   .wm-hero .wm-wrap{position:relative;align-self:center;max-width:none;width:100%;margin:0;padding:30px 36px 62px max(48px,env(safe-area-inset-left,0px))}
-  .wm-hero .wm-hero-mark{width:216px}
+  .wm-hero .wm-hero-mark{width:210px}
   .wm-hero .wm-hero-h{margin-top:28px;font-size:clamp(56px,min(6.3vw,9.4vh),76px)}
   .wm-hero .wm-hero-strip{left:calc(-1 * max(48px,env(safe-area-inset-left,0px)))}
   .wm-hero .wm-hero-below{display:block;margin-top:28px}
@@ -2834,7 +2834,7 @@ html[data-layout=phone] body{background:#EEE7DB}
 <section class="wm-sec wm-light wm-hero" data-key="hero" data-tone="light">
   <svg class="wm-hero-paper" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><path d="M-40.7 667.1L-28.4 667.3L-17.7 667.3L-8.5 666.1L5.8 666.6L15.8 667.3L26 666.2L37.8 662.4L49.5 660.2L57.4 659L73.1 661.4L79.7 659.3L90.6 657.3L104.8 659.7L111.1 656.5L124.9 659.6L139.4 662.4L152.7 660.6L166.4 658.7L178.8 656.5L191.5 658.8L199.1 662.4L214.6 662.2L222.3 659.9L231.8 660.3L247.3 659.1L254.8 660.1L259.2 660.9L260.7 730.9L-39.2 737.1Z" fill="#F9F4ED"/><path d="M-40.7 667.1L-28.4 668.7L-17.7 668.1L-8.5 666.9L5.8 667L15.8 669L26 668.6L37.8 664.4L49.5 663.4L57.5 662.3L73.2 664.3L79.8 663.3L90.7 661.3L104.8 661.4L111.1 658L125 661.1L139.4 663L152.7 661.4L166.5 660.9L178.8 658.8L191.6 661.2L199.2 665L214.7 666.5L222.3 663.6L231.9 664L247.4 662L254.8 661.2L259.2 660.9L260.7 730.9L-39.2 737.1Z" fill="#C67139"/><path d="M220.6 667.5L232.7 667.8L240 666.5L254.6 666.1L262.6 665.1L274.4 666.6L284.8 670.2L300.1 667.9L307.6 665.7L316.4 667.7L325.3 669.7L337.5 671.1L346.6 671.1L359.5 671.1L375.1 669L385.9 667.2L397.6 667.5L411.5 668.1L420.5 668.9L433 665.2L442.4 661.9L457.5 661.8L466.2 663.5L477.2 666.6L483.3 667.5L497.1 665.7L504 666.9L520.1 668.7L536 671.9L542.5 672.5L541.4 742.5L219.5 737.5Z" fill="#F9F4ED"/><path d="M220.6 667.5L232.7 668.2L240 667L254.6 667.5L262.6 667.8L274.3 669.8L284.8 672.5L300 670.6L307.6 670.1L316.4 670.4L325.2 671.9L337.5 673.2L346.6 672.6L359.5 672.5L375.1 670.8L385.9 668.4L397.6 669.6L411.5 670.9L420.4 671.7L433 667.8L442.3 666L457.4 665.8L466.2 667.1L477.1 669.7L483.3 669.3L497 667.9L504 667.7L520.1 669.1L536 672.5L542.5 672.5L541.4 742.5L219.5 737.5Z" fill="#7A8A5E"/><path d="M560 26L571.9 23.1L582.1 23.2L592.2 24.3L606.4 25.7L621.4 28.6L630.3 26.8L639.1 25.7L648.6 25.7L664.4 29.9L673.2 28.6L686.5 23.8L694 22.4L710.2 21.6L718.8 21.1L735.7 22.1L747.8 19.1L755.8 17.7L762.8 20.2L771.4 20.7L785.2 24.8L795.2 24.8L811.9 21.8L825.7 25.7L840.9 27.1L857.6 25.8L864.1 23.3L870.2 23.4L879.7 26.6L887.3 27.8L899.6 27.5L909.9 27.2L922.2 21.8L929.3 23L944.9 24.2L961.9 23.9L976.1 18.3L986.6 18.4L1001.6 21L1015.8 20.1L1023.7 20.2L1040 26L1040 740L-40 740L-40 682L-23.8 680.2L-14.8 677.8L-2.6 678.7L11 675.6L23.2 673.3L32 674.6L42.3 676.4L52.2 679.2L65.4 678L78 677.2L84 678.3L96.7 682L103.9 683.5L118.5 685.2L130 681.6L143.4 682.2L156.6 682.4L162.7 683.4L176.7 681.5L191 677.1L197.5 678.5L212.8 679.7L228.7 679.9L241.9 676.7L255.7 675.2L270.1 679L285 677.2L295.7 676.7L302.5 675.5L314.1 677.7L330.3 679.4L336.6 683L348.1 681.1L359.2 682.8L370.1 683.1L378 684L387.2 685.6L393.3 685.2L408.5 682.5L422.1 680.3L434.5 679.1L451.1 677.3L462.1 676.2L475.5 675L488.8 675.8L501.7 677.9L512.6 677.5L528.3 675.4L541.8 677.8L550.1 680.3L560 682L557.2 665.8L553.3 652.6L557.2 636L558.8 621.6L559 611.8L557.6 602.2L556.2 593.2L559.4 579.4L562.2 569.6L559.4 555.1L559.5 546.5L559.1 532.6L561 519.9L561.8 510.4L558.6 494.5L554.7 487L556.8 470.7L556.9 456.9L554.9 441.7L550.2 425.1L553.6 412.6L557.1 399.7L557 387L558 372.1L559.1 361.5L561.7 345.7L562.6 334.6L559.8 323.5L560 310.8L558.8 299.6L562 290.6L559.7 278.4L556.3 261.5L555.3 252.3L558.2 238.6L556.1 227.1L555.1 217.4L553.5 210.3L553.4 200.8L553.6 194.1L554.9 178.1L554.5 165.1L555.3 157.3L553.6 147.1L557 130.4L561.3 119.9L561.3 112.4L560.3 100.4L559.2 94.1L558.9 84L561.9 71.3L563.1 61.3L558.7 45.4L557.3 33.9Z" fill="#F9F4ED"/><path d="M560 26L571.9 26.4L582.1 26.7L592.2 27L606.4 28.3L621.4 30.7L630.3 29.6L639.1 27.1L648.6 27.2L664.4 30.5L673.2 30.4L686.5 26L694 25.3L710.2 24.5L718.8 24.7L735.7 25.2L747.8 22.3L755.8 20.2L762.8 22.3L771.4 22.4L785.2 25.7L795.2 25.3L811.9 23.8L825.7 27.1L840.9 30.5L857.6 28.7L864.1 27.5L870.2 26.8L879.7 30.1L887.3 30.2L899.6 29.6L909.9 29.4L922.2 23.9L929.3 24.9L944.9 25.8L961.9 25.4L976.1 21L986.6 21.3L1001.6 23.7L1015.8 24.2L1023.7 23.7L1040 26L1040 740L-40 740L-40 682L-23.8 680.7L-14.8 679L-2.6 681.3L11 678.7L23.2 676.4L32 677.6L42.3 679.5L52.2 682.2L65.4 680.9L78 679.9L84 680.2L96.7 683.1L103.9 684.7L118.5 686.3L130 683.7L143.4 683.6L156.6 684.5L162.7 686.6L176.7 684.9L191 680.8L197.5 681L212.8 681.7L228.7 681.5L241.9 678.7L255.7 675.8L270.1 680.3L285 679.7L295.7 679.3L302.5 678.9L314.1 681L330.3 683.5L336.6 686.5L348.1 683.8L359.2 684.2L370.1 685.4L378 685.7L387.2 686.4L393.3 687.1L408.5 684.6L422.1 681.7L434.5 681.7L451.1 681.4L462.1 679.7L475.5 677.7L488.8 678.6L501.7 679.8L512.6 678.6L528.3 676.9L541.8 679.8L550.1 681.8L560 682L558.2 665.8L555 652.6L557.6 636L560.3 621.6L561.5 611.8L560.7 602.2L558.9 593.2L563.5 579.4L566.2 569.6L563.1 555.1L561.5 546.5L560.5 532.6L562.2 519.9L563.4 510.4L559 494.5L556 487L558.7 470.7L560.1 456.9L557.8 441.7L554.3 425.1L556.5 412.6L559.2 399.7L559.6 387L560 372.1L561 361.5L563.1 345.7L564.7 334.6L562.5 323.5L562.8 310.8L562.5 299.6L564.9 290.6L563.6 278.4L558.2 261.5L557.9 252.3L559.6 238.6L558 227.1L556.4 217.4L554.5 210.3L554.8 200.8L554.9 194.1L557.4 178.1L557.3 165.1L558.3 157.3L557.6 147.1L560.2 130.4L564.5 119.9L562.8 112.4L562.3 100.4L560.5 94.1L560.9 84L563.5 71.3L565.4 61.3L562 45.4L559.5 33.9Z" fill="#1B1714"/></svg>
   <div class="wm-wrap">
-    <img loading="lazy" decoding="async" class="wm-hero-mark wm-hero-in" src="/home-assets/brand/nsuve-ink.svg" alt="Nsuve" width="200" height="62">
+    <img loading="lazy" decoding="async" class="wm-hero-mark wm-hero-in" src="/home-assets/brand/nsuve-ink.svg" alt="Nsuve" width="195" height="62">
     <h1 class="wm-hero-h">
       <span class="wm-hero-l1 wm-hero-in" style="--wm-d:120ms">Kept well.</span>
       <span class="wm-hero-l2"><span class="wm-hero-strip" aria-hidden="true"><svg viewBox="0 0 600 100" preserveAspectRatio="none"><path d="M-20 9L-4.1 9.5L5.6 8.9L19.5 12.7L34.8 12.3L42.1 11.7L52.9 6.8L61.2 7.1L77 8.3L93.6 3.7L102 1.4L117.8 2.9L128.8 3.6L143.3 3.8L156.8 3.9L172.1 6.9L181.6 7.6L192.3 8.8L209.2 7.3L218.4 10.4L233.8 8.9L247.7 8.1L262.3 7.6L274.5 11.3L286.1 10.3L296.9 7.9L306.4 5.1L320.6 6.2L326.7 6.7L341.8 4.7L353.7 0.4L364 2.1L376.5 3.3L393 4.1L405.2 4.4L417 7.9L429.2 13.1L435.7 11.6L448.9 8.4L456.1 9.4L469 11.1L475.1 13.4L484 9.4L497.2 6.6L506.7 5.5L516.3 4.9L532.2 6.1L546.1 3L554.2 3.1L569.6 5.7L586 9L588.2 24.1L588.8 37.2L589.5 52.1L589 62.5L588 79.1L586 91L572.2 93.9L560.5 96L547.2 99.1L533.3 94.2L523.6 92L514 94.1L505.9 94.4L489.3 91.7L477.9 88.4L464.7 86.8L457.5 88.5L445.6 92.5L431.5 88.9L421 89.1L408.8 93.3L395 95.6L386.4 97.3L372 94.5L360.7 97.7L352.9 101.2L336.1 97.9L324.2 93L316.9 93.6L308.1 93.8L302 95.2L290 94.8L273.1 87.8L265.4 87.8L254 92L240.2 90.9L228.2 89.8L213.7 89.5L204.7 92.9L188.4 95L175.4 92.6L166.5 92L156.3 96.8L146.6 97.2L136.4 97.3L128.3 96.5L112.6 95.8L101.4 96.7L93.6 97.2L78.6 92.4L69.2 93.7L57.8 93.6L47.2 93L38 89.7L30.5 88L23.7 87.4L9.3 89.9L-2.8 91.5L-12.9 91.9L-20 91Z" fill="#F9F4ED"/><path d="M-20 9L-4.1 10.8L5.6 9.9L19.5 13.9L34.8 13L42.1 13.2L52.9 9.6L61.2 9.5L77 11.7L93.6 6.6L102 4L117.8 6.2L128.8 6L143.3 4.7L156.8 4.7L172.1 8.2L181.6 9.3L192.3 10.5L209.2 10.1L218.4 12.9L233.8 12.8L247.7 10.6L262.3 10.3L274.5 12.3L286.1 11.6L296.9 9.4L306.4 5.9L320.6 7.9L326.7 9.3L341.8 7.1L353.7 3.9L364 5.3L376.5 7.6L393 6.6L405.2 7L417 10.1L429.2 13.6L435.7 12.5L448.9 10.2L456.1 10.7L469 13.4L475.1 15L484 12.9L497.2 10.4L506.7 9.3L516.3 8.2L532.2 9.4L546.1 4.9L554.2 4.8L569.6 7.6L586 9L586.8 24.1L585.9 37.2L586.3 52.1L584.8 62.5L584.1 79.1L586 91L572.2 91.9L560.5 95.1L547.2 96.4L533.3 92L523.6 89.4L514 90.4L505.9 90.7L489.3 88.3L477.9 85.3L464.7 85.5L457.5 86.9L445.6 90.6L431.5 88.5L421 88L408.8 90.7L395 92.9L386.4 93.6L372 91.6L360.7 95.1L352.9 97.2L336.1 95.5L324.2 91.7L316.9 92.8L308.1 92.2L302 93.9L290 92.7L273.1 85.8L265.4 85.9L254 89.8L240.2 88.3L228.2 86.6L213.7 86.9L204.7 90.4L188.4 92.2L175.4 91.3L166.5 90.7L156.3 95.4L146.6 96L136.4 95.7L128.3 93.7L112.6 93.6L101.4 94.2L93.6 94.1L78.6 89.7L69.2 89.7L57.8 90.2L47.2 90.6L38 87.7L30.5 86.1L23.7 86.6L9.3 88L-2.8 90.1L-12.9 90.5L-20 91Z" fill="#D9523F"/></svg></span><span class="wm-hero-k wm-hero-in" style="--wm-d:320ms">Plays anything.</span></span>
@@ -3350,7 +3350,7 @@ html[data-layout=phone] body{background:#EEE7DB}
     <p class="wm-end-soon wm-rv" style="--wm-d:240ms">iPhone, iPad, Apple TV and Vision Pro versions are coming&nbsp;soon</p>
     <footer class="wm-end-foot wm-rv" style="--wm-d:120ms">
       <div class="wm-end-brand">
-        <div class="wm-end-app"><img class="wm-end-word" src="/home-assets/brand/nsuve-cream.svg" alt="Nsuve" width="94" height="29" loading="lazy" draggable="false"><span class="wm-end-by">by<img class="wm-end-co" src="/home-assets/brand/nsurator-swatch-cream.svg" alt="Nsurator" height="22" loading="lazy" draggable="false"></span></div>
+        <div class="wm-end-app"><img class="wm-end-word" src="/home-assets/brand/nsuve-cream.svg" alt="Nsuve" width="91" height="29" loading="lazy" draggable="false"><span class="wm-end-by">by<img class="wm-end-co" src="/home-assets/brand/nsurator-swatch-cream.svg" alt="Nsurator" height="22" loading="lazy" draggable="false"></span></div>
       </div>
       <nav class="wm-end-links" aria-label="Footer"><ul><li><a href="/support.html?lang=en">Support</a></li><li><a href="/privacy.html?lang=en#english">Privacy</a></li><li><a href="/support.html?lang=en&amp;doc=terms">Terms</a></li><li><a href="/guides/en/">Guides</a></li><li><a href="/support.html?lang=en&amp;doc=oss">Open source</a></li><li><a href="/credits.html?lang=en">Credits</a></li></ul></nav>
       <div class="wm-end-rule"></div>
