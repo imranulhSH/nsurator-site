@@ -268,7 +268,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li><b>Google Drive</b>：通过 Google 官方 OAuth（PKCE）登录，只申请只读的 <code>drive.readonly</code> 权限，不会上传、修改或删除云端硬盘里的文件。</li>
 <li><b>pCloud</b>：通过 pCloud 官方授权页登录，App 保存它发回的访问令牌。</li>
 <li><b>MEGA</b>：用 MEGA 官方 SDK 直接登录 MEGA。</li>
-<li><b>123 云盘、MagentaCLOUD、HiDrive、Koofr、Icedrive、kDrive</b>：通过各家的 WebDAV 接口，用你填写的账号和 WebDAV 专用密码直接连接对方的服务器，密码存在 macOS 钥匙串里。</li>
+<li><b>MagentaCLOUD、HiDrive、Koofr、kDrive</b>：通过各家的 WebDAV 接口，用你填写的账号和 WebDAV 专用密码直接连接对方的服务器，密码存在 macOS 钥匙串里。</li>
 <li><b>百度网盘</b>：如果你选择百度网盘，App 会通过浏览器使用百度官方 OAuth 流程完成授权。Nsurator 的授权中转服务（<code>www.nsurator.com.cn/oauth/baidu/</code>）会处理一次性交易标识和校验信息，并临时保存加密的授权结果，其中可能包含百度访问令牌和刷新令牌。结果仅用于交付和重试，通常不超过 24 小时；到期后会清除其中的机密令牌内容。中转服务使用的严格必要 Cookie 仅用于完成授权交易，不用于跟踪。交付到 App 的令牌保存在 macOS 钥匙串中。请参阅<a href="https://privacy.baidu.com/policy.html">《百度隐私权保护声明》</a>。</li>
 </ul>
 <p>你可以随时在服务商那边撤销对 Nsuve 的授权。</p>
@@ -412,7 +412,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li><b>Google Drive</b>: signs in through Google's official OAuth (PKCE) and requests only the read-only <code>drive.readonly</code> scope; Nsuve cannot upload, modify or delete Drive files.</li>
 <li><b>pCloud</b>: signs in on pCloud's official authorization page; the app stores the access token pCloud returns.</li>
 <li><b>MEGA</b>: signs in to MEGA directly through MEGA's official SDK.</li>
-<li><b>123 Cloud, MagentaCLOUD, HiDrive, Koofr, Icedrive and kDrive</b>: connect directly to each provider's WebDAV service with the account and the WebDAV or app password you enter, which is stored in the macOS Keychain.</li>
+<li><b>MagentaCLOUD, HiDrive, Koofr and kDrive</b>: connect directly to each provider's WebDAV service with the account and the WebDAV or app password you enter, which is stored in the macOS Keychain.</li>
 <li><b>Baidu Netdisk</b>: if you choose Baidu Netdisk, authorization takes place in your browser using Baidu's official OAuth flow. Nsurator's authorization broker (<code>www.nsurator.com.cn/oauth/baidu/</code>) processes a one-time transaction identifier and challenge and temporarily holds the encrypted authorization result, which may include Baidu access and refresh tokens. These results are normally retained only for delivery and retry, for no more than 24 hours, after which secret token payloads are cleared. The broker's strictly necessary cookie supports the authorization transaction and is not used for tracking. Delivered tokens are stored in your macOS Keychain. See <a href="https://privacy.baidu.com/policy.html">Baidu's Privacy Policy</a>.</li>
 </ul>
 <p>You can revoke Nsuve's access at any time from the provider's side.</p>
