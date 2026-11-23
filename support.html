@@ -583,7 +583,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>组件</th><th>许可</th><th>用途</th></tr></thead>
 <tbody>
-<tr><td>AMSMB2</td><td>LGPL-2.1（Swift 源文件头为 MIT）</td><td>Amir Abbas Mousavian。SMB 共享访问，以动态框架交付。我们加了访客会话、只读文件句柄和断开连接时的修正。</td></tr>
+<tr><td>AMSMB2</td><td>LGPL-2.1（Swift 源文件头为 MIT）</td><td>Amir Abbas Mousavian。SMB 共享访问，以动态框架交付。我们加了访客会话、只读文件句柄和断开连接时的修正；libsmb2 已经释放的文件句柄不再被使用，客户端释放时不再自己另发一次断开请求。</td></tr>
 <tr><td>libsmb2 2.3.0</td><td>LGPL-2.1</td><td>Ronnie Sahlberg。AMSMB2 使用的 SMB2/3 协议实现。我们加了访客会话和断开连接时的修正。</td></tr>
 <tr><td>swift-nio（提交 a931f2c）· swift-nio-ssh（提交 3ec2814）</td><td>Apache-2.0</td><td>网络事件循环与 SSH / SFTP 传输。</td></tr>
 <tr><td>swift-crypto 4.5.2</td><td>Apache-2.0</td><td>加密原语；在 Apple 平台上使用系统的 CryptoKit。</td></tr>
@@ -618,7 +618,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <tr><td>Mac</td><td>播放核心的运行时框架（2026.11.12.1）</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.11.12.1">macos-ffmpeg-artifact-2026.11.12.1</a></td></tr>
 <tr><td>Mac</td><td>附带的 ffmpeg / ffprobe</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1">macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1</a></td></tr>
 <tr><td>iPhone、iPad</td><td>播放组件的运行时框架（2026.11.09.1）</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2">ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2</a></td></tr>
-<tr><td>iPhone、iPad</td><td>AMSMB2 与 libsmb2</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6">ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6</a></td></tr>
+<tr><td>iPhone、iPad</td><td>AMSMB2 与 libsmb2</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-1.2.1-amsmb2-4.0.3-libsmb2-aff9fa6">ios-1.2.1-amsmb2-4.0.3-libsmb2-aff9fa6</a></td></tr>
 </tbody>
 </table></div></div>
 <p>更早的 Mac 构建把播放核心静态链接在 App 里，它们对应的是 <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.09.24.1">macos-ffmpeg-artifact-2026.09.24.1</a>；旧版 Mac 应用在 5.9.17 (8) 之后的构建对应的是 <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.10.09.1">macos-ffmpeg-artifact-2026.10.09.1</a>。全部 Release 见 <a href="https://github.com/imranulhSH/lgpl-sources/releases">lgpl-sources</a>。</p>

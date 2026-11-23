@@ -583,7 +583,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>Component</th><th>License</th><th>Used for</th></tr></thead>
 <tbody>
-<tr><td>AMSMB2</td><td>LGPL-2.1 (Swift file headers MIT)</td><td>Amir Abbas Mousavian. SMB share access, delivered as a dynamic framework. We added fixes for guest sessions, read-only file handles and disconnecting.</td></tr>
+<tr><td>AMSMB2</td><td>LGPL-2.1 (Swift file headers MIT)</td><td>Amir Abbas Mousavian. SMB share access, delivered as a dynamic framework. We added fixes for guest sessions, read-only file handles and disconnecting; file handles libsmb2 has already freed are never used again, and a client being released no longer sends a disconnect request of its own.</td></tr>
 <tr><td>libsmb2 2.3.0</td><td>LGPL-2.1</td><td>Ronnie Sahlberg. The SMB2/3 implementation AMSMB2 uses. We added fixes for guest sessions and disconnecting.</td></tr>
 <tr><td>swift-nio (commit a931f2c) · swift-nio-ssh (commit 3ec2814)</td><td>Apache-2.0</td><td>Networking event loop and SSH / SFTP transport.</td></tr>
 <tr><td>swift-crypto 4.5.2</td><td>Apache-2.0</td><td>Cryptographic primitives; on Apple platforms it uses the system's CryptoKit.</td></tr>
@@ -618,7 +618,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <tr><td>Mac</td><td>Playback core runtime framework (2026.11.12.1)</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.11.12.1">macos-ffmpeg-artifact-2026.11.12.1</a></td></tr>
 <tr><td>Mac</td><td>Bundled ffmpeg / ffprobe</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1">macos-media-tools-ffmpeg-8.1.2-lgpl-arm64-2026.08.10.1</a></td></tr>
 <tr><td>iPhone, iPad</td><td>Playback runtime framework (2026.11.09.1)</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2">ios-ffmpeg-runtime-2026.11.09.1-6e09d2b2</a></td></tr>
-<tr><td>iPhone, iPad</td><td>AMSMB2 and libsmb2</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6">ios-1.0.1-amsmb2-4.0.3-libsmb2-aff9fa6</a></td></tr>
+<tr><td>iPhone, iPad</td><td>AMSMB2 and libsmb2</td><td><a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/ios-1.2.1-amsmb2-4.0.3-libsmb2-aff9fa6">ios-1.2.1-amsmb2-4.0.3-libsmb2-aff9fa6</a></td></tr>
 </tbody>
 </table></div></div>
 <p>Earlier Mac builds linked the playback core statically into the app; their release is <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.09.24.1">macos-ffmpeg-artifact-2026.09.24.1</a>; builds of the earlier Mac app after 5.9.17 (8) use <a href="https://github.com/imranulhSH/lgpl-sources/releases/tag/macos-ffmpeg-artifact-2026.10.09.1">macos-ffmpeg-artifact-2026.10.09.1</a>. All releases are listed at <a href="https://github.com/imranulhSH/lgpl-sources/releases">lgpl-sources</a>.</p>
