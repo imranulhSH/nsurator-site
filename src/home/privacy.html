@@ -196,7 +196,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
   <p class="eb">法律 · 简体中文</p>
   <h1 class="t"><span class="zh-vh">隐私政策</span><span aria-hidden="true"><span class="zh-g"><svg class="zg" style="width:0.9em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 900 1000"><use href="#zg-9690"/></svg></span><span class="zh-g"><svg class="zg" style="width:0.893em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 893 1000"><use href="#zg-79c1"/></svg></span><span class="zh-g"><svg class="zg" style="width:0.921em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 921 1000"><use href="#zg-653f"/></svg></span><span class="zh-g"><svg class="zg" style="width:0.755em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 755 1000"><use href="#zg-7b56"/></svg></span></span></h1>
   <p class="lead">Nsuve 是 Nsurator 的 App。这份政策说明 Nsuve 在 Mac、iPhone、iPad 上会处理哪些数据：哪些只留在你的设备上，哪些会离开、发去哪里、保存多久。</p>
-  <ul class="meta"><li>生效日期 2026-11-09</li><li>最后更新 2026-11-23</li></ul>
+  <ul class="meta"><li>生效日期 2026-11-09</li><li>最后更新 2026-11-27</li></ul>
 </div>
 <div class="wrap"><nav class="toc" aria-label="本篇内容"><p>本篇内容</p><ol><li><a href="#zh-scope">1. 适用范围</a></li><li><a href="#zh-device">2. 留在你设备上的资料</a></li><li><a href="#zh-files">3. 文件与权限</a></li><li><a href="#zh-library">4. 认片：Nsurator 资料库与你的 TMDB 密钥</a></li><li><a href="#zh-reports">5. 问题报告</a></li><li><a href="#zh-sources">6. NAS、媒体服务器与网盘</a></li><li><a href="#zh-icloud">7. iCloud 同步</a></li><li><a href="#zh-other">8. 其他联网功能</a></li><li><a href="#zh-tracking">9. 我们不做的事，以及旧版试用</a></li><li><a href="#zh-retention">10. 保存期限与安全</a></li><li><a href="#zh-choices">11. 你的选择与权利</a></li><li><a href="#zh-contact">12. 未成年人、政策变更与联系</a></li></ol></nav><main class="doc" id="main"><section id="zh-scope">
 <h2>1. 适用范围</h2>
@@ -260,16 +260,16 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <section id="zh-sources">
 <h2>6. NAS、媒体服务器与网盘</h2>
 <p>你添加的 WebDAV、SMB（直连或已挂载）、NFS、SFTP、Emby、Jellyfin、Plex、飞牛 fnOS、群晖、威联通、Nextcloud、DLNA / UPnP 等媒体源，App 都直接连接你配置的服务器。连接设置保存在本地；在支持的情况下，密码和访问令牌存在系统钥匙串里。媒体源的运营方按它自己的隐私政策处理你的请求。</p>
-<h3>网盘登录（Mac）</h3>
-<p>网盘直连目前只在 Mac 上。除百度网盘外，登录都直接在你的 Mac 与网盘服务商之间完成，令牌和文件内容不经过 Nsurator 运营的服务器；令牌存在 macOS 钥匙串里。</p>
+<h3>网盘登录</h3>
+<p>除百度网盘外，登录都直接在你的设备与网盘服务商之间完成，令牌和文件内容不经过 Nsurator 运营的服务器；令牌存在系统钥匙串里。</p>
 <ul>
-<li><b>Microsoft OneDrive</b>：Nsuve 当前支持个人 OneDrive 账户。添加 OneDrive 时，App 通过 Microsoft 官方 OAuth 服务完成登录，只申请委托的 <code>Files.Read</code> 权限，用于列出文件夹和视频文件、读取文件名、标识及播放所需元数据，并获取短期下载地址以播放你选择的文件。App 不申请上传、编辑、移动或删除 OneDrive 文件的权限。访问令牌和刷新令牌存储在 macOS 钥匙串中；OneDrive 请求直接在你的 Mac 与 Microsoft 之间传输，Nsurator 不会把这些令牌或文件内容发送到 Nsurator 运营的服务器。移除媒体源时会删除本地保存的授权。Microsoft 会根据<a href="https://privacy.microsoft.com/privacystatement">《Microsoft 隐私声明》</a>处理登录和 OneDrive 请求。</li>
+<li><b>Microsoft OneDrive</b>：Nsuve 当前支持个人 OneDrive 账户。添加 OneDrive 时，App 通过 Microsoft 官方 OAuth 服务完成登录，只申请委托的 <code>Files.Read</code> 权限，用于列出文件夹和视频文件、读取文件名、标识及播放所需元数据，并获取短期下载地址以播放你选择的文件。App 不申请上传、编辑、移动或删除 OneDrive 文件的权限。访问令牌和刷新令牌存储在 系统钥匙串中；OneDrive 请求直接在你的设备与 Microsoft 之间传输，Nsurator 不会把这些令牌或文件内容发送到 Nsurator 运营的服务器。移除媒体源时会删除本地保存的授权。Microsoft 会根据<a href="https://privacy.microsoft.com/privacystatement">《Microsoft 隐私声明》</a>处理登录和 OneDrive 请求。</li>
 <li><b>Dropbox</b>：通过 Dropbox 官方 OAuth（PKCE）登录，只申请只读权限（账户信息、文件元数据和文件内容的读取）。</li>
 <li><b>Google Drive</b>：通过 Google 官方 OAuth（PKCE）登录，只申请只读的 <code>drive.readonly</code> 权限，不会上传、修改或删除云端硬盘里的文件。</li>
 <li><b>pCloud</b>：通过 pCloud 官方授权页登录，App 保存它发回的访问令牌。</li>
 <li><b>MEGA</b>：用 MEGA 官方 SDK 直接登录 MEGA。</li>
-<li><b>MagentaCLOUD、HiDrive、Koofr、kDrive</b>：通过各家的 WebDAV 接口，用你填写的账号和 WebDAV 专用密码直接连接对方的服务器，密码存在 macOS 钥匙串里。</li>
-<li><b>百度网盘</b>：如果你选择百度网盘，App 会通过浏览器使用百度官方 OAuth 流程完成授权。Nsurator 的授权中转服务（<code>www.nsurator.com.cn/oauth/baidu/</code>）会处理一次性交易标识和校验信息，并临时保存加密的授权结果，其中可能包含百度访问令牌和刷新令牌。结果仅用于交付和重试，通常不超过 24 小时；到期后会清除其中的机密令牌内容。中转服务使用的严格必要 Cookie 仅用于完成授权交易，不用于跟踪。交付到 App 的令牌保存在 macOS 钥匙串中。请参阅<a href="https://privacy.baidu.com/policy.html">《百度隐私权保护声明》</a>。</li>
+<li><b>MagentaCLOUD、HiDrive、Koofr、kDrive</b>：通过各家的 WebDAV 接口，用你填写的账号和 WebDAV 专用密码直接连接对方的服务器，密码存在系统钥匙串里。</li>
+<li><b>百度网盘</b>：如果你选择百度网盘，App 会通过浏览器使用百度官方 OAuth 流程完成授权。Nsurator 的授权中转服务（<code>www.nsurator.com.cn/oauth/baidu/</code>）会处理一次性交易标识和校验信息，并临时保存加密的授权结果，其中可能包含百度访问令牌和刷新令牌。结果仅用于交付和重试，通常不超过 24 小时；到期后会清除其中的机密令牌内容。中转服务使用的严格必要 Cookie 仅用于完成授权交易，不用于跟踪。交付到 App 的令牌保存在系统钥匙串中。请参阅<a href="https://privacy.baidu.com/policy.html">《百度隐私权保护声明》</a>。</li>
 </ul>
 <p>你可以随时在服务商那边撤销对 Nsuve 的授权。</p>
 </section>
@@ -340,7 +340,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
   <p class="eb">Legal · English</p>
   <h1 class="t">Privacy Policy</h1>
   <p class="lead">Nsuve is an app by Nsurator. This policy explains what data Nsuve processes on Mac, iPhone and iPad: what stays on your device, and what leaves it, where it goes and how long it is kept.</p>
-  <ul class="meta"><li>Effective November 9, 2026</li><li>Last updated November 23, 2026</li></ul>
+  <ul class="meta"><li>Effective November 9, 2026</li><li>Last updated November 27, 2026</li></ul>
 </div>
 <div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#en-scope">1. Scope</a></li><li><a href="#en-device">2. What stays on your device</a></li><li><a href="#en-files">3. Files and permissions</a></li><li><a href="#en-library">4. Recognition: Nsurator Library DB and your TMDB key</a></li><li><a href="#en-reports">5. Problem reports</a></li><li><a href="#en-sources">6. NAS, media servers and cloud drives</a></li><li><a href="#en-icloud">7. iCloud sync</a></li><li><a href="#en-other">8. Other online features</a></li><li><a href="#en-tracking">9. What we don't do, and legacy trial builds</a></li><li><a href="#en-retention">10. Retention and security</a></li><li><a href="#en-choices">11. Your choices and rights</a></li><li><a href="#en-contact">12. Children, changes and contact</a></li></ol></nav><main class="doc"><section id="en-scope">
 <h2>1. Scope</h2>
@@ -404,16 +404,16 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <section id="en-sources">
 <h2>6. NAS, media servers and cloud drives</h2>
 <p>For WebDAV, SMB (direct or mounted), NFS, SFTP, Emby, Jellyfin, Plex, fnOS, Synology, QNAP, Nextcloud, DLNA / UPnP and the other sources you add, the app connects directly to the server you configure. Connection settings are stored locally; where supported, passwords and access tokens are stored in the system Keychain. The operator of that source processes your requests under its own privacy policy.</p>
-<h3>Cloud-drive sign-in (Mac)</h3>
-<p>Direct cloud-drive connections are currently available only on the Mac. Except for Baidu Netdisk, sign-in takes place directly between your Mac and the provider, and tokens and file contents do not pass through Nsurator-operated servers; tokens are stored in the macOS Keychain.</p>
+<h3>Cloud-drive sign-in</h3>
+<p>Except for Baidu Netdisk, sign-in takes place directly between your device and the provider, and tokens and file contents do not pass through Nsurator-operated servers; tokens are stored in the system Keychain.</p>
 <ul>
-<li><b>Microsoft OneDrive</b>: Nsuve currently supports personal OneDrive accounts. If you add OneDrive, sign-in takes place through Microsoft's official OAuth service. Nsuve requests the delegated <code>Files.Read</code> permission so it can list folders and video files, read file names, identifiers and playback metadata, and obtain short-lived download addresses to stream files you choose. It does not request permission to upload, edit, move or delete OneDrive files. Access and refresh tokens are stored in the macOS Keychain, and OneDrive requests travel directly between your Mac and Microsoft; Nsurator does not send those tokens or file contents to Nsurator-operated servers. Removing the source deletes its locally stored authorization. Microsoft processes sign-in and OneDrive requests under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</li>
+<li><b>Microsoft OneDrive</b>: Nsuve currently supports personal OneDrive accounts. If you add OneDrive, sign-in takes place through Microsoft's official OAuth service. Nsuve requests the delegated <code>Files.Read</code> permission so it can list folders and video files, read file names, identifiers and playback metadata, and obtain short-lived download addresses to stream files you choose. It does not request permission to upload, edit, move or delete OneDrive files. Access and refresh tokens are stored in the system Keychain, and OneDrive requests travel directly between your device and Microsoft; Nsurator does not send those tokens or file contents to Nsurator-operated servers. Removing the source deletes its locally stored authorization. Microsoft processes sign-in and OneDrive requests under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</li>
 <li><b>Dropbox</b>: signs in through Dropbox's official OAuth (PKCE) and requests read-only access only (account info, and reading file metadata and file contents).</li>
 <li><b>Google Drive</b>: signs in through Google's official OAuth (PKCE) and requests only the read-only <code>drive.readonly</code> scope; Nsuve cannot upload, modify or delete Drive files.</li>
 <li><b>pCloud</b>: signs in on pCloud's official authorization page; the app stores the access token pCloud returns.</li>
 <li><b>MEGA</b>: signs in to MEGA directly through MEGA's official SDK.</li>
-<li><b>MagentaCLOUD, HiDrive, Koofr and kDrive</b>: connect directly to each provider's WebDAV service with the account and the WebDAV or app password you enter, which is stored in the macOS Keychain.</li>
-<li><b>Baidu Netdisk</b>: if you choose Baidu Netdisk, authorization takes place in your browser using Baidu's official OAuth flow. Nsurator's authorization broker (<code>www.nsurator.com.cn/oauth/baidu/</code>) processes a one-time transaction identifier and challenge and temporarily holds the encrypted authorization result, which may include Baidu access and refresh tokens. These results are normally retained only for delivery and retry, for no more than 24 hours, after which secret token payloads are cleared. The broker's strictly necessary cookie supports the authorization transaction and is not used for tracking. Delivered tokens are stored in your macOS Keychain. See <a href="https://privacy.baidu.com/policy.html">Baidu's Privacy Policy</a>.</li>
+<li><b>MagentaCLOUD, HiDrive, Koofr and kDrive</b>: connect directly to each provider's WebDAV service with the account and the WebDAV or app password you enter, which is stored in the system Keychain.</li>
+<li><b>Baidu Netdisk</b>: if you choose Baidu Netdisk, authorization takes place in your browser using Baidu's official OAuth flow. Nsurator's authorization broker (<code>www.nsurator.com.cn/oauth/baidu/</code>) processes a one-time transaction identifier and challenge and temporarily holds the encrypted authorization result, which may include Baidu access and refresh tokens. These results are normally retained only for delivery and retry, for no more than 24 hours, after which secret token payloads are cleared. The broker's strictly necessary cookie supports the authorization transaction and is not used for tracking. Delivered tokens are stored in the system Keychain. See <a href="https://privacy.baidu.com/policy.html">Baidu's Privacy Policy</a>.</li>
 </ul>
 <p>You can revoke Nsuve's access at any time from the provider's side.</p>
 </section>
