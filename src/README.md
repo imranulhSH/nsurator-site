@@ -14,6 +14,10 @@
   - 首页用 `build-site.js`；
   - 子页面用 `pages/build-pages.js`，内容在 `pages/content/<页>.<语言>.html`，格式见 `pages/CONTENT-SPEC.md`，截图在 `pages/shots/`，来自设计稿。
   - 改完把 `site-home/` 和 `site-pages/` 一起换进 `src/home/`。
+- 2026-11-27 生成源现状：
+  - 子页面的生成源跟线上一致。隐私政策已补到 3593af2，重新生成的 24 个子页面跟线上逐字相同。
+  - 首页的生成源比线上旧，每种语言约 210 行不同。补齐之前不要拿它重新生成首页，直接改 `src/home/nsuve/` 和根目录那份。
+  - 重新生成还要有 `web-redesign/venv`（装 fontTools 和 brotli）和 `wp-build/fonts/src/ZhiyongDatongFont.ttf`，这两样现在都缺。
 - 旧地址都保留：`support.html?lang=en&doc=terms#s2`、`#terms`、`#oss`、旧的 `#privacy`（转到隐私政策）、`#guide`（转到使用攻略）；旧攻略的地址不变，`guides/credits.html` 转到 `credits.html`。由 `tests/pages.test.cjs` 检查。
 - 下面关于 DC 导出包、`src/support.html`、`src/guides/` 和独立维护 `privacy.html` 的说明是 11-09 以前的做法，留作记录。
 ## 首页（2026-11-09 起：D 整页）
