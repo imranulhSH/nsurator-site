@@ -206,7 +206,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="zh-device">
 <h2>2. 留在你设备上的资料</h2>
-<p>Nsuve 会在你的设备上保存片库信息，包括文件路径、片名及其他影视资料、人物、合集、标签、评分、收藏、笔记、观看记录与进度、缩略图、缓存、安全作用域书签和 App 设置。免费版的播放次数也只记在这台设备上。Mac 上的人脸特征与人脸底库、MetricKit 性能记录和本机日志同样只存在本机；日志只在你发送问题报告时附上最近的一段。iPhone、iPad 上开着 iCloud 同步时，其中一部分也加密存在你自己的 iCloud 里，见第 7 节。</p>
+<p>Nsuve 会在你的设备上保存片库信息，包括文件路径、片名及其他影视资料、人物、合集、标签、评分、收藏、笔记、观看记录与进度、缩略图、缓存、安全作用域书签和 App 设置。免费版的播放次数也只记在这台设备上。Mac 上的人脸特征与人脸底库、MetricKit 性能记录和本机日志同样只存在本机；日志只在你发送问题报告时附上最近的一段。开着 iCloud 同步时，其中一部分也加密存在你自己的 iCloud 里，见第 7 节。</p>
 <p>你的视频文件不会上传到 Nsurator 运营的服务器。</p>
 <h3>私密空间</h3>
 <ul>
@@ -239,6 +239,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li>海报、剧照等图片的请求，图片也经由这项服务取回。</li>
 </ul>
 <p>App 不会发送你的影片文件。服务分两个区：中国大陆（<code>www.nsurator.com.cn</code>）和美国（<code>meta-us.nsurator.com</code>）。在支持的设备上，App 用 Apple 的 App Attest 证明请求来自正版 Nsuve，换取一个 24 小时有效的访问令牌；这个过程不带你的 Apple 账户信息。为了防止滥用和限流，服务会按这台设备上 Nsuve 的证明密钥编号（经过单向处理）记录请求次数，最长保存约 9 天，不和你的身份或问题报告对上。</p>
+<p>Mac 上用不了 App Attest 时，App 改用 App Store 签发的下载记录换取这个令牌：把下载记录、设备验证编号和 Apple 的一次性 DeviceCheck 令牌发给服务。下载记录里没有你的名字和邮箱，但有 App Store 按 Apple 账户分配的下载编号。服务只保存下载编号和设备验证编号单向处理后的值，用来限制一份下载记录能用在几台设备上，最长 30 天，不和你的身份或问题报告对上。因滥用被封的，会一直保留，并在 Apple 那边给这台设备留一个标记。</p>
 <p>服务不记录完整的请求地址、片名、令牌或原始 IP 地址，资料和图片的访问日志是关闭的，只记录错误；为了限流，服务在处理请求时会短暂用到你的 IP 地址。资料来自 TMDB 和 Bangumi 番组计划：服务用自己的连接向它们查询（大陆区经由 Nsurator 在 Cloudflare 上的出口），它们看不到你的设备和 IP 地址。</p>
 <p>iPhone、iPad 第一次联网认片前会先征得你的同意。要关掉联网识别：iPhone、iPad 上在「管理 → 影视资料」关掉「联网识别」；Mac 上把文件夹的资料来源设为「只用本地」。</p>
 <h3>你自己的 TMDB 密钥（选填）</h3>
@@ -279,6 +280,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>同步的数据存在你自己 iCloud 账户里 Nsuve 的私有数据库中，我们读不到；Apple 按它的隐私政策处理 iCloud 数据。</p>
 <ul>
 <li><b>iPhone、iPad 的影视资料</b>：「管理 → 影视资料」里的「在我的设备间同步」默认打开，同步识别结果、手动修正、版本合并、每台 NAS 的识别方式、NAS 上的观看进度，以及每台 NAS 最近一次扫描的文件清单（文件夹和文件的名字、大小、时间），都加密存放，只有你的设备读得到。NAS 的地址和密码、私密空间、海报、你的 TMDB 密钥和「问哪边」不在其中。在同一页可以把它们从 iCloud 删掉，这台设备上的不动。</li>
+<li><b>Mac 的影视资料</b>：「设置 → 影视资料」里的「在我的设备间同步」也默认打开，只同步 NAS 上的观看进度和每台 NAS 最近一次扫描的文件清单，加密存放，只有你的设备读得到。</li>
 <li><b>媒体源</b>：新添加的媒体源默认经 iCloud 同步到同一个 Apple 账户下你的其他设备，同步的是地址、名称、线路等设置。只想把它留在这台设备上，就在这个媒体源的「同步到其他设备」里关掉「用 iCloud 同步这个媒体源」。「密码也一起同步」默认打开：密码等登录信息加密同步，只有你的设备读得到，收到后存进各台设备自己的钥匙串。SFTP 的私钥从不同步。网盘的登录总是跟网盘一起同步，同样加密；不想同步，就关掉这个网盘的「同步到其他设备」。这项功能推出前保存的媒体源，更新后也会打开同步，你关掉过的除外。</li>
 <li><b>「已反馈的问题」和「消息」</b>：反馈列表和已读时间经你的 iCloud 同步，文字存在加密字段里。</li>
 </ul>
@@ -291,8 +293,8 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>配对时，iPhone 或 iPad 扫描 Mac 上显示的二维码，核对 4 位数字，再在 Mac 上点「允许」。配对以后，iPhone、iPad 通过局域网读取 Mac 共享出来的文件夹、片库目录和海报，并直接播放其中的视频；iPhone 上的「送到 Mac」会把你选的视频经局域网送进 Mac 的收件箱。设备之间用 Bonjour 互相发现，连接用固定的证书指纹校验，只在局域网里进行，不经过云端中转。私密空间里的内容不会共享。</p>
 <h3>投送</h3>
 <p>当你选择 AirPlay、Chromecast、DLNA、Roku 或其他受支持的接收设备时（Mac；iPhone、iPad 上是 AirPlay），所选的媒体数据、媒体资料和播放控制消息会通过你的网络发送到你选的设备。播放期间可能使用临时的本地服务器地址或内存中的访问令牌，会话结束后失效。</p>
-<h3>人物识别模型下载（Mac）</h3>
-<p>第一次打开人物识别时，App 会从 Hugging Face 和 GitHub 下载两个模型文件。这些提供方会按各自的政策收到普通的网络请求信息，例如 IP 地址和请求元数据。识别在本机完成，画面和人脸特征不离开这台 Mac。</p>
+<h3>人物识别（Mac）</h3>
+<p>识别在本机完成，画面和人脸特征不离开这台 Mac。识别用的两个模型文件由你自己导入，App 不会联网下载。</p>
 <h3>AI 工具（Mac）</h3>
 <p>AI 连接默认关闭，内置服务只在本机回环地址上。你连接第三方 AI 或自动化工具后，只有你授权的资料和操作会提供给它，私密空间永远不在其中。Nsuve 不会自动把片库数据库上传到任何 AI 服务；但你连接的工具可能把它拿到的结果发给它自己的远端模型，这部分由该工具的提供方按其政策处理。</p>
 <h3>公告</h3>
@@ -352,7 +354,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="en-device">
 <h2>2. What stays on your device</h2>
-<p>Nsuve stores library information on your device, including file paths, titles and other film and TV information, people, collections, tags, ratings, favorites, notes, watch history and progress, thumbnails, caches, security-scoped bookmarks and app settings. The free version's play count is also kept only on the device. On the Mac, face features and the face library, MetricKit performance records and on-device logs also stay on the Mac; the most recent part of the log is attached only when you send a problem report. On iPhone and iPad, while iCloud sync is on, part of it is also kept, encrypted, in your own iCloud; see section 7.</p>
+<p>Nsuve stores library information on your device, including file paths, titles and other film and TV information, people, collections, tags, ratings, favorites, notes, watch history and progress, thumbnails, caches, security-scoped bookmarks and app settings. The free version's play count is also kept only on the device. On the Mac, face features and the face library, MetricKit performance records and on-device logs also stay on the Mac; the most recent part of the log is attached only when you send a problem report. While iCloud sync is on, part of it is also kept, encrypted, in your own iCloud; see section 7.</p>
 <p>Your video files are not uploaded to Nsurator-operated servers.</p>
 <h3>Private Space</h3>
 <ul>
@@ -385,6 +387,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li>requests for posters, stills and other images, which are also fetched through the service.</li>
 </ul>
 <p>The app never sends your video files. The service runs in two regions: mainland China (<code>www.nsurator.com.cn</code>) and the United States (<code>meta-us.nsurator.com</code>). On devices that support it, the app uses Apple's App Attest to prove that requests come from a genuine copy of Nsuve, and receives an access token valid for 24 hours; this does not involve your Apple Account details. To prevent abuse and enforce rate limits, the service counts requests by a one-way processed identifier of Nsuve's attestation key on this device, keeps the count for up to about 9 days, and never links it to your identity or to a problem report.</p>
+<p>On a Mac where App Attest isn't available, the app gets this token with the download record signed by the App Store instead: it sends the service the download record, the device verification ID and a one-time DeviceCheck token from Apple. The download record holds no name or email address, but it does carry a download ID the App Store assigns per Apple Account. The service keeps only one-way processed values of the download ID and the device verification ID, to limit how many devices one download record can be used on, for up to 30 days, and never links them to your identity or to a problem report. For those blocked for abuse, the values are kept, and a flag is set for the device with Apple.</p>
 <p>The service does not log full request URLs, titles, tokens or raw IP addresses; access logs for information and image requests are turned off, and only errors are recorded. To enforce rate limits, the service briefly uses your IP address while it handles a request. The data comes from TMDB and Bangumi: the service queries them over its own connections (in the mainland China region, through Nsurator's own outbound relay on Cloudflare), so they don't see your device or IP address.</p>
 <p>On iPhone and iPad, the app asks for your consent before its first online recognition. To turn online recognition off: on iPhone and iPad, turn off Recognize Online in Manage → Movie &amp; Show Info; on the Mac, set a folder's information source to Local only.</p>
 <h3>Your own TMDB key (optional)</h3>
@@ -425,6 +428,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>Synced data is kept in Nsuve's private database in your own iCloud account, which we cannot read; Apple processes iCloud data under its own privacy policy.</p>
 <ul>
 <li><b>Movie &amp; Show Info on iPhone and iPad</b>: Sync Across My Devices in Manage → Movie &amp; Show Info is on by default. It syncs recognition results, manual corrections, merged versions, how each NAS is recognized, watch progress for titles on a NAS, and the file list from each NAS's latest scan (folder and file names, sizes and dates), all encrypted and readable only by your devices. NAS addresses and passwords, Private Space, posters, your TMDB key and Ask setting are not included. You can delete them from iCloud on the same page without touching this device.</li>
+<li><b>Movies &amp; TV on the Mac</b>: Sync Across My Devices in Settings → Movies &amp; TV is also on by default. It syncs only watch progress for titles on a NAS and the file list from each NAS's latest scan, encrypted and readable only by your devices.</li>
 <li><b>Media sources</b>: a media source you add syncs through iCloud by default to your other devices on the same Apple Account, with its address, name, routes and other settings. To keep a source on this device only, turn off Sync This Source with iCloud on that source's Sync to Other Devices page. Sync Passwords Too is on by default: passwords and other sign-in details sync encrypted, readable only by your devices, and each device keeps them in its own Keychain. An SFTP private key never syncs. A cloud drive's sign-in always syncs with the drive, encrypted the same way; to stop it, turn off Sync to Other Devices for that drive. Sources saved before this feature existed also start syncing after the update, unless you turned syncing off for them.</li>
 <li><b>Sent Reports and Notifications</b>: the list of reports and which notifications you have read sync through your iCloud, with the text in encrypted fields.</li>
 </ul>
@@ -437,8 +441,8 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>To pair, your iPhone or iPad scans the code shown on the Mac, you compare 4 digits, and you click Allow on the Mac. After that, the iPhone or iPad reads the folders, library listing and posters the Mac shares over your local network and plays their videos directly; Send to Mac on the iPhone sends videos you choose to the Mac's Inbox over the local network. Devices find each other with Bonjour, connections are checked against a pinned certificate fingerprint, and everything stays on your local network with no cloud relay. Nothing in Private Space is shared.</p>
 <h3>Casting</h3>
 <p>When you choose AirPlay, Chromecast, DLNA, Roku or another supported receiver (on the Mac; AirPlay on iPhone and iPad), the selected media bytes, media information and playback-control messages may be sent over your network to the device you selected. Temporary local-server URLs or in-memory access tokens may be used during that session and expire when the session ends.</p>
-<h3>Recognition model downloads (Mac)</h3>
-<p>The first time you open people recognition, the app downloads two model files from Hugging Face and GitHub. Those providers receive ordinary network information such as your IP address and request metadata under their own policies. Recognition runs on your Mac, and images and face features never leave it.</p>
+<h3>People recognition (Mac)</h3>
+<p>Recognition runs on your Mac, and images and face features never leave it. You import the two model files it uses yourself; the app doesn't download them.</p>
 <h3>AI tools (Mac)</h3>
 <p>AI connections are off by default, and the built-in service is limited to the local loopback interface. If you connect a third-party AI or automation tool, only the data and actions you authorize are made available to it, and Private Space never is. Nsuve does not automatically upload your library database to any AI service, but the tool you connect may send what it receives to its own remote model; that is handled by the tool's provider under its own policy.</p>
 <h3>Announcements</h3>
