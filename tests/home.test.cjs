@@ -102,7 +102,7 @@ for (const lang of ['zh', 'en']) {
     for (const href of [privacy, '/support.html?lang=' + lang, '/credits.html?lang=' + lang, '/support.html?lang=' + lang + '&amp;doc=oss', '/support.html?lang=' + lang + '&amp;doc=terms', lang === 'zh' ? '/guides/' : '/guides/en/']) {
       assert.ok(html.includes('href="' + href + '"'), lang + ' homepage links to ' + href);
     }
-    assert.ok(html.includes('href="https://apps.apple.com/app/id6763750134?mt=12"'), 'App Store link');
+    assert.ok(html.includes('href="https://apps.apple.com/app/id6831920036"'), 'App Store link');
     assert.ok(html.includes('href="/nsuve/?lang=zh"') && html.includes('href="/nsuve/en/?lang=en"'), 'language switch');
     assert.equal(/<script[^>]+src=/.test(html), false, 'no external scripts');
     assert.match(html, new RegExp('<html lang="' + (lang === 'zh' ? 'zh-CN' : 'en') + '"'));
