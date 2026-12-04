@@ -833,7 +833,7 @@ html[lang=en] .wp-eb{text-transform:uppercase}
 /* the tickets stand on one line (the buttons line up) and rise like steps: each is exactly as tall as what it holds */
 .wp-pricing-ts{position:absolute;left:64px;right:64px;bottom:88px;z-index:2;display:flex;align-items:flex-end;gap:56px}
 .wp-pricing-t{position:relative;flex:none;width:400px;display:flex;flex-direction:column;--stub:92px;color:#201E1D}
-.wp-pricing-t-pro{color:#F2EBDF}
+.wp-pricing-t-life{color:#F2EBDF}
 /* the paper: a masked box, the notches cut at the perforation; the ribbon sits outside the mask */
 .wp-pricing-bg{position:absolute;inset:0;border-radius:16px;background:var(--fill);-webkit-mask:radial-gradient(circle at 0 calc(100% - var(--stub)),#0000 10.5px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--stub)),#0000 10.5px,#000 11px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 calc(100% - var(--stub)),#0000 10.5px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--stub)),#0000 10.5px,#000 11px) 100% 0/51% 100% no-repeat}
 .wp-pricing-t-free .wp-pricing-bg{box-sizing:border-box;border:1px solid #DCD3C4}
@@ -849,43 +849,33 @@ html[lang=en] .wp-eb{text-transform:uppercase}
 .wp-pricing-btn svg{display:block;flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .wp-pricing-btn:hover svg{transform:translateX(3px)}
 .wp-pricing-btn:hover{background:#201E1D;border-color:#201E1D;color:#F9F4ED}
-.wp-pricing-t-pro .wp-pricing-btn{color:#F2EBDF;border-color:rgba(242,235,223,.55)}
-.wp-pricing-t-pro .wp-pricing-btn:hover{background:#F2EBDF;border-color:#F2EBDF;color:#201E1D}
+.wp-pricing-t-life .wp-pricing-btn.wp-pricing-btn-main:hover{background:#F2EBDF;border-color:#F2EBDF;color:#201E1D}
 .wp-pricing-btn.wp-pricing-btn-main{background:#D9523F;border-color:#D9523F;color:#F9F4ED;font-weight:700}
 .wp-pricing-btn.wp-pricing-btn-main:hover{background:#201E1D;border-color:#201E1D;color:#F9F4ED}
 .wp-pricing-btn:focus-visible{outline:2px solid #D9523F;outline-offset:3px}
 
 .wp-pricing-hd{display:flex;align-items:center;gap:12px;height:32px}
 .wp-pricing-name{font:600 24px/1 'PingFang SC','Noto Sans SC',sans-serif;letter-spacing:.01em}
-.wp-pricing-note{font:600 14px/1 'PingFang SC','Noto Sans SC',sans-serif;letter-spacing:.04em;color:rgba(242,235,223,.66);white-space:nowrap}
+.wp-pricing-note{font:600 14px/1 'PingFang SC','Noto Sans SC',sans-serif;letter-spacing:.04em;color:rgba(32,30,29,.62);white-space:nowrap}
 .wp-pricing-tag{height:24px;padding:0 9px;border-radius:6px;background:#D9523F;color:#F9F4ED;display:grid;place-items:center;font:700 13px/1 'PingFang SC','Noto Sans SC',sans-serif;letter-spacing:.06em;white-space:nowrap}
 .wp-pricing-tag-life{transition:opacity .25s ease,transform .25s ease}
 .wp-pricing-tag-life.wp-pricing-off{opacity:0;transform:translateY(3px)}
-.wp-pricing-pr{display:flex;align-items:flex-end;gap:10px;margin-top:20px;height:80px}
-.wp-pricing-num{display:flex;align-items:flex-start;font:400 80px/1 Caprasimo,'PingFang SC','Noto Sans SC',serif;letter-spacing:-.005em;height:80px}
-.wp-pricing-yen{font-size:.6em;line-height:1;margin:.16em .04em 0 0}
-.wp-pricing-dgs{display:flex}
-.wp-pricing-dg{display:block;height:1em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 90%,transparent 100%)}
-.wp-pricing-reel{display:flex;flex-direction:column;align-items:center;transform:translateY(calc(var(--n) * -1em));transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--dd)}
-.wp-pricing-reel i{display:block;height:1em;font-style:normal;line-height:1.02}
-.wp-pricing-per{font:600 17px/1 'PingFang SC','Noto Sans SC',sans-serif;opacity:.75;margin-bottom:11px}
 .wp-pricing-li{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
 .wp-pricing-li li{display:flex;align-items:flex-start;gap:10px;font:500 15.5px/1.5 Figtree,'PingFang SC','Noto Sans SC',sans-serif;color:#474238}
 .wp-pricing-li li>span{flex:1 1 0;min-width:0;text-wrap:pretty}
-.wp-pricing-t-pro .wp-pricing-li li{color:rgba(242,235,223,.84)}
+.wp-pricing-t-life .wp-pricing-li li{color:rgba(242,235,223,.84)}
 .wp-pricing-ck{flex:none;margin-top:4px}
 
 /* the lifetime ticket: a solid paper segmented control (never glass); the dark thumb is a clip of a knocked-out copy */
-.wp-pricing-seg{position:relative;margin-top:16px;height:38px;border-radius:19px;background:#F9F4ED;box-shadow:inset 0 0 0 1px #DCD3C4;outline:none;cursor:pointer}
-.wp-pricing-seg:focus-visible{box-shadow:inset 0 0 0 1px #DCD3C4,0 0 0 2px #D9523F}
+.wp-pricing-seg{position:relative;margin-top:16px;height:38px;border-radius:19px;background:rgba(242,235,223,.1);box-shadow:inset 0 0 0 1px rgba(242,235,223,.24);outline:none;cursor:pointer}
+.wp-pricing-seg:focus-visible{box-shadow:inset 0 0 0 1px rgba(242,235,223,.24),0 0 0 2px #D9523F}
 .wp-pricing-segl,.wp-pricing-segk{position:absolute;inset:0;display:flex;padding:0 3px;font:700 13px/1 Figtree,'PingFang SC','Noto Sans SC',sans-serif;white-space:nowrap}
 .wp-pricing-segl span,.wp-pricing-segk span{display:grid;place-items:center;height:38px}
-.wp-pricing-segl{color:#474238}
-.wp-pricing-segk{background:#201E1D;color:#F9F4ED;border-radius:19px;pointer-events:none;clip-path:inset(3px 3px 3px 161px round 16px);transition:clip-path .42s cubic-bezier(.2,.8,.2,1)}
+.wp-pricing-segl{color:rgba(242,235,223,.8)}
+.wp-pricing-segk{background:#F2EBDF;color:#201E1D;border-radius:19px;pointer-events:none;clip-path:inset(3px 3px 3px 161px round 16px);transition:clip-path .42s cubic-bezier(.2,.8,.2,1)}
 .wp-pricing-seg[data-sel="0"] .wp-pricing-segk{clip-path:inset(3px 279px 3px 3px round 16px)}
 .wp-pricing-seg[data-sel="1"] .wp-pricing-segk{clip-path:inset(3px 175px 3px 57px round 16px)}
 .wp-pricing-seg[data-sel="2"] .wp-pricing-segk{clip-path:inset(3px 3px 3px 161px round 16px)}
-.wp-pricing-t-life .wp-pricing-pr{margin-top:18px}
 /* what the chosen option unlocks: the three lines share one cell, so the ticket keeps its height */
 .wp-pricing-line{display:grid}
 .wp-pricing-ln{grid-area:1/1;opacity:0;transition:opacity .2s ease}
@@ -896,9 +886,9 @@ html[lang=en] .wp-eb{text-transform:uppercase}
 /* the six screens: on the yearly ticket they light up one by one, once; on the lifetime ticket they follow the choice */
 .wp-pricing-gls{display:flex;align-items:center;gap:6px;margin-top:14px}
 .wp-pricing-gl{display:block;flex:none;opacity:1}
-.wp-pricing-gls-pro .wp-pricing-gl{color:#F2EBDF;transition:opacity .35s ease calc(900ms + var(--i) * 120ms)}
+.wp-pricing-gls-pro .wp-pricing-gl{color:#201E1D;transition:opacity .35s ease calc(900ms + var(--i) * 120ms)}
 .wp-pricing:not(.wp-in) .wp-pricing-gls-pro .wp-pricing-gl{opacity:.22}
-.wp-pricing-gls-life{color:#201E1D}
+.wp-pricing-gls-life{color:#F2EBDF}
 .wp-pricing-gls-life .wp-pricing-gl{opacity:.22;transition:opacity .3s ease calc(var(--i) * 45ms)}
 /* Mac → Mac; iPhone + iPad → iPhone, iPad, Duo; 全平台 → all six */
 .wp-pricing-gls-life[data-sel="2"] .wp-pricing-gl,
@@ -908,9 +898,9 @@ html[lang=en] .wp-eb{text-transform:uppercase}
 .wp-pricing-fine{position:absolute;left:64px;top:834px;margin:0;font:500 13px/1.5 Figtree,'PingFang SC','Noto Sans SC',sans-serif;color:#645C50;white-space:nowrap}
 
 @media (prefers-reduced-motion: reduce){
-  .wp-pricing-reel,.wp-pricing-segk,.wp-pricing-ln,.wp-pricing-gl,.wp-pricing-tag-life,.wp-pricing-btn,.wp-pricing-btn svg{transition:none!important}
+  .wp-pricing-segk,.wp-pricing-ln,.wp-pricing-gl,.wp-pricing-tag-life,.wp-pricing-btn,.wp-pricing-btn svg{transition:none!important}
 }
-.wp-reduced .wp-pricing-reel,.wp-reduced .wp-pricing-segk,.wp-reduced .wp-pricing-ln,.wp-reduced .wp-pricing-gl,.wp-reduced .wp-pricing-tag-life{transition:none!important}
+.wp-reduced .wp-pricing-segk,.wp-reduced .wp-pricing-ln,.wp-reduced .wp-pricing-gl,.wp-reduced .wp-pricing-tag-life{transition:none!important}
 
 /* ---- EN ---- */
 .wp-pricing-h2{font-size:76px;line-height:1.12;margin-top:22px}
@@ -919,13 +909,7 @@ html[lang=en] .wp-eb{text-transform:uppercase}
 .wp-pricing-note{font:600 14.5px/1 Figtree,sans-serif;letter-spacing:.01em}
 .wp-pricing-tag{padding:0 9px;font:700 13px/1 Figtree,sans-serif;letter-spacing:.01em}
 .wp-pricing-btn{font:700 16.5px/1 Figtree,sans-serif;letter-spacing:0}
-.wp-pricing-per{font:600 17px/1 Figtree,sans-serif}
-.wp-pricing-ct{font-size:.5em;line-height:1;margin:.1em 0 0 .03em}
-.wp-pricing-dg{max-width:1em;transition:max-width .5s cubic-bezier(.2,.8,.2,1)}
-.wp-pricing-dg-off{max-width:0}
 .wp-pricing-li li{line-height:1.45}
-@media (prefers-reduced-motion: reduce){ .wp-pricing-dg{transition:none!important} }
-.wp-reduced .wp-pricing-dg{transition:none!important}
 
 /* ===== faq ===== */
 .wp-faq{outline:none}
@@ -1926,7 +1910,7 @@ html[lang=en] .wm-eb{text-transform:uppercase}
 .wm-pricing-ts{display:flex;flex-direction:column;gap:24px;margin-top:36px}
 /* a ticket: the paper is a masked box (notches cut at the perforation), the ribbon sits outside the mask */
 .wm-pricing-t{position:relative;--stub:88px;color:#201E1D}
-.wm-pricing-t-pro{color:#F2EBDF}
+.wm-pricing-t-life{color:#F2EBDF}
 .wm-pricing-bg{position:absolute;inset:0;border-radius:16px;background:var(--fill);-webkit-mask:radial-gradient(circle at 0 calc(100% - var(--stub)),#0000 10.5px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--stub)),#0000 10.5px,#000 11px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 calc(100% - var(--stub)),#0000 10.5px,#000 11px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--stub)),#0000 10.5px,#000 11px) 100% 0/51% 100% no-repeat}
 .wm-pricing-t-free .wm-pricing-bg{box-sizing:border-box;border:1px solid #DCD3C4}
 .wm-pricing-t-free .wm-pricing-bg::before,.wm-pricing-t-free .wm-pricing-bg::after{content:'';position:absolute;top:calc(100% - var(--stub) - 11px);width:24px;height:24px;border-radius:50%;border:1px solid #DCD3C4;box-sizing:border-box}
@@ -1940,8 +1924,7 @@ html[lang=en] .wm-eb{text-transform:uppercase}
   font:600 16px/1 'PingFang SC','Noto Sans SC',Figtree,sans-serif;letter-spacing:.03em;-webkit-tap-highlight-color:transparent;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .wm-pricing-btn svg{display:block;flex:none}
 .wm-pricing .wm-pricing-btn:active{background:#201E1D;border-color:#201E1D;color:#F9F4ED}
-.wm-pricing .wm-pricing-t-pro .wm-pricing-btn{color:#F2EBDF;border-color:rgba(242,235,223,.55)}
-.wm-pricing .wm-pricing-t-pro .wm-pricing-btn:active{background:#F2EBDF;border-color:#F2EBDF;color:#201E1D}
+.wm-pricing .wm-pricing-t-life .wm-pricing-btn.wm-pricing-btn-main:active{background:#F2EBDF;border-color:#F2EBDF;color:#201E1D}
 .wm-pricing .wm-pricing-btn.wm-pricing-btn-main{background:#D9523F;border-color:#D9523F;color:#F9F4ED;font-weight:700}
 .wm-pricing .wm-pricing-btn.wm-pricing-btn-main:active{background:#201E1D;border-color:#201E1D}
 .wm-pricing .wm-pricing-btn:focus-visible{outline:2px solid #D9523F;outline-offset:3px}
@@ -1949,36 +1932,27 @@ html[lang=en] .wm-eb{text-transform:uppercase}
 
 .wm-pricing-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:32px;padding-right:34px}
 .wm-pricing-name{margin:0;font:600 22px/1.2 'PingFang SC','Noto Sans SC',Figtree,sans-serif;letter-spacing:.01em}
-.wm-pricing-note{font:600 14px/1.2 'PingFang SC','Noto Sans SC',Figtree,sans-serif;letter-spacing:.04em;color:rgba(242,235,223,.66);white-space:nowrap}
+.wm-pricing-note{font:600 14px/1.2 'PingFang SC','Noto Sans SC',Figtree,sans-serif;letter-spacing:.04em;color:rgba(32,30,29,.62);white-space:nowrap}
 .wm-pricing-tag{height:24px;padding:0 9px;border-radius:6px;background:#D9523F;color:#F9F4ED;display:grid;place-items:center;font:700 13px/1 'PingFang SC','Noto Sans SC',Figtree,sans-serif;letter-spacing:.06em;white-space:nowrap}
 .wm-pricing-tag-life{transition:opacity .25s ease,transform .25s ease}
 .wm-pricing-tag-life.wm-pricing-off{opacity:0;transform:translateY(3px)}
-.wm-pricing-pr{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 10px;margin-top:18px;min-height:64px}
-.wm-pricing-num{display:flex;align-items:flex-start;font:400 64px/1 Caprasimo,'PingFang SC','Noto Sans SC',serif;letter-spacing:-.005em;height:64px}
-.wm-pricing-yen{font-size:.6em;line-height:1;margin:.16em .04em 0 0}
-.wm-pricing-dgs{display:flex}
-.wm-pricing-dg{display:block;height:1em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 90%,transparent 100%)}
-.wm-pricing-reel{display:flex;flex-direction:column;align-items:center;transform:translateY(calc(var(--n) * -1em));transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--dd)}
-.wm-pricing-reel i{display:block;height:1em;font-style:normal;line-height:1.02}
-.wm-pricing-per{font:600 16px/1 'PingFang SC','Noto Sans SC',Figtree,sans-serif;opacity:.75;margin-bottom:9px}
 .wm-pricing-li{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .wm-pricing-li li{display:flex;align-items:flex-start;gap:10px;font:500 15.5px/1.5 Figtree,'PingFang SC','Noto Sans SC',sans-serif;color:#474238}
 .wm-pricing-li li>span{flex:1 1 0;min-width:0;text-wrap:pretty}
-.wm-pricing-t-pro .wm-pricing-li li{color:rgba(242,235,223,.84)}
+.wm-pricing-t-life .wm-pricing-li li{color:rgba(242,235,223,.84)}
 .wm-pricing-ck{flex:none;margin-top:4px}
 
 /* the lifetime switch: paper, never glass; the dark thumb is a clip of a knocked-out copy; columns are fixed shares */
-.wm-pricing-seg{position:relative;margin-top:18px;height:44px;border-radius:22px;background:#F9F4ED;box-shadow:inset 0 0 0 1px #DCD3C4}
+.wm-pricing-seg{position:relative;margin-top:18px;height:44px;border-radius:22px;background:rgba(242,235,223,.1);box-shadow:inset 0 0 0 1px rgba(242,235,223,.24)}
 .wm-pricing-segl,.wm-pricing-segk{position:absolute;inset:0;display:grid;grid-template-columns:20% 40% 40%;font:700 13px/1.15 Figtree,'PingFang SC','Noto Sans SC',sans-serif;text-align:center;white-space:nowrap}
 .wm-pricing-segl button,.wm-pricing-segk span{display:grid;place-items:center;min-width:0;height:100%;padding:0 2px;-webkit-tap-highlight-color:transparent}
-.wm-pricing-segl button{color:#474238;border-radius:20px}
+.wm-pricing-segl button{color:rgba(242,235,223,.8);border-radius:20px}
 .wm-pricing-segl button:focus{outline:none}
 .wm-pricing-segl button:focus-visible{outline:2px solid #D9523F;outline-offset:-4px}
-.wm-pricing-segk{background:#201E1D;color:#F9F4ED;border-radius:22px;pointer-events:none;clip-path:inset(3px calc(0% + 3px) 3px calc(60% + 3px) round 19px);transition:clip-path .42s cubic-bezier(.2,.8,.2,1)}
+.wm-pricing-segk{background:#F2EBDF;color:#201E1D;border-radius:22px;pointer-events:none;clip-path:inset(3px calc(0% + 3px) 3px calc(60% + 3px) round 19px);transition:clip-path .42s cubic-bezier(.2,.8,.2,1)}
 .wm-pricing-seg[data-sel="0"] .wm-pricing-segk{clip-path:inset(3px calc(80% + 3px) 3px calc(0% + 3px) round 19px)}
 .wm-pricing-seg[data-sel="1"] .wm-pricing-segk{clip-path:inset(3px calc(40% + 3px) 3px calc(20% + 3px) round 19px)}
 .wm-pricing-seg[data-sel="2"] .wm-pricing-segk{clip-path:inset(3px calc(0% + 3px) 3px calc(60% + 3px) round 19px)}
-.wm-pricing-t-life .wm-pricing-pr{margin-top:16px}
 /* what the chosen option unlocks: the three lines share one cell, so the ticket keeps its height */
 .wm-pricing-line{display:grid}
 .wm-pricing-ln{grid-area:1/1;opacity:0;transition:opacity .2s ease}
@@ -1987,9 +1961,9 @@ html[lang=en] .wm-eb{text-transform:uppercase}
 /* the six screens: the yearly row lights up one by one, once, as the section shows; the lifetime row follows the choice */
 .wm-pricing-gls{display:flex;align-items:center;gap:6px;margin-top:14px}
 .wm-pricing-gl{display:block;flex:none;opacity:1}
-.wm-pricing-gls-pro .wm-pricing-gl{color:#F2EBDF;transition:opacity .35s ease calc(700ms + var(--i) * 120ms)}
+.wm-pricing-gls-pro .wm-pricing-gl{color:#201E1D;transition:opacity .35s ease calc(700ms + var(--i) * 120ms)}
 .wm-pricing:not(.wm-shown) .wm-pricing-gls-pro .wm-pricing-gl{opacity:.22}
-.wm-pricing-gls-life{color:#201E1D}
+.wm-pricing-gls-life{color:#F2EBDF}
 .wm-pricing-gls-life .wm-pricing-gl{opacity:.22;transition:opacity .3s ease calc(var(--i) * 45ms)}
 .wm-pricing-gls-life[data-sel="2"] .wm-pricing-gl,
 .wm-pricing-gls-life[data-sel="0"] [data-d="mac"],
@@ -2009,17 +1983,15 @@ html[lang=en] .wm-eb{text-transform:uppercase}
   .wm-pricing-t-life .wm-pricing-bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center}
   .wm-pricing-lb .wm-pricing-gls{margin-top:0}
   .wm-pricing .wm-pricing-t-life .wm-pricing-btn{width:calc(50% - 24px)}
-  .wm-pricing-num{font-size:72px;height:72px}
-  .wm-pricing-pr{min-height:72px}
   .wm-pricing-li li{font-size:16px}
   .wm-pricing-fine{font-size:14px}
   .wm-pricing .wm-pricing-lead{max-width:none;text-wrap:balance}
 }
 
 @media (prefers-reduced-motion: reduce){
-  .wm-pricing-reel,.wm-pricing-segk,.wm-pricing-ln,.wm-pricing-gl,.wm-pricing-tag-life,.wm-pricing .wm-pricing-btn{transition:none!important}
+  .wm-pricing-segk,.wm-pricing-ln,.wm-pricing-gl,.wm-pricing-tag-life,.wm-pricing .wm-pricing-btn{transition:none!important}
 }
-.wm-reduced .wm-pricing-reel,.wm-reduced .wm-pricing-segk,.wm-reduced .wm-pricing-ln,.wm-reduced .wm-pricing-gl,.wm-reduced .wm-pricing-tag-life{transition:none!important}
+.wm-reduced .wm-pricing-segk,.wm-reduced .wm-pricing-ln,.wm-reduced .wm-pricing-gl,.wm-reduced .wm-pricing-tag-life{transition:none!important}
 
 /* ---- EN ---- */
 .wm-pricing-h2{font-size:clamp(32px,9vw,50px);line-height:1.1}
@@ -2027,12 +1999,6 @@ html[lang=en] .wm-eb{text-transform:uppercase}
 .wm-pricing-note{font:600 14.5px/1.2 Figtree,sans-serif;letter-spacing:.01em}
 .wm-pricing-tag{padding:0 9px;font:700 13px/1 Figtree,sans-serif;letter-spacing:.01em}
 .wm-pricing .wm-pricing-btn{font:700 16px/1 Figtree,sans-serif;letter-spacing:0}
-.wm-pricing-per{font:600 16px/1 Figtree,sans-serif}
-.wm-pricing-ct{font-size:.5em;line-height:1;margin:.1em 0 0 .03em}
-.wm-pricing-dg{max-width:1em;transition:max-width .5s cubic-bezier(.2,.8,.2,1)}
-.wm-pricing-dg-off{max-width:0}
-@media (prefers-reduced-motion: reduce){ .wm-pricing-dg{transition:none!important} }
-.wm-reduced .wm-pricing-dg{transition:none!important}
 
 /* ===== phone faq ===== */
 /* pricing above is on the same ground with no seam between: the two sections meet a little closer than two full pads */
@@ -2715,24 +2681,22 @@ html[data-layout=phone] body{background:#EEE7DB}
         <div class="wp-pricing-bg" aria-hidden="true"></div>
         <div class="wp-pricing-bd">
         <div class="wp-pricing-hd"><b class="wp-pricing-name">Free</b></div>
-        <div class="wp-pricing-pr"><span class="wp-pricing-num" aria-label="$0"><span class="wp-pricing-yen" aria-hidden="true">$</span><span class="wp-pricing-dgs" aria-hidden="true"><span class="wp-pricing-dg"><span class="wp-pricing-reel" style="--n:0;--dd:0ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></span></div>
         <ul class="wp-pricing-li"><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#7A8A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>15 plays a month</span></li><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#7A8A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything but AI&nbsp;connections</span></li><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#7A8A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>NAS, Emby and cloud drives connect</span></li></ul>
         </div>
         <div class="wp-pricing-stub"><a class="wp-pricing-btn" href="https://apps.apple.com/app/id6763750134?mt=12" aria-label="Free download: get Nsuve on the Mac App Store"><span>Free download</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.6M8.6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         
       </div>
-      <div class="wp-pricing-t wp-pricing-t-pro wp-rv wp-rv-up" style="--wp-d:350ms;--fill:#201E1D;--perf:rgba(242,235,223,.3)">
+      <div class="wp-pricing-t wp-pricing-t-pro wp-rv wp-rv-up" style="--wp-d:350ms;--fill:#FFE1D0;--perf:rgba(198,113,57,.55)">
         <div class="wp-pricing-bg" aria-hidden="true"></div>
         <div class="wp-pricing-bd">
         <div class="wp-pricing-hd"><b class="wp-pricing-name">Pro yearly</b><span class="wp-pricing-note">All platforms</span></div>
-        <div class="wp-pricing-pr"><span class="wp-pricing-num" aria-label="$4.99 a year"><span class="wp-pricing-yen" aria-hidden="true">$</span><span class="wp-pricing-dgs" aria-hidden="true"><span class="wp-pricing-dg"><span class="wp-pricing-reel" style="--n:4;--dd:0ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span><span class="wp-pricing-ct" aria-hidden="true">.99</span></span><span class="wp-pricing-per">/ year</span></div>
         <span class="wp-pricing-gls wp-pricing-gls-pro"><svg class="wp-pricing-gl" data-d="mac" style="--i:0" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Mac"><title>Mac</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="12" rx="1.6"/><path d="M12 14.5v3M8.5 17.5h7"/></g></svg><svg class="wp-pricing-gl" data-d="iphone" style="--i:1" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone"><title>iPhone</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="1.5" width="9" height="17" rx="2.2"/><path d="M11 3.9h2"/></g></svg><svg class="wp-pricing-gl" data-d="ipad" style="--i:2" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPad"><title>iPad</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="16.5" rx="1.8"/></g></svg><svg class="wp-pricing-gl" data-d="duo" style="--i:3" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone Duo"><title>iPhone Duo</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="17" height="15" rx="2"/><path d="M12 2.5v15"/></g></svg><svg class="wp-pricing-gl" data-d="tv" style="--i:4" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Apple TV"><title>Apple TV</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="21" height="12" rx="1.2"/><path d="M8.5 17.8h7"/></g></svg><svg class="wp-pricing-gl" data-d="vision" style="--i:5" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Vision Pro"><title>Vision Pro</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5h11C20 5 22 6.8 22 9.5S20 14 17.5 14h-2c-1 0-1.6-.5-2.2-1.2L12 11.6l-1.3 1.2c-.6.7-1.2 1.2-2.2 1.2h-2C4 14 2 12.2 2 9.5S4 5 6.5 5z"/></g></svg></span>
         <ul class="wp-pricing-li"><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#E15A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited plays</span></li><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#E15A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI&nbsp;connections included</span></li><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#E15A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Subscribe during the early-bird offer and renew at that price for good</span></li></ul>
         </div>
         <div class="wp-pricing-stub"><a class="wp-pricing-btn" href="https://apps.apple.com/app/id6763750134?mt=12" aria-label="Try free for 7 days: get Nsuve on the Mac App Store"><span>Try free for 7 days</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.6M8.6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         <svg class="wp-pricing-rib" role="img" aria-label="Early-bird offer" width="90" height="90" viewBox="0 0 90 90" style="right:-6.3px;top:-6.3px"><polygon points="2.7,0 2.7,6.3 9,6.3" fill="#8E3122"/><polygon points="90,87.3 83.7,87.3 83.7,81" fill="#8E3122"/><polygon points="2.7,0 38.4,0 90,51.6 90,87.3" fill="#D9523F"/><text x="55.3" y="34.7" transform="rotate(45 55.3 34.7)" text-anchor="middle" dominant-baseline="central" fill="#F9F4ED" font-family="Figtree,sans-serif" font-size="14.2" font-weight="700" letter-spacing=".01em">Early bird</text></svg>
       </div>
-      <div class="wp-pricing-t wp-pricing-t-life wp-rv wp-rv-up" style="--wp-d:440ms;--fill:#FFE1D0;--perf:rgba(198,113,57,.55)">
+      <div class="wp-pricing-t wp-pricing-t-life wp-rv wp-rv-up" style="--wp-d:440ms;--fill:#201E1D;--perf:rgba(242,235,223,.3)">
         <div class="wp-pricing-bg" aria-hidden="true"></div>
         <div class="wp-pricing-bd">
         <div class="wp-pricing-hd"><b class="wp-pricing-name">Lifetime Pro</b><span class="wp-pricing-tag wp-pricing-tag-life">Recommended</span></div>
@@ -2740,7 +2704,6 @@ html[data-layout=phone] body{background:#EEE7DB}
           <div class="wp-pricing-segl"><span class="wp-pricing-sg" role="radio" aria-checked="false" data-i="0" style="width:54px">Mac</span><span class="wp-pricing-sg" role="radio" aria-checked="false" data-i="1" style="width:104px">iPhone + iPad</span><span class="wp-pricing-sg" role="radio" aria-checked="true" data-i="2" style="width:172px">All platforms · Best value</span></div>
           <div class="wp-pricing-segk" aria-hidden="true"><span style="width:54px">Mac</span><span style="width:104px">iPhone + iPad</span><span style="width:172px">All platforms · Best value</span></div>
         </div>
-        <div class="wp-pricing-pr"><span class="wp-pricing-num" aria-label="$12.99"><span class="wp-pricing-yen" aria-hidden="true">$</span><span class="wp-pricing-dgs" aria-hidden="true"><span class="wp-pricing-dg"><span class="wp-pricing-reel" style="--n:1;--dd:0ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="wp-pricing-dg"><span class="wp-pricing-reel" style="--n:2;--dd:90ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span><span class="wp-pricing-ct" aria-hidden="true">.99</span></span></div>
         <span class="wp-pricing-gls wp-pricing-gls-life" data-sel="2"><svg class="wp-pricing-gl" data-d="mac" style="--i:0" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Mac"><title>Mac</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="12" rx="1.6"/><path d="M12 14.5v3M8.5 17.5h7"/></g></svg><svg class="wp-pricing-gl" data-d="iphone" style="--i:1" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone"><title>iPhone</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="1.5" width="9" height="17" rx="2.2"/><path d="M11 3.9h2"/></g></svg><svg class="wp-pricing-gl" data-d="ipad" style="--i:2" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPad"><title>iPad</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="16.5" rx="1.8"/></g></svg><svg class="wp-pricing-gl" data-d="duo" style="--i:3" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone Duo"><title>iPhone Duo</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="17" height="15" rx="2"/><path d="M12 2.5v15"/></g></svg><svg class="wp-pricing-gl" data-d="tv" style="--i:4" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Apple TV"><title>Apple TV</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="21" height="12" rx="1.2"/><path d="M8.5 17.8h7"/></g></svg><svg class="wp-pricing-gl" data-d="vision" style="--i:5" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Vision Pro"><title>Vision Pro</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5h11C20 5 22 6.8 22 9.5S20 14 17.5 14h-2c-1 0-1.6-.5-2.2-1.2L12 11.6l-1.3 1.2c-.6.7-1.2 1.2-2.2 1.2h-2C4 14 2 12.2 2 9.5S4 5 6.5 5z"/></g></svg></span>
         <ul class="wp-pricing-li"><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#D9523F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wp-pricing-line"><span class="wp-pricing-ln" aria-hidden="true">Nsuve on this Mac, unlocked for good.</span><span class="wp-pricing-ln" aria-hidden="true">Your iPhone and iPad, unlocked for good.</span><span class="wp-pricing-ln wp-pricing-on">Mac, iPhone and iPad, plus Apple&nbsp;TV and Vision&nbsp;Pro when they arrive.</span></span></li><li><svg class="wp-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#D9523F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited plays, AI&nbsp;connections included</span></li></ul>
         </div>
@@ -3255,24 +3218,22 @@ html[data-layout=phone] body{background:#EEE7DB}
         <div class="wm-pricing-bg" aria-hidden="true"></div>
         <div class="wm-pricing-bd">
           <div class="wm-pricing-hd"><h3 class="wm-pricing-name">Free</h3></div>
-          <div class="wm-pricing-pr"><span class="wm-pricing-num" aria-label="$0"><span class="wm-pricing-yen" aria-hidden="true">$</span><span class="wm-pricing-dgs" aria-hidden="true"><span class="wm-pricing-dg"><span class="wm-pricing-reel" style="--n:0;--dd:0ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></span></div>
           <ul class="wm-pricing-li"><li><svg class="wm-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#7A8A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>15 plays a month</span></li><li><svg class="wm-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#7A8A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything but AI&nbsp;connections</span></li><li><svg class="wm-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#7A8A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>NAS, Emby and cloud drives connect</span></li></ul>
         </div>
         <div class="wm-pricing-stub"><a class="wm-pricing-btn" href="https://apps.apple.com/app/id6763750134?mt=12" aria-label="Free download: get Nsuve on the Mac App Store"><span>Free download</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.6M8.6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         
       </div>
-      <div class="wm-pricing-t wm-pricing-t-pro wm-rv" style="--wm-d:290ms;--fill:#201E1D;--perf:rgba(242,235,223,.3)">
+      <div class="wm-pricing-t wm-pricing-t-pro wm-rv" style="--wm-d:290ms;--fill:#FFE1D0;--perf:rgba(198,113,57,.55)">
         <div class="wm-pricing-bg" aria-hidden="true"></div>
         <div class="wm-pricing-bd">
           <div class="wm-pricing-hd"><h3 class="wm-pricing-name">Pro yearly</h3><span class="wm-pricing-note">All platforms</span></div>
-          <div class="wm-pricing-pr"><span class="wm-pricing-num" aria-label="$4.99 a year"><span class="wm-pricing-yen" aria-hidden="true">$</span><span class="wm-pricing-dgs" aria-hidden="true"><span class="wm-pricing-dg"><span class="wm-pricing-reel" style="--n:4;--dd:0ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span><span class="wm-pricing-ct" aria-hidden="true">.99</span></span><span class="wm-pricing-per">/ year</span></div>
           <span class="wm-pricing-gls wm-pricing-gls-pro"><svg class="wm-pricing-gl" data-d="mac" style="--i:0" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Mac"><title>Mac</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="12" rx="1.6"/><path d="M12 14.5v3M8.5 17.5h7"/></g></svg><svg class="wm-pricing-gl" data-d="iphone" style="--i:1" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone"><title>iPhone</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="1.5" width="9" height="17" rx="2.2"/><path d="M11 3.9h2"/></g></svg><svg class="wm-pricing-gl" data-d="ipad" style="--i:2" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPad"><title>iPad</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="16.5" rx="1.8"/></g></svg><svg class="wm-pricing-gl" data-d="duo" style="--i:3" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone Duo"><title>iPhone Duo</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="17" height="15" rx="2"/><path d="M12 2.5v15"/></g></svg><svg class="wm-pricing-gl" data-d="tv" style="--i:4" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Apple TV"><title>Apple TV</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="21" height="12" rx="1.2"/><path d="M8.5 17.8h7"/></g></svg><svg class="wm-pricing-gl" data-d="vision" style="--i:5" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Vision Pro"><title>Vision Pro</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5h11C20 5 22 6.8 22 9.5S20 14 17.5 14h-2c-1 0-1.6-.5-2.2-1.2L12 11.6l-1.3 1.2c-.6.7-1.2 1.2-2.2 1.2h-2C4 14 2 12.2 2 9.5S4 5 6.5 5z"/></g></svg></span>
           <ul class="wm-pricing-li"><li><svg class="wm-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#E15A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited plays</span></li><li><svg class="wm-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#E15A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI&nbsp;connections included</span></li><li><svg class="wm-pricing-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="#E15A3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Subscribe during the early-bird offer and renew at that price for good</span></li></ul>
         </div>
         <div class="wm-pricing-stub"><a class="wm-pricing-btn" href="https://apps.apple.com/app/id6763750134?mt=12" aria-label="Try free for 7 days: get Nsuve on the Mac App Store"><span>Try free for 7 days</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.6M8.6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         <svg class="wm-pricing-rib" role="img" aria-label="Early-bird offer" width="80" height="80" viewBox="0 0 80 80" style="right:-5.6px;top:-5.6px"><polygon points="2.4,0 2.4,5.6 8,5.6" fill="#8E3122"/><polygon points="80,77.6 74.4,77.6 74.4,72" fill="#8E3122"/><polygon points="2.4,0 34.1,0 80,45.9 80,77.6" fill="#D9523F"/><text x="49.1" y="30.9" transform="rotate(45 49.1 30.9)" text-anchor="middle" dominant-baseline="central" fill="#F9F4ED" font-family="Figtree,sans-serif" font-size="12.6" font-weight="700" letter-spacing=".01em">Early bird</text></svg>
       </div>
-      <div class="wm-pricing-t wm-pricing-t-life wm-rv" style="--wm-d:380ms;--fill:#FFE1D0;--perf:rgba(198,113,57,.55)">
+      <div class="wm-pricing-t wm-pricing-t-life wm-rv" style="--wm-d:380ms;--fill:#201E1D;--perf:rgba(242,235,223,.3)">
         <div class="wm-pricing-bg" aria-hidden="true"></div>
         <div class="wm-pricing-bd">
           <div class="wm-pricing-la">
@@ -3281,7 +3242,6 @@ html[data-layout=phone] body{background:#EEE7DB}
               <div class="wm-pricing-segl"><button class="wm-pricing-sg" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="0"><span>Mac</span></button><button class="wm-pricing-sg" type="button" role="radio" aria-checked="false" tabindex="-1" data-i="1"><span>iPhone + iPad</span></button><button class="wm-pricing-sg" type="button" role="radio" aria-checked="true" tabindex="0" data-i="2" aria-label="All platforms · Best value"><span>All platforms</span></button></div>
               <div class="wm-pricing-segk" aria-hidden="true"><span>Mac</span><span>iPhone + iPad</span><span>All platforms</span></div>
             </div>
-            <div class="wm-pricing-pr"><span class="wm-pricing-num" aria-label="$12.99"><span class="wm-pricing-yen" aria-hidden="true">$</span><span class="wm-pricing-dgs" aria-hidden="true"><span class="wm-pricing-dg"><span class="wm-pricing-reel" style="--n:1;--dd:0ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="wm-pricing-dg"><span class="wm-pricing-reel" style="--n:2;--dd:90ms"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span><span class="wm-pricing-ct" aria-hidden="true">.99</span></span></div>
           </div>
           <div class="wm-pricing-lb">
             <span class="wm-pricing-gls wm-pricing-gls-life" data-sel="2"><svg class="wm-pricing-gl" data-d="mac" style="--i:0" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Mac"><title>Mac</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="12" rx="1.6"/><path d="M12 14.5v3M8.5 17.5h7"/></g></svg><svg class="wm-pricing-gl" data-d="iphone" style="--i:1" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone"><title>iPhone</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="1.5" width="9" height="17" rx="2.2"/><path d="M11 3.9h2"/></g></svg><svg class="wm-pricing-gl" data-d="ipad" style="--i:2" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPad"><title>iPad</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="16.5" rx="1.8"/></g></svg><svg class="wm-pricing-gl" data-d="duo" style="--i:3" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="iPhone Duo"><title>iPhone Duo</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="17" height="15" rx="2"/><path d="M12 2.5v15"/></g></svg><svg class="wm-pricing-gl" data-d="tv" style="--i:4" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Apple TV"><title>Apple TV</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="21" height="12" rx="1.2"/><path d="M8.5 17.8h7"/></g></svg><svg class="wm-pricing-gl" data-d="vision" style="--i:5" width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Vision Pro"><title>Vision Pro</title><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5h11C20 5 22 6.8 22 9.5S20 14 17.5 14h-2c-1 0-1.6-.5-2.2-1.2L12 11.6l-1.3 1.2c-.6.7-1.2 1.2-2.2 1.2h-2C4 14 2 12.2 2 9.5S4 5 6.5 5z"/></g></svg></span>
@@ -4514,12 +4474,9 @@ class WPSite {
       "pricing": (class {
   constructor(sec, kit) {
     this.sec = sec; this.kit = kit; this.g = kit.group();
-    this.opts = [{"price":7},{"price":7},{"price":12}];
     this.seg = sec.querySelector('.wp-pricing-seg');
     this.segs = Array.from(sec.querySelectorAll('.wp-pricing-sg'));
     this.lines = Array.from(sec.querySelectorAll('.wp-pricing-ln'));
-    this.reels = Array.from(sec.querySelectorAll('.wp-pricing-t-life .wp-pricing-reel'));
-    this.num = sec.querySelector('.wp-pricing-t-life .wp-pricing-num');
     this.gls = sec.querySelector('.wp-pricing-gls-life');
     this.sel = 2; this.ltag = sec.querySelector('.wp-pricing-tag-life');
     this.segs.forEach((s, i) => kit.on(s, 'click', () => this.pick(i)));
@@ -4538,9 +4495,6 @@ class WPSite {
     if (this.ltag) { this.ltag.classList.toggle('wp-pricing-off', i !== 2); if (i === 2) this.ltag.removeAttribute('aria-hidden'); else this.ltag.setAttribute('aria-hidden', 'true'); }
     this.segs.forEach((s, j) => s.setAttribute('aria-checked', String(j === i)));
     this.lines.forEach((l, j) => { l.classList.toggle('wp-pricing-on', j === i); if (j === i) l.removeAttribute('aria-hidden'); else l.setAttribute('aria-hidden', 'true'); });
-    const p = String(this.opts[i].price).padStart(this.reels.length, ' ');
-    this.reels.forEach((r, j) => { r.parentNode.classList.toggle('wp-pricing-dg-off', p[j] === ' '); r.style.setProperty('--n', p[j] === ' ' ? '0' : p[j]); });
-    if (this.num) this.num.setAttribute('aria-label', '$' + this.opts[i].price + '.99');
     if (this.gls) this.gls.dataset.sel = String(i);
   }
   enter() { }
@@ -5638,12 +5592,9 @@ class WMSite {
       "pricing": (class {
   constructor(sec, kit) {
     this.sec = sec; this.kit = kit;
-    this.opts = [7,7,12];
     this.seg = sec.querySelector('.wm-pricing-seg');
     this.segs = Array.from(sec.querySelectorAll('.wm-pricing-sg'));
     this.lines = Array.from(sec.querySelectorAll('.wm-pricing-ln'));
-    this.reels = Array.from(sec.querySelectorAll('.wm-pricing-t-life .wm-pricing-reel'));
-    this.num = sec.querySelector('.wm-pricing-t-life .wm-pricing-num');
     this.gls = sec.querySelector('.wm-pricing-gls-life');
     this.ltag = sec.querySelector('.wm-pricing-tag-life');
     this.sel = 2;
@@ -5664,9 +5615,6 @@ class WMSite {
     if (this.ltag) { this.ltag.classList.toggle('wm-pricing-off', i !== 2); if (i === 2) this.ltag.removeAttribute('aria-hidden'); else this.ltag.setAttribute('aria-hidden', 'true'); }
     this.segs.forEach((s, j) => { s.setAttribute('aria-checked', String(j === i)); s.tabIndex = j === i ? 0 : -1; });
     this.lines.forEach((l, j) => { l.classList.toggle('wm-pricing-on', j === i); if (j === i) l.removeAttribute('aria-hidden'); else l.setAttribute('aria-hidden', 'true'); });
-    const p = String(this.opts[i]).padStart(this.reels.length, ' ');
-    this.reels.forEach((r, j) => { r.parentNode.classList.toggle('wm-pricing-dg-off', p[j] === ' '); r.style.setProperty('--n', p[j] === ' ' ? '0' : p[j]); });
-    if (this.num) this.num.setAttribute('aria-label', '$' + this.opts[i] + '.99');
     if (this.gls) this.gls.dataset.sel = String(i);
   }
   enter() { }
