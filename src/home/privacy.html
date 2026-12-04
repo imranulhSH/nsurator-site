@@ -195,7 +195,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <div class="ph">
   <p class="eb">法律 · 简体中文</p>
   <h1 class="t"><span class="zh-vh">隐私政策</span><span aria-hidden="true"><span class="zh-g"><svg class="zg" style="width:0.9em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 900 1000"><use href="#zg-9690"/></svg></span><span class="zh-g"><svg class="zg" style="width:0.893em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 893 1000"><use href="#zg-79c1"/></svg></span><span class="zh-g"><svg class="zg" style="width:0.921em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 921 1000"><use href="#zg-653f"/></svg></span><span class="zh-g"><svg class="zg" style="width:0.755em;height:1em;vertical-align:-0.1em" viewBox="0 -1000 755 1000"><use href="#zg-7b56"/></svg></span></span></h1>
-  <p class="lead">Nsuve 是 Nsurator 的 App。这份政策说明 Nsuve 在 Mac、iPhone、iPad 上会处理哪些数据：哪些只留在你的设备上，哪些会离开、发去哪里、保存多久。</p>
+  <p class="lead">Nsuve 是 Nsurator 的 App。这份政策说明 Nsuve 在 Mac、iPhone、iPad、Apple TV 和 Vision Pro 上会处理哪些数据：哪些只留在你的设备上，哪些会离开、发去哪里、保存多久。</p>
   <ul class="meta"><li>生效日期 2026-11-09</li><li>最后更新 2026-12-04</li></ul>
 </div>
 <div class="wrap"><nav class="toc" aria-label="本篇内容"><p>本篇内容</p><ol><li><a href="#zh-scope">1. 适用范围</a></li><li><a href="#zh-device">2. 留在你设备上的资料</a></li><li><a href="#zh-files">3. 文件与权限</a></li><li><a href="#zh-library">4. 认片：Nsurator 资料库与你的 TMDB 密钥</a></li><li><a href="#zh-reports">5. 问题报告</a></li><li><a href="#zh-sources">6. NAS、媒体服务器与网盘</a></li><li><a href="#zh-icloud">7. iCloud 同步</a></li><li><a href="#zh-other">8. 其他联网功能</a></li><li><a href="#zh-tracking">9. 我们不做的事，以及旧版试用</a></li><li><a href="#zh-retention">10. 保存期限与安全</a></li><li><a href="#zh-choices">11. 你的选择与权利</a></li><li><a href="#zh-contact">12. 未成年人、政策变更与联系</a></li></ol></nav><main class="doc" id="main"><section id="zh-scope">
@@ -212,9 +212,11 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <ul>
 <li><b>Mac</b>：只能放已经归档进影片库的文件，NAS 上的文件不能放。私密文件会被移到该影片库里隐藏的 <code>.nsurator-private</code> 区域。这个区域只是隐藏，<b>没有加密</b>。锁定后，App 会从清单、搜索、合集、Spotlight 和界面中移除私密片名、封面以及相关的辅助功能元素，也不保留可读的缩略图。</li>
 <li><b>iPhone、iPad</b>：私密空间是一个<b>加密</b>保险库（256 位密钥），用面容 ID（或触控 ID）或设备密码解锁，入口在「文件」根目录的卡片上。</li>
+<li><b>Vision Pro</b>：私密空间只在这台设备上隐藏你选的视频和文件夹，用 Optic ID 或设备密码打开。文件不移动、不改名，也<b>没有加密</b>。</li>
 <li>解锁凭据由系统的钥匙串与生物识别管理，我们不持有，也无法绕过。</li>
-<li>AI 智能体、全局搜索和 iCloud 同步都碰不到私密空间。Apple TV 与 Vision Pro 版没有私密空间。</li>
+<li>AI 智能体、全局搜索和 iCloud 同步都碰不到私密空间。Apple TV 版没有私密空间。</li>
 <li>例外：你主动发送的问题报告里，诊断信息可能包含私密空间里的名称和路径，见<a href="#zh-reports">第 5 节</a>。</li>
+<li>另一个例外：Vision Pro 上隐藏的 NAS 视频，文件名仍在同步到你 iCloud 的 NAS 文件清单里。</li>
 </ul>
 </section>
 
@@ -222,17 +224,18 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h2>3. 文件与权限</h2>
 <ul>
 <li><b>Mac</b>：App 只访问你通过 macOS 选择或明确授权的文件夹和文件，并按你的操作进行扫描、播放、整理、重命名、移动、归档或删除。扫描文件夹本身不会触发文件移动或删除。</li>
-<li><b>iPhone、iPad</b>：App 只用你选的文件，包括「文件」App 里你授权的位置、你导入的文件和你从「相册」里选的视频。导入时存一份副本，原位置的文件留在原处。</li>
+<li><b>iPhone、iPad、Vision Pro</b>：App 只用你选的文件，包括「文件」App 里你授权的位置、你导入的文件和你从「相册」里选的视频。导入时存一份副本，原位置的文件留在原处。</li>
+<li><b>Apple TV</b>：App 只访问你添加的媒体源和配对的 Mac。</li>
 <li><b>相机</b>：只用来扫描 Nsuve 互联的配对二维码。</li>
 <li><b>本地网络</b>：用于 Nsuve 互联、投送，发现局域网里的 DLNA 设备与媒体服务器，以及连接你局域网里的 NAS。</li>
-<li><b>面容 ID / 触控 ID</b>：验证由系统完成，App 只知道验证是否通过，拿不到你的生物特征。</li>
+<li><b>面容 ID / 触控 ID / Optic ID</b>：验证由系统完成，App 只知道验证是否通过，拿不到你的生物特征。</li>
 </ul>
 </section>
 
 <section id="zh-library">
 <h2>4. 认片：Nsurator 资料库与你的 TMDB 密钥</h2>
 <h3>Nsurator 资料库</h3>
-<p>联网识别默认开着。认片时，App 会向 Nsurator 资料库服务发送：</p>
+<p>联网识别默认开着，Apple TV 上默认关着。认片时，App 会向 Nsurator 资料库服务发送：</p>
 <ul>
 <li>搜索用的文字，通常是从文件名里解析出的片名、年份和季集号；</li>
 <li>你按外部编号识别时的编号（例如 TMDB、IMDb、TVDB 编号），以及资料和片名的语言；</li>
@@ -241,15 +244,16 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>App 不会发送你的影片文件。服务分两个区：中国大陆（<code>www.nsurator.com.cn</code>）和美国（<code>meta-us.nsurator.com</code>）。在支持的设备上，App 用 Apple 的 App Attest 证明请求来自正版 Nsuve，换取一个 24 小时有效的访问令牌；这个过程不带你的 Apple 账户信息。为了防止滥用和限流，服务会按这台设备上 Nsuve 的证明密钥编号（经过单向处理）记录请求次数，最长保存约 9 天，不和你的身份或问题报告对上。</p>
 <p>Mac 上用不了 App Attest 时，App 改用 App Store 签发的下载记录换取这个令牌：把下载记录、设备验证编号和 Apple 的一次性 DeviceCheck 令牌发给服务。下载记录里没有你的名字和邮箱，但有 App Store 按 Apple 账户分配的下载编号。服务只保存下载编号和设备验证编号单向处理后的值，用来限制一份下载记录能用在几台设备上，最长 30 天，不和你的身份或问题报告对上。因滥用被封的，会一直保留，并在 Apple 那边给这台设备留一个标记。</p>
 <p>服务不记录完整的请求地址、片名、令牌或原始 IP 地址，资料和图片的访问日志是关闭的，只记录错误；为了限流，服务在处理请求时会短暂用到你的 IP 地址。资料来自 TMDB 和 Bangumi 番组计划：服务用自己的连接向它们查询（大陆区经由 Nsurator 在 Cloudflare 上的出口），它们看不到你的设备和 IP 地址。</p>
-<p>iPhone、iPad 第一次联网认片前会先征得你的同意。要关掉联网识别：iPhone、iPad 上在「管理 → 影视资料」关掉「联网识别」；Mac 上把文件夹的资料来源设为「只用本地」。</p>
+<p>iPhone、iPad、Apple TV、Vision Pro 第一次联网认片前会先征得你的同意。要关掉联网识别：iPhone、iPad 上在「管理 → 影视资料」关掉「联网识别」；Mac 上把文件夹的资料来源设为「只用本地」；Apple TV 上在「设置 → 影片资料」关掉「在线影片资料」；Vision Pro 上在「设置 → 在线影视资料」关掉「联网识别」。</p>
 <h3>你自己的 TMDB 密钥（选填）</h3>
-<p>只有你填了密钥，并且「问哪边」会问 TMDB 时，App 才用你的密钥直接连接 TMDB，发送搜索文字和你的密钥。密钥存在这台设备的钥匙串里，不经过 Nsurator 的服务器，也不会同步到其他设备。TMDB 按它自己的<a href="https://www.themoviedb.org/privacy-policy">隐私政策</a>处理这些请求。</p>
+<p>只有你填了密钥，并且「问哪边」会问 TMDB 时（Vision Pro 上是 Nsurator 资料库认不准时），App 才用你的密钥直接连接 TMDB，发送搜索文字和你的密钥。密钥存在这台设备的钥匙串里，不经过 Nsurator 的服务器，也不会同步到其他设备。TMDB 按它自己的<a href="https://www.themoviedb.org/privacy-policy">隐私政策</a>处理这些请求。</p>
 </section>
 
 <section id="zh-reports">
 <h2>5. 问题报告</h2>
-<h3>Mac、iPhone、iPad</h3>
+<h3>Mac、iPhone、iPad、Apple TV、Vision Pro</h3>
 <p>你点「发送」时，报告会上传到 Nsurator 的报告服务（<code>www.nsurator.com.cn</code>，位于中国大陆）。报告包含：你选的类别和写的描述、你加的 0–3 个截图或录屏、设备型号、App 与系统版本、诊断信息和本机日志的最近一段（记着最近的操作，例如打开了哪些视频、来自哪个媒体源、播了多久）。诊断和日志<b>可能包含私密空间里的片名和路径</b>；账号、密码等凭据会被滤掉。发送前，App 会告诉你这一点。</p>
+<p>Apple TV 和 Vision Pro 的报告里没有截图、录屏和最近操作的记录。诊断信息是正在播放的视频的片名或文件名、来源、网络状况和播放位置（包括受保护媒体源里的视频），或者媒体源数量、会员类型这类 App 状态。</p>
 <p>报告正文、设备与版本文字、开发者回复、附件名和附件内容都在服务端加密保存（AES-256-GCM）。附件 180 天后自动删除；报告文字、处理状态和开发者回复会保留，供你在「已反馈的问题」里查看。服务不记录请求正文、请求号、查询参数或原始 IP 地址；为了限流，会短暂用到 IP 地址。</p>
 <p>发过报告以后，App 会用报告的请求号去查进度和回复，请求里不带账号或设备标识；服务会记下回复第一次取走的时间。「已反馈的问题」列表经你自己的 iCloud 在你的设备之间同步，见<a href="#zh-icloud">第 7 节</a>。</p>
 <h3>iPhone、iPad 的 1.2.1 和更早版本</h3>
@@ -281,16 +285,17 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <ul>
 <li><b>iPhone、iPad 的影视资料</b>：「管理 → 影视资料」里的「在我的设备间同步」默认打开，同步识别结果、手动修正、版本合并、每台 NAS 的识别方式、NAS 上的观看进度，以及每台 NAS 最近一次扫描的文件清单（文件夹和文件的名字、大小、时间），都加密存放，只有你的设备读得到。NAS 的地址和密码、私密空间、海报、你的 TMDB 密钥和「问哪边」不在其中。在同一页可以把它们从 iCloud 删掉，这台设备上的不动。</li>
 <li><b>Mac 的影视资料</b>：「设置 → 影视资料」里的「在我的设备间同步」也默认打开，只同步 NAS 上的观看进度和每台 NAS 最近一次扫描的文件清单，加密存放，只有你的设备读得到。</li>
+<li><b>Apple TV、Vision Pro 的影视资料</b>：「在我的设备间同步」也默认打开（Apple TV 在「设置 → 影片资料」，Vision Pro 在「设置 → 同步」），同步的内容和 Mac 一样，再加上每台 NAS 打开以后先看哪一页，同样加密存放。</li>
 <li><b>媒体源</b>：新添加的媒体源默认经 iCloud 同步到同一个 Apple 账户下你的其他设备，同步的是地址、名称、线路等设置。只想把它留在这台设备上，就在这个媒体源的「同步到其他设备」里关掉「用 iCloud 同步这个媒体源」。「密码也一起同步」默认打开：密码等登录信息加密同步，只有你的设备读得到，收到后存进各台设备自己的钥匙串。SFTP 的私钥从不同步。网盘的登录总是跟网盘一起同步，同样加密；不想同步，就关掉这个网盘的「同步到其他设备」。这项功能推出前保存的媒体源，更新后也会打开同步，你关掉过的除外。</li>
 <li><b>「已反馈的问题」和「消息」</b>：反馈列表和已读时间经你的 iCloud 同步，文字存在加密字段里。</li>
 </ul>
-<p>iCloud 里 Nsuve 的私有数据库不放私密空间、图片、诊断、日志和截图。</p>
+<p>iCloud 里 Nsuve 的私有数据库不放私密空间（Vision Pro 的例外见<a href="#zh-device">第 2 节</a>）、图片、诊断、日志和截图。</p>
 </section>
 
 <section id="zh-other">
 <h2>8. 其他联网功能</h2>
 <h3>Nsuve 互联</h3>
-<p>配对时，iPhone 或 iPad 扫描 Mac 上显示的二维码，核对 4 位数字，再在 Mac 上点「允许」。配对以后，iPhone、iPad 通过局域网读取 Mac 共享出来的文件夹、片库目录和海报，并直接播放其中的视频；iPhone 上的「送到 Mac」会把你选的视频经局域网送进 Mac 的收件箱。设备之间用 Bonjour 互相发现，连接用固定的证书指纹校验，只在局域网里进行，不经过云端中转。私密空间里的内容不会共享。</p>
+<p>配对时，iPhone 或 iPad 扫描 Mac 上显示的二维码，核对 4 位数字；Apple TV 和 Vision Pro 只核对 6 位数字。然后在 Mac 上点「允许」。配对以后，这些设备通过局域网读取 Mac 共享出来的文件夹、片库目录和海报，并直接播放其中的视频；iPhone 上的「送到 Mac」会把你选的视频经局域网送进 Mac 的收件箱。设备之间用 Bonjour 互相发现，连接用固定的证书指纹校验，只在局域网里进行，不经过云端中转。私密空间里的内容不会共享。</p>
 <h3>投送</h3>
 <p>当你选择 AirPlay、Chromecast、DLNA、Roku 或其他受支持的接收设备时（Mac；iPhone、iPad 上是 AirPlay），所选的媒体数据、媒体资料和播放控制消息会通过你的网络发送到你选的设备。播放期间可能使用临时的本地服务器地址或内存中的访问令牌，会话结束后失效。</p>
 <h3>人物识别（Mac）</h3>
@@ -343,7 +348,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <div class="ph">
   <p class="eb">Legal · English</p>
   <h1 class="t">Privacy Policy</h1>
-  <p class="lead">Nsuve is an app by Nsurator. This policy explains what data Nsuve processes on Mac, iPhone and iPad: what stays on your device, and what leaves it, where it goes and how long it is kept.</p>
+  <p class="lead">Nsuve is an app by Nsurator. This policy explains what data Nsuve processes on Mac, iPhone, iPad, Apple TV and Vision Pro: what stays on your device, and what leaves it, where it goes and how long it is kept.</p>
   <ul class="meta"><li>Effective November 9, 2026</li><li>Last updated December 4, 2026</li></ul>
 </div>
 <div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#en-scope">1. Scope</a></li><li><a href="#en-device">2. What stays on your device</a></li><li><a href="#en-files">3. Files and permissions</a></li><li><a href="#en-library">4. Recognition: Nsurator Library DB and your TMDB key</a></li><li><a href="#en-reports">5. Problem reports</a></li><li><a href="#en-sources">6. NAS, media servers and cloud drives</a></li><li><a href="#en-icloud">7. iCloud sync</a></li><li><a href="#en-other">8. Other online features</a></li><li><a href="#en-tracking">9. What we don't do, and legacy trial builds</a></li><li><a href="#en-retention">10. Retention and security</a></li><li><a href="#en-choices">11. Your choices and rights</a></li><li><a href="#en-contact">12. Children, changes and contact</a></li></ol></nav><main class="doc"><section id="en-scope">
@@ -360,9 +365,11 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <ul>
 <li><b>Mac</b>: Private Space is available only for files archived into the movie library; files on a NAS can't be added. Private files are moved into the hidden <code>.nsurator-private</code> area of that library. This area is hidden but <b>not encrypted</b>. When Private Space is locked, the app removes private titles, artwork and related accessibility elements from lists, search, collections, Spotlight and the interface, and keeps no readable thumbnails.</li>
 <li><b>iPhone and iPad</b>: Private Space is an <b>encrypted</b> vault (256-bit key), unlocked with Face ID (or Touch ID) or the device passcode, and opened from the card at the root of Files.</li>
+<li><b>Vision Pro</b>: Private Space only hides the videos and folders you choose on this device, and opens with Optic ID or the device passcode. Files are not moved or renamed, and they are <b>not encrypted</b>.</li>
 <li>Unlocking is handled by the system's Keychain and biometrics. We don't hold those credentials and can't bypass them.</li>
-<li>AI agents, global search and iCloud sync never reach Private Space. The Apple TV and Vision Pro versions have no Private Space.</li>
+<li>AI agents, global search and iCloud sync never reach Private Space. The Apple TV version has no Private Space.</li>
 <li>One exception: the diagnostics in a problem report you choose to send may include names and paths from Private Space; see <a href="#en-reports">section 5</a>.</li>
+<li>Another exception: the file names of NAS videos hidden on Vision Pro are still in the NAS file list that syncs to your iCloud.</li>
 </ul>
 </section>
 
@@ -370,17 +377,18 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h2>3. Files and permissions</h2>
 <ul>
 <li><b>Mac</b>: the app accesses only folders and files that you select or otherwise authorize through macOS. It uses that access to scan, play, organize, rename, move, archive or delete files when you request those actions. A file is never moved or deleted merely because a folder was scanned.</li>
-<li><b>iPhone and iPad</b>: the app uses only the files you choose: locations you authorize in the Files app, files you import and videos you pick from Photos. Importing stores a copy, and the original stays where it was.</li>
+<li><b>iPhone, iPad and Vision Pro</b>: the app uses only the files you choose: locations you authorize in the Files app, files you import and videos you pick from Photos. Importing stores a copy, and the original stays where it was.</li>
+<li><b>Apple TV</b>: the app accesses only the media sources you add and the Mac you pair.</li>
 <li><b>Camera</b>: used only to scan the Nsuve Link pairing code.</li>
 <li><b>Local network</b>: used for Nsuve Link, casting, finding DLNA devices and media servers on your network, and connecting to a NAS on your local network.</li>
-<li><b>Face ID and Touch ID</b>: the system performs the check; the app only learns whether it succeeded and never receives biometric data.</li>
+<li><b>Face ID, Touch ID and Optic ID</b>: the system performs the check; the app only learns whether it succeeded and never receives biometric data.</li>
 </ul>
 </section>
 
 <section id="en-library">
 <h2>4. Recognition: Nsurator Library DB and your TMDB key</h2>
 <h3>Nsurator Library DB</h3>
-<p>Online recognition is on by default. To recognize a film or show, the app sends the Nsurator Library DB service:</p>
+<p>Online recognition is on by default, and off by default on Apple TV. To recognize a film or show, the app sends the Nsurator Library DB service:</p>
 <ul>
 <li>search text, usually the title, year and season and episode numbers worked out from the file name;</li>
 <li>an external ID when you identify a title by one (such as a TMDB, IMDb or TVDB ID), and the languages you want the information and titles in;</li>
@@ -389,15 +397,16 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p>The app never sends your video files. The service runs in two regions: mainland China (<code>www.nsurator.com.cn</code>) and the United States (<code>meta-us.nsurator.com</code>). On devices that support it, the app uses Apple's App Attest to prove that requests come from a genuine copy of Nsuve, and receives an access token valid for 24 hours; this does not involve your Apple Account details. To prevent abuse and enforce rate limits, the service counts requests by a one-way processed identifier of Nsuve's attestation key on this device, keeps the count for up to about 9 days, and never links it to your identity or to a problem report.</p>
 <p>On a Mac where App Attest isn't available, the app gets this token with the download record signed by the App Store instead: it sends the service the download record, the device verification ID and a one-time DeviceCheck token from Apple. The download record holds no name or email address, but it does carry a download ID the App Store assigns per Apple Account. The service keeps only one-way processed values of the download ID and the device verification ID, to limit how many devices one download record can be used on, for up to 30 days, and never links them to your identity or to a problem report. For those blocked for abuse, the values are kept, and a flag is set for the device with Apple.</p>
 <p>The service does not log full request URLs, titles, tokens or raw IP addresses; access logs for information and image requests are turned off, and only errors are recorded. To enforce rate limits, the service briefly uses your IP address while it handles a request. The data comes from TMDB and Bangumi: the service queries them over its own connections (in the mainland China region, through Nsurator's own outbound relay on Cloudflare), so they don't see your device or IP address.</p>
-<p>On iPhone and iPad, the app asks for your consent before its first online recognition. To turn online recognition off: on iPhone and iPad, turn off Recognize Online in Manage → Movie &amp; Show Info; on the Mac, set a folder's information source to Local only.</p>
+<p>On iPhone, iPad, Apple TV and Vision Pro, the app asks for your consent before its first online recognition. To turn online recognition off: on iPhone and iPad, turn off Recognize Online in Manage → Movie &amp; Show Info; on the Mac, set a folder's information source to Local only; on Apple TV, turn off Online Movie &amp; Show Info in Settings → Movie &amp; Show Info; on Vision Pro, turn off Recognize Online in Settings → Online Movie Info.</p>
 <h3>Your own TMDB key (optional)</h3>
-<p>Only if you add a key, and the Ask setting includes TMDB, does the app connect to TMDB directly, sending the search text and your key. The key is stored in the Keychain on that device, never passes through Nsurator's servers and is not synced to your other devices. TMDB processes these requests under its own <a href="https://www.themoviedb.org/privacy-policy">privacy policy</a>.</p>
+<p>Only if you add a key, and the Ask setting includes TMDB (on Vision Pro, when Nsurator Library DB can't confirm a match), does the app connect to TMDB directly, sending the search text and your key. The key is stored in the Keychain on that device, never passes through Nsurator's servers and is not synced to your other devices. TMDB processes these requests under its own <a href="https://www.themoviedb.org/privacy-policy">privacy policy</a>.</p>
 </section>
 
 <section id="en-reports">
 <h2>5. Problem reports</h2>
-<h3>Mac, iPhone and iPad</h3>
+<h3>Mac, iPhone, iPad, Apple TV and Vision Pro</h3>
 <p>When you click Send, the report is uploaded to Nsurator's report service (<code>www.nsurator.com.cn</code>, located in mainland China). It contains the category you chose and what you wrote, the 0–3 screenshots or screen recordings you added, the device model, the app and system versions, diagnostics and the most recent part of the on-device log (a record of recent actions, such as which videos were opened, from which media source and for how long). Diagnostics and logs <b>may include the names and paths of items in Private Space</b>; credentials such as account names and passwords are filtered out. The app tells you this before you send.</p>
+<p>Reports from Apple TV and Vision Pro hold no screenshots, screen recordings or record of recent actions. Their diagnostics hold the title or file name, source, network conditions and position of the video being played (including videos in protected sources), or the state of the app, such as how many media sources you have and your membership type.</p>
 <p>The report text, device and version details, developer replies, attachment names and attachment contents are stored encrypted on the server (AES-256-GCM). Attachments are deleted automatically after 180 days; the report text, its status and developer replies are kept so you can see them in Sent Reports. The service does not log request bodies, request IDs, query parameters or raw IP addresses; it briefly uses IP addresses to enforce rate limits.</p>
 <p>After you send a report, the app uses its request ID to check for progress and replies. The request carries no account or device identifier, and the service records when a reply is first fetched. The Sent Reports list syncs between your devices through your own iCloud; see <a href="#en-icloud">section 7</a>.</p>
 <h3>iPhone and iPad, version 1.2.1 and earlier</h3>
@@ -429,16 +438,17 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <ul>
 <li><b>Movie &amp; Show Info on iPhone and iPad</b>: Sync Across My Devices in Manage → Movie &amp; Show Info is on by default. It syncs recognition results, manual corrections, merged versions, how each NAS is recognized, watch progress for titles on a NAS, and the file list from each NAS's latest scan (folder and file names, sizes and dates), all encrypted and readable only by your devices. NAS addresses and passwords, Private Space, posters, your TMDB key and Ask setting are not included. You can delete them from iCloud on the same page without touching this device.</li>
 <li><b>Movies &amp; TV on the Mac</b>: Sync Across My Devices in Settings → Movies &amp; TV is also on by default. It syncs only watch progress for titles on a NAS and the file list from each NAS's latest scan, encrypted and readable only by your devices.</li>
+<li><b>Movies &amp; TV on Apple TV and Vision Pro</b>: Sync Across My Devices is also on by default (in Settings → Movie &amp; Show Info on Apple TV, in Settings → Sync on Vision Pro). It syncs the same things as on the Mac, plus which page each NAS opens to, encrypted the same way.</li>
 <li><b>Media sources</b>: a media source you add syncs through iCloud by default to your other devices on the same Apple Account, with its address, name, routes and other settings. To keep a source on this device only, turn off Sync This Source with iCloud on that source's Sync to Other Devices page. Sync Passwords Too is on by default: passwords and other sign-in details sync encrypted, readable only by your devices, and each device keeps them in its own Keychain. An SFTP private key never syncs. A cloud drive's sign-in always syncs with the drive, encrypted the same way; to stop it, turn off Sync to Other Devices for that drive. Sources saved before this feature existed also start syncing after the update, unless you turned syncing off for them.</li>
 <li><b>Sent Reports and Notifications</b>: the list of reports and which notifications you have read sync through your iCloud, with the text in encrypted fields.</li>
 </ul>
-<p>Nothing in Nsuve's private database in iCloud includes Private Space, images, diagnostics, logs or screenshots.</p>
+<p>Nothing in Nsuve's private database in iCloud includes Private Space (see <a href="#en-device">section 2</a> for the exception on Vision Pro), images, diagnostics, logs or screenshots.</p>
 </section>
 
 <section id="en-other">
 <h2>8. Other online features</h2>
 <h3>Nsuve Link</h3>
-<p>To pair, your iPhone or iPad scans the code shown on the Mac, you compare 4 digits, and you click Allow on the Mac. After that, the iPhone or iPad reads the folders, library listing and posters the Mac shares over your local network and plays their videos directly; Send to Mac on the iPhone sends videos you choose to the Mac's Inbox over the local network. Devices find each other with Bonjour, connections are checked against a pinned certificate fingerprint, and everything stays on your local network with no cloud relay. Nothing in Private Space is shared.</p>
+<p>To pair, your iPhone or iPad scans the code shown on the Mac and you compare 4 digits; on Apple TV and Vision Pro you only compare 6 digits. Then you click Allow on the Mac. After that, these devices read the folders, library listing and posters the Mac shares over your local network and play their videos directly; Send to Mac on the iPhone sends videos you choose to the Mac's Inbox over the local network. Devices find each other with Bonjour, connections are checked against a pinned certificate fingerprint, and everything stays on your local network with no cloud relay. Nothing in Private Space is shared.</p>
 <h3>Casting</h3>
 <p>When you choose AirPlay, Chromecast, DLNA, Roku or another supported receiver (on the Mac; AirPlay on iPhone and iPad), the selected media bytes, media information and playback-control messages may be sent over your network to the device you selected. Temporary local-server URLs or in-memory access tokens may be used during that session and expire when the session ends.</p>
 <h3>People recognition (Mac)</h3>

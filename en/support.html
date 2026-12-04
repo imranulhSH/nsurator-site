@@ -537,13 +537,13 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 
 <section id="oss-s4" data-s="s4">
 <h2>Mac · Library and on-device recognition</h2>
-<p>The library uses the SQLite that ships with macOS (public domain), not bundled separately. People recognition runs on your Mac: the runtime ships with the app, and the two model files are downloaded to the Mac the first time you open recognition.</p>
+<p>The library uses the SQLite that ships with macOS (public domain), not bundled separately. People recognition runs on your Mac: the runtime ships with the app, and you import the two model files yourself.</p>
 <div class="tbl wide"><div class="tbl-s"><table>
 <thead><tr><th>Component</th><th>License</th><th>Used for</th></tr></thead>
 <tbody>
 <tr><td>ONNX Runtime 1.23.2</td><td>MIT</td><td>Microsoft. Runs the face-detection and feature-extraction models on device.</td></tr>
-<tr><td>AuraFace-v1 (glintr100.onnx · af6d057)</td><td>Apache-2.0</td><td>fal.ai. Face feature-extraction model, downloaded from Hugging Face on first use.</td></tr>
-<tr><td>YuNet (face_detection_yunet_2023mar.onnx)</td><td>MIT</td><td>OpenCV Zoo / Shiqi Yu. Face-detection model, downloaded from GitHub on first use.</td></tr>
+<tr><td>AuraFace-v1 (glintr100.onnx · af6d057)</td><td>Apache-2.0</td><td>fal.ai. Face feature-extraction model, which you import yourself.</td></tr>
+<tr><td>YuNet (face_detection_yunet_2023mar.onnx)</td><td>MIT</td><td>OpenCV Zoo / Shiqi Yu. Face-detection model, which you import yourself.</td></tr>
 </tbody>
 </table></div></div>
 </section>
