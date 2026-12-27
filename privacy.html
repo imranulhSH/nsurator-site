@@ -214,7 +214,8 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li><b>iPhone、iPad</b>：私密空间是一个<b>加密</b>保险库（256 位密钥），用面容 ID（或触控 ID）或设备密码解锁，入口在「文件」根目录的卡片上。</li>
 <li><b>Vision Pro</b>：私密空间只在这台设备上隐藏你选的视频和文件夹，用 Optic ID 或设备密码打开。文件不移动、不改名，也<b>没有加密</b>。</li>
 <li>Apple 设备的解锁凭据由系统的钥匙串与生物识别管理，我们不持有，也无法绕过。</li>
-<li><b>Android</b> 的私密空间单独解锁。支持私密副本加密的版本会分块加密存入私密空间的本地视频副本和本地字幕。旧副本在解锁后逐项升级，空间不足或处理被中断时，部分文件可能仍未加密。加密范围不包括相册或原位置的文件、远程媒体、片名等片库记录，以及你主动导出或交给其他设备的副本。</li>
+<li><b>Android</b> 的私密空间单独解锁。新版会分块加密存入私密空间的本地视频副本和本地字幕，还会单独加密本机的私密条目（含片名）、私密标签和文件夹，以及从私密视频生成的缩略图。App 内保存的资料快照会自动加密。</li>
+<li>旧副本在解锁后逐项升级。空间不足或处理中断时，部分旧文件可能仍未加密。普通片库、索引和外部备份不保证加密。此保护不涵盖相册或原位置的文件、远程媒体，以及你主动导出或交给其他设备的副本。</li>
 <li>密钥由本机 Android Keystore 保护。普通备份不含私密内容。清除 App 数据、卸载或换机可能导致私密副本无法恢复，请另行保留重要原件。为避免旧备份把已永久删除的私密项目恢复到普通片库，App 在本机保留相应的项目编号，清除 App 数据时一并删除。</li>
 <li>AI 智能体、全局搜索和 iCloud 同步都碰不到私密空间。Apple TV 版没有私密空间。</li>
 <li>例外：你主动发送的问题报告里，诊断信息可能包含私密空间里的名称和路径，见<a href="#zh-reports">第 5 节</a>。</li>
@@ -379,7 +380,8 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <li><b>iPhone and iPad</b>: Private Space is an <b>encrypted</b> vault (256-bit key), unlocked with Face ID (or Touch ID) or the device passcode, and opened from the card at the root of Files.</li>
 <li><b>Vision Pro</b>: Private Space only hides the videos and folders you choose on this device, and opens with Optic ID or the device passcode. Files are not moved or renamed, and they are <b>not encrypted</b>.</li>
 <li>On Apple devices, unlocking is handled by the system's Keychain and biometrics. We don't hold those credentials and can't bypass them.</li>
-<li><b>Android</b> requires a separate unlock for Private Space. Versions with private copy encryption encrypt local video copies and local subtitle files in Private Space in chunks. Older copies are upgraded one at a time after you unlock. Some files may remain unencrypted if space runs out or the process stops. This protection does not cover originals in your gallery or elsewhere, remote media, library records such as titles, or copies you export or send to another device.</li>
+<li><b>Android</b> requires a separate unlock for Private Space. Newer versions encrypt local video copies and local subtitle files in Private Space in chunks. They separately encrypt private entries stored on this device (including titles), private tags and folders, and thumbnails generated from private videos. Nsuve automatically encrypts the metadata snapshot it saves within the app.</li>
+<li>Older copies are upgraded one at a time after you unlock. Some older files may remain unencrypted if space runs out or the process stops. Encryption is not guaranteed for the public library, indexes or external backups. This protection does not cover originals in your gallery or elsewhere, remote media, or copies you export or send to another device.</li>
 <li>Android Keystore on this device protects the keys. Ordinary backups exclude private content. Clearing app data, uninstalling or changing phones can make private copies unrecoverable. Keep important originals separately. To stop old backups from returning permanently deleted private items to the public library, the app keeps their item IDs locally until you clear app data.</li>
 <li>AI agents, global search and iCloud sync never reach Private Space. The Apple TV version has no Private Space.</li>
 <li>One exception: the diagnostics in a problem report you choose to send may include names and paths from Private Space; see <a href="#en-reports">section 5</a>.</li>
