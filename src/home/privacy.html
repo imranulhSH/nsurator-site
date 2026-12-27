@@ -261,16 +261,18 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h3>Mac、iPhone、iPad、Apple TV、Vision Pro</h3>
 <p>你点「发送」时，报告会上传到 Nsurator 的报告服务（<code>www.nsurator.com.cn</code>，位于中国大陆）。报告包含：你选的类别和写的描述、你加的 0–3 个截图或录屏、设备型号、App 与系统版本、诊断信息和本机日志的最近一段（记着最近的操作，例如打开了哪些视频、来自哪个媒体源、播了多久）。诊断和日志<b>可能包含私密空间里的片名和路径</b>；账号、密码等凭据会被滤掉。发送前，App 会告诉你这一点。</p>
 <p>Apple TV 和 Vision Pro 的报告里没有截图、录屏和最近操作的记录。诊断信息是正在播放的视频的片名或文件名、来源、网络状况和播放位置（包括受保护媒体源里的视频），或者媒体源数量、会员类型这类 App 状态。</p>
-<p>报告正文、设备与版本文字、开发者回复、附件名和附件内容都在服务端加密保存（AES-256-GCM）。附件 180 天后自动删除；报告文字、处理状态和开发者回复会保留，供你在「已反馈的问题」里查看。服务不记录请求正文、请求号、查询参数或原始 IP 地址；为了限流，会短暂用到 IP 地址。</p>
+<p>报告正文、设备与版本文字、开发者回复、附件名和附件内容都在服务端加密保存（AES-256-GCM）。附件内容在 180 天后自动删除。加密的附件名、报告文字、处理状态和开发者回复随报告保留。服务不会把请求正文、请求号、查询参数或原始 IP 地址写入访问日志。</p>
 <p>发过报告以后，App 会用报告的请求号去查进度和回复，请求里不带账号或设备标识；服务会记下回复第一次取走的时间。「已反馈的问题」列表经你自己的 iCloud 在你的设备之间同步，见<a href="#zh-icloud">第 7 节</a>。</p>
 <h3>Android</h3>
-<p>你发送报告或补充说明时，Nsuve 会把你填写的内容、选择的类别、报告或补充说明编号及你主动添加的附件发到位于中国大陆的 <code>www.nsurator.com.cn</code>。普通反馈每次可附最多 3 个截图或录屏。请先检查画面、声音和文字中是否有不想分享的信息。</p>
-<p>从私密空间提交的反馈会发送你填写的文字，不含附件。开发者的回复可能引用原文，因此不会显示在「消息」页。</p>
-<p>请求带有 App 和系统版本、设备型号。报告另含设备厂商，播放相关类别可能附上最近一次播放错误。暂时发不出去时，App 会把待发内容保存在本机并重试。发送后按报告编号查询进度和回复。Android 不通过 iCloud 同步报告。服务器的保存期限和删除方式见第 10、11 节。</p>
+<p>你发送报告或补充说明时，Nsuve 会把你填写的文字、报告或补充说明编号、设备型号、App 和系统版本发到位于中国大陆的 <code>www.nsurator.com.cn</code>。新报告还包含你选择的类别。</p>
+<p>普通报告会附带诊断文件，包含设备厂商信息。涉及播放问题时，文件还可能包含最近一次播放错误。普通报告和补充说明每次可添加最多 3 个截图或录屏。请先检查画面、声音和文字中是否有不想分享的信息。</p>
+<p>从私密空间发送的报告只包含你填写的原文、类别、报告编号、设备型号、App 和系统版本。Nsuve 不会另附设备厂商信息、诊断文件、播放错误、截图或录屏。开发者的回复可能引用原文，因此不会显示在「消息」页。</p>
+<p>暂时发不出去时，App 会把待发内容保存在本机并重试。发送后按报告编号查询进度和回复。Android 不通过 iCloud 同步报告。服务器的保存期限和删除方式见第 10、11 节。</p>
 <h3>iPhone、iPad 的 1.2.1 和更早版本</h3>
 <p>报告通过「邮件」发到 support@nsurator.com，我们会收到你的发件地址，以及你在「邮件」里设的发件人名字。附件里有诊断信息和本机播放日志：播放日志记着最近打开了哪些视频、来自哪个媒体源、播了多久，同样可能包含私密空间里的名称。邮件由你的邮件服务商和我们的邮箱服务商传递和保存。</p>
 <h3>用途</h3>
 <p>报告只用来查找和修复你报告的问题，不会公开。想删除服务器上的某份报告，请写信给我们并附上报告编号。</p>
+<p id="zh-report-rate">为防止滥用，服务对发送报告、补充说明、查询进度和读取公告分别限流。服务根据来源 IP 地址和请求类型计算一个标记，短期保存标记和请求时间。限流记录不含原始 IP 地址。默认按最近 1 小时的请求计数，过期记录在后续请求时清理。</p>
 </section>
 
 <section id="zh-sources">
@@ -330,8 +332,9 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h3>AI 工具（Mac）</h3>
 <p>AI 连接默认关闭，内置服务只在本机回环地址上。你连接第三方 AI 或自动化工具后，只有你授权的资料和操作会提供给它，私密空间永远不在其中。Nsuve 不会自动把片库数据库上传到任何 AI 服务；但你连接的工具可能把它拿到的结果发给它自己的远端模型，这部分由该工具的提供方按其政策处理。</p>
 <h3>公告</h3>
-<p>Apple 设备上的 App 会从 Nsurator 的服务器（<code>www.nsurator.com.cn</code>，位于中国大陆）读取公告。请求里有会员类型（免费、试用、订阅或终身）、App Store 的国家或地区和设备类别，用来挑出给你的公告；不带账号或设备标识，服务器也不记录。为了限流，会短暂用到 IP 地址。</p>
+<p>Apple 设备上的 App 会从 Nsurator 的服务器（<code>www.nsurator.com.cn</code>，位于中国大陆）读取公告。请求里有会员类型（免费、试用、订阅或终身）、App Store 的国家或地区和设备类别，用来挑出给你的公告；不带账号或设备标识，服务器也不记录。</p>
 <p>Android 会自动向同一服务查询公共公告，可能附带缓存版本号，以便只获取更新。请求不附带会员类型、商店地区或设备编号。</p>
+<p>各平台读取公告时，服务会根据来源 IP 地址限流，详见<a href="#zh-report-rate">第 5 节</a>。</p>
 <h3>购买</h3>
 <p>App Store 的购买和订阅由 Apple 处理。Nsuve 只接收交易和权益状态并保存在本地，不会收到你的完整银行卡资料。请参阅<a href="https://www.apple.com/legal/privacy/">《Apple 隐私政策》</a>。</p>
 <p>Apple 设备上的 App 会在启动时，以及回到前台且距上次超过一小时时，从官网读取一个公开的购买配置文件（<code>nsurator.com/app/nsuve-purchase.json</code>，中国站有一份镜像），它决定早鸟优惠是否开启、哪些购买项目在售。这个请求不附带账户、设备标识、购买记录或任何其他个人资料。</p>
@@ -350,7 +353,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <ul>
 <li>本地数据会一直留在你的设备上，直到你将其删除。卸载 App 不一定会删除媒体文件、影片库文件夹、备份或钥匙串项目。</li>
 <li>Nsurator 资料库不保存访问日志，只记录排查故障所需的错误。</li>
-<li>问题报告的附件 180 天后自动删除；报告文字、处理状态和开发者回复会保留，你可以写信要求删除。</li>
+<li>问题报告的附件内容在 180 天后自动删除。你可以写信要求删除报告及其余记录。</li>
 <li>百度网盘中转服务加密保存的 OAuth 授权结果仅在短期交付和重试窗口内保存，最长不超过 24 小时，之后会清除机密内容。为保证可靠性和防止滥用，最少量的终态交易记录和安全日志可能被短期保留。</li>
 <li>iCloud 里的数据存在你自己的 iCloud 账户里，直到你删除。</li>
 <li>你通过邮件发给我们的信息，会在解决问题和履行法律义务所需的期间内保存。</li>
@@ -442,16 +445,18 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h3>Mac, iPhone, iPad, Apple TV and Vision Pro</h3>
 <p>When you click Send, the report is uploaded to Nsurator's report service (<code>www.nsurator.com.cn</code>, located in mainland China). It contains the category you chose and what you wrote, the 0–3 screenshots or screen recordings you added, the device model, the app and system versions, diagnostics and the most recent part of the on-device log (a record of recent actions, such as which videos were opened, from which media source and for how long). Diagnostics and logs <b>may include the names and paths of items in Private Space</b>; credentials such as account names and passwords are filtered out. The app tells you this before you send.</p>
 <p>Reports from Apple TV and Vision Pro hold no screenshots, screen recordings or record of recent actions. Their diagnostics hold the title or file name, source, network conditions and position of the video being played (including videos in protected sources), or the state of the app, such as how many media sources you have and your membership type.</p>
-<p>The report text, device and version details, developer replies, attachment names and attachment contents are stored encrypted on the server (AES-256-GCM). Attachments are deleted automatically after 180 days; the report text, its status and developer replies are kept so you can see them in Sent Reports. The service does not log request bodies, request IDs, query parameters or raw IP addresses; it briefly uses IP addresses to enforce rate limits.</p>
+<p>The report text, device and version details, developer replies, attachment names and attachment contents are stored encrypted on the server (AES-256-GCM). Attachment contents are deleted automatically after 180 days. Encrypted attachment names, the report text, status and developer replies remain with the report in Sent Reports. The service keeps request bodies, request IDs, query parameters and raw IP addresses out of access logs.</p>
 <p>After you send a report, the app uses its request ID to check for progress and replies. The request carries no account or device identifier, and the service records when a reply is first fetched. The Sent Reports list syncs between your devices through your own iCloud; see <a href="#en-icloud">section 7</a>.</p>
 <h3>Android</h3>
-<p>When you send a report or follow-up, Nsuve sends your text, chosen category, report or follow-up ID and any attachments to <code>www.nsurator.com.cn</code> in mainland China. Ordinary reports can include up to three screenshots or screen recordings at a time. Check the images, audio and text for anything you want to keep private.</p>
-<p>Reports submitted from Private Space include the text you enter and no attachments. Developer replies may quote your report, so Nsuve keeps them out of Messages.</p>
-<p>Requests include the app and OS versions and device model. Reports also include the manufacturer and may include the latest playback error for playback issues. If delivery is delayed, the app keeps the pending content on your device and retries. It uses the report ID to check progress and replies. Android does not sync these reports through iCloud. Sections 10 and 11 explain server retention and deletion.</p>
+<p>When you send a report or follow-up, Nsuve sends your text, the report or follow-up ID, your device model and the app and OS versions to <code>www.nsurator.com.cn</code> in mainland China. New reports also include the category you chose.</p>
+<p>Ordinary reports include a diagnostic file with the device manufacturer. For playback issues, the file may also include the latest playback error. You can add up to three screenshots or screen recordings to each ordinary report or follow-up. Check the images, audio and text for anything you want to keep private.</p>
+<p>Reports from Private Space include only your text, the category, the report ID, your device model, the app version and the OS version. Nsuve does not add manufacturer details, diagnostic files, playback errors, screenshots or recordings. Developer replies may quote your report, so Nsuve keeps them out of Messages.</p>
+<p>If delivery is delayed, the app keeps the pending content on your device and retries. It uses the report ID to check progress and replies. Android does not sync these reports through iCloud. Sections 10 and 11 explain server retention and deletion.</p>
 <h3>iPhone and iPad, version 1.2.1 and earlier</h3>
 <p>Reports are sent by Mail to support@nsurator.com, so we receive your sending address and the sender name set in Mail. Diagnostics and the on-device playback log are attached: the playback log records which videos were opened recently, from which media source and for how long, and these may also include names from Private Space. The email is carried and stored by your email provider and ours.</p>
 <h3>Use</h3>
 <p>Reports are used only to find and fix the problem you reported, and are never made public. To have a report deleted from the server, email us with its report number.</p>
+<p id="en-report-rate">To prevent abuse, the service sets separate rate limits for reports, follow-ups, status checks and announcements. It briefly stores a value derived from the source IP address and request type, along with request timestamps. These records contain no raw IP addresses. By default, the service counts requests over the past hour and clears expired records as new requests arrive.</p>
 </section>
 
 <section id="en-sources">
@@ -511,8 +516,9 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <h3>AI tools (Mac)</h3>
 <p>AI connections are off by default, and the built-in service is limited to the local loopback interface. If you connect a third-party AI or automation tool, only the data and actions you authorize are made available to it, and Private Space never is. Nsuve does not automatically upload your library database to any AI service, but the tool you connect may send what it receives to its own remote model; that is handled by the tool's provider under its own policy.</p>
 <h3>Announcements</h3>
-<p>On Apple devices, the app reads announcements from Nsurator's server (<code>www.nsurator.com.cn</code>, located in mainland China). The request carries your membership type (free, trial, subscription or lifetime), your App Store country or region and the kind of device, which decide the announcements you get. It carries no account or device identifier, and the server does not record it. To enforce rate limits, the server briefly uses your IP address.</p>
+<p>On Apple devices, the app reads announcements from Nsurator's server (<code>www.nsurator.com.cn</code>, located in mainland China). The request carries your membership type (free, trial, subscription or lifetime), your App Store country or region and the kind of device, which decide the announcements you get. It carries no account or device identifier, and the server does not record it.</p>
 <p>Android automatically checks the same service for public announcements. Requests can include a cache version to fetch updates and omit membership type, store region and device ID.</p>
+<p>On all platforms, the service limits how often each IP address can request announcements. See <a href="#en-report-rate">section 5</a>.</p>
 <h3>Purchases</h3>
 <p>App Store purchases and subscriptions are processed by Apple. Nsuve receives transaction and entitlement status and stores entitlement state locally; it does not receive your full payment-card details. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
 <p>At launch, and when it returns to the foreground more than an hour after the last check, the app on Apple devices reads a public purchase configuration file from the official website (<code>nsurator.com/app/nsuve-purchase.json</code>, mirrored on the China site), which sets whether the early-bird offer is on and which purchases are offered. The request carries no account information, device identifiers, purchase records or other personal data.</p>
@@ -531,7 +537,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <ul>
 <li>Local data remains on your device until you delete it. Removing the app may not remove media files, library folders, backups or Keychain entries.</li>
 <li>Nsurator Library DB keeps no access logs, only the errors needed to troubleshoot the service.</li>
-<li>Problem-report attachments are deleted automatically after 180 days; the report text, status and developer replies are kept, and you can ask us to delete them.</li>
+<li>Problem-report attachment contents are deleted automatically after 180 days. You can ask us to delete the report and its remaining records.</li>
 <li>The Baidu Netdisk broker retains encrypted OAuth results only for delivery and retries, for up to 24 hours. It then clears the secret payloads. Minimal terminal transaction records and security logs may be retained briefly for reliability and abuse prevention.</li>
 <li>Data in iCloud stays in your own iCloud account until you delete it.</li>
 <li>Information you email us is retained as needed to resolve the request and meet legal obligations.</li>
