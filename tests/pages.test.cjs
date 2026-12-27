@@ -13,6 +13,25 @@ const scripts = (html) => [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].ma
 const GUIDES = ['index', 'build-your-library', 'connect-sources', 'organize-and-deduplicate', 'watch-and-resume', 'make-a-collection', 'every-screen', 'connect-ai-tools', 'backup-and-move'];
 const guidePath = (g, lang) => 'guides/' + (lang === 'en' ? 'en/' : '') + (g === 'index' ? 'index.html' : g + '.html');
 
+for (const lang of ['zh', 'en']) {
+  test(`${lang}: both layouts and the support guides agree on platform availability`, () => {
+    const dir = lang === 'en' ? 'en/' : '';
+    const home = read('nsuve/' + dir + 'index.html');
+    const soon = lang === 'en' ? /coming soon to Windows and Android|Windows and Android versions are coming soon/i : /Windows 和 Android 版即将推出/;
+    for (const cls of ['wph-req', 'wm-hero-req']) {
+      const status = home.split('class="' + cls + '">')[1].split('\n')[0];
+      const [available, upcoming] = status.split('<br>');
+      assert.match(available, /Mac.*iPhone.*iPad.*Apple TV.*Vision Pro/);
+      assert.match(upcoming, soon);
+    }
+    assert.doesNotMatch(home, /screens-soon/);
+    for (const page of [home, read(dir + 'support.html'), read(guidePath('index', lang)), read(guidePath('every-screen', lang))]) {
+      assert.match(page, soon);
+      assert.doesNotMatch(page, /Mac 版即将|上线的 Mac|Mac version (?:is )?coming soon|Mac when it arrives|Mac version when it launches/i);
+    }
+  });
+}
+
 // run a page's first (language) script
 function boot(page, { query = '', hash = '', saved = null, blocked = false } = {}) {
   const storage = new Map(saved === null ? [] : [['nsurator-site-lang', saved]]);
