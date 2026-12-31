@@ -1,0 +1,86 @@
+{"title": "Connect AI tools to Nsuve · Nsuve Guides", "desc": "Turn on the local connection on the Mac's AI Agents page, grant permissions one at a time, then hook up Claude Code, Codex, Cursor and others to find films and control playback.", "nav": "/guides/en/"}
+<div class="ph">
+  <p class="eb"><a href="/guides/en/">Guides</a> · Going further</p>
+  <h1 class="t">Let AI find your films</h1>
+  <p class="lead">Once connected, one sentence is enough for an AI tool to find a film, start it or build a collection. What it can see and change is up to you, one permission at a time.</p>
+  <ul class="meta"><li>6 min read</li><li>For Mac · Pro</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#before">Before you start</a></li><li><a href="#turn-on">Turn on the connection, then grant permissions</a></li><li><a href="#connect">Hook up your AI tool</a></li><li><a href="#ask">Things you can ask today</a></li><li><a href="#not-yet">What it can't do</a></li></ol></nav><main class="doc" id="main"><section id="before">
+<h2>Before you start</h2>
+<ul>
+<li><b>It's a Pro feature on the Mac.</b> On Free you can still open the page, but connected tools only get "This is a Pro feature". There are no AI agents on iPhone or iPad.</li>
+<li><b>It only connects on this Mac.</b> Nsuve listens on the loopback address 127.0.0.1, so nothing on your network or the internet can reach it. AI tools come in through the <code>nsuve</code> command-line tool that ships with Nsuve and never touch your library files.</li>
+<li><b>Private Space is always excluded</b>, even when it's unlocked.</li>
+<li><b>Results may leave this Mac.</b> Nsuve hands a tool only what you've opened up to it. Whether the tool sends those results on to a remote model is up to the tool.</li>
+</ul>
+</section>
+
+<section id="turn-on">
+<h2>Turn on the connection, then grant permissions</h2>
+<ol class="steps">
+<li>In the workbench sidebar, under Tools, click AI Agents.</li>
+<li>Turn on Allow AI Connections. When the line below reads Running · 127.0.0.1 with a port number, it's on.</li>
+<li>Under Permissions, turn on only what you need right now. All ten switches start off; for your first try, turn on just Read Library.</li>
+<li>Under How Often to Ask, choose whether changes wait for you. Always Ask is the default. Big Changes lets small edits run and asks before files, over 10 items or a whole folder. Full Access turns everything on and never asks; Private Space stays out.</li>
+</ol>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/agents-mac.en.jpg" alt="The AI Agents page on the Mac: Allow AI Connections is on and running on 127.0.0.1, with switches for Read Library, Read Playback and Read Sources" width="1600" height="575" loading="lazy" decoding="async"><figcaption>The AI Agents page: the main switch and status at the top, permissions one by one below.</figcaption></figure>
+<div class="tbl"><div class="tbl-s"><table>
+<thead><tr><th>Permission</th><th>Lets a tool</th></tr></thead>
+<tbody>
+<tr><td>Read Library</td><td>Search videos, people, tags, collections and file paths</td></tr>
+<tr><td>Read Playback</td><td>See what's playing, the progress and the queue</td></tr>
+<tr><td>Read Sources</td><td>See videos, people and folders on NAS, cloud drives and Emby, Jellyfin and Plex</td></tr>
+<tr><td>Control Playback</td><td>Open, play, pause, stop, seek, skip, change the volume and move through the queue</td></tr>
+<tr><td>Edit Video Details</td><td>Change favorites, ratings, tags, people, notes and collections; never moves files</td></tr>
+<tr><td>Fix Matches</td><td>Correct titles, episodes and posters; video files stay untouched, and recognition keeps your choices</td></tr>
+<tr><td>Edit Media Servers</td><td>Mark watched and favorites on Emby, Jellyfin and Plex</td></tr>
+<tr><td>Recognize People</td><td>Analyze faces, scan the library, confirm or dismiss suggestions</td></tr>
+<tr><td>Archive Files</td><td>Move Inbox videos into the library by your archive rules, previewing first</td></tr>
+<tr><td>Clean Up Duplicates</td><td>Move extra copies to the Trash; never a permanent delete</td></tr>
+</tbody>
+</table></div></div>
+<p>Methods under each switch lists exactly which tool methods it unlocks. Turning off the main switch disables every permission at once but remembers how each was set; meanwhile every call a tool makes is refused.</p>
+</section>
+
+<section id="connect">
+<h2>Hook up your AI tool</h2>
+<p>Connect a tool has ten presets: Claude Code, Codex, Cursor, Windsurf, VS Code, Gemini CLI, Qoder, WorkBuddy, Kimi CLI and Grok. The ones installed on this Mac are marked Detected. Nsuve never edits another app's settings. It gives you the command or config, and you add it.</p>
+<ol class="steps">
+<li>Select the tool you want to connect.</li>
+<li>For command-line tools such as Claude Code, Codex and Gemini CLI, click Copy Command and run it once in Terminal. It reconnects on every launch after that.</li>
+<li>Cursor, Windsurf and WorkBuddy use a config file. Click Copy Config, merge it into the file named on the page, then restart the tool; Show Config File finds it in Finder. For Cursor you can also just click Install in Cursor.</li>
+<li>Back in the tool, ask a read-only question to check the connection.</li>
+</ol>
+<p>For Claude Code, the copied command looks roughly like <code>claude mcp add --transport stdio --scope user nsuve -- …/nsuve mcp serve --client claude</code>. The middle part is the path to the <code>nsuve</code> tool on your Mac, so copy it from your own app rather than from here.</p>
+<h3>Access tokens</h3>
+<p>By default every tool shares one access token, and the page shows only its last four characters. If you think it has leaked, click Rotate; connected tools pick up the new one on their next call. You can also click Issue next to Own Token to give a single tool its own, which lets you make that tool Read-only or Revoke it on its own.</p>
+</section>
+
+<section id="ask">
+<h2>Things you can ask today</h2>
+<p>Start with a read-only question whose answer is easy to check. Each example lists the permissions it needs.</p>
+<ul>
+<li>"Which Christopher Nolan films are in my library? Just list them, don't change anything." (Read Library)</li>
+<li>"What arrived on the NAS this week?" (Read Library and Read Sources)</li>
+<li>"This one is wrong. Change it to Metropolis from 1927." (Fix Matches)</li>
+<li>"How many videos in the Inbox haven't been archived yet?" (Read Library)</li>
+<li>"Are there any duplicate files in my library? Show me first." (Read Library)</li>
+<li>"What haven't I finished watching? List them and I'll pick one to resume." (Read Library and Control Playback)</li>
+<li>"What's playing right now, and how long is left?" (Read Playback)</li>
+<li>"Pause", "skip ahead 10 minutes", "turn it down a bit" (Control Playback)</li>
+<li>"Put Interstellar, Dune: Part Two and Blade Runner 2049 in a collection called Weekend sci-fi." (Edit Video Details)</li>
+</ul>
+<p>A request that needs your OK sits under Waiting for You. It runs when you click Allow and expires after ten minutes. Afterwards, check Recent Activity at the bottom of the page: each call is written up as one sentence saying which tool did what, and how it went.</p>
+</section>
+
+<section id="not-yet">
+<h2>What it can't do</h2>
+<ul>
+<li><b>Adding sources.</b> You add those yourself in the app.</li>
+<li><b>Private Space.</b> AI never sees it, unlocked or not.</li>
+</ul>
+<aside class="note"><strong>To stop</strong><p>Turn off Allow AI Connections and every tool's calls are refused. To stop just one tool, issue it its own token, then Revoke it.</p></aside>
+</section>
+
+<div class="next"><h2>Read next</h2><ul class="cards"><li><a href="/guides/en/make-a-collection.html"><em>Organizing</em><b>One theme, one list</b><span>Group films by hand, let a tag build a smart collection for you, and keep what's private in Private Space.</span></a></li><li><a href="/guides/en/organize-and-deduplicate.html"><em>Organizing</em><b>Inbox first, then duplicates</b><span>On the Mac, let the Inbox recognize new downloads and archive them into your library by your rules, with Stop and Undo at hand; then use Duplicates to find spare copies and move them to the Trash.</span></a></li></ul></div>
+</main></div>

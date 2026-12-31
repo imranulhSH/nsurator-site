@@ -1,0 +1,86 @@
+{"title": "把 AI 工具连上 Nsuve · Nsuve 使用攻略", "desc": "在 Mac 的「智能体」页打开本机连接，按需要一项项开权限，再把 Claude Code、Codex、Cursor 等工具接上来找片、控制播放。", "nav": "/guides/"}
+<div class="ph">
+  <p class="eb"><a href="/guides/">使用攻略</a> · 进阶</p>
+  <h1 class="t">让 AI 帮你找片</h1>
+  <p class="lead">接上以后，一句话就能让 AI 帮你找片、开播、建合集。它能看什么、能改什么，由你一项项决定。</p>
+  <ul class="meta"><li>约 6 分钟读完</li><li>适用 Mac · Pro</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="本篇内容"><p>本篇内容</p><ol><li><a href="#before">先知道这几件事</a></li><li><a href="#turn-on">打开连接，再一项项开权限</a></li><li><a href="#connect">接上你的 AI 工具</a></li><li><a href="#ask">今天就能这样问</a></li><li><a href="#not-yet">AI 做不到的</a></li></ol></nav><main class="doc" id="main"><section id="before">
+<h2>先知道这几件事</h2>
+<ul>
+<li><b>这是 Mac 上的 Pro 功能。</b>免费版也能打开这一页，但连上来的工具只会收到「这是 Pro 功能」。iPhone、iPad 上没有 AI 智能体。</li>
+<li><b>只在这台 Mac 上连接。</b>Nsuve 在本机回环地址 127.0.0.1 上开服务，局域网和外网都连不进来。AI 工具通过 Nsuve 自带的 <code>nsuve</code> 命令行接入，碰不到你的资料库文件。</li>
+<li><b>私密空间始终排除在外</b>，即使它已经解锁。</li>
+<li><b>结果可能离开这台 Mac。</b>Nsuve 只把你开放的那部分资料交给工具；工具会不会把结果发给它远端的模型，取决于工具自己。</li>
+</ul>
+</section>
+
+<section id="turn-on">
+<h2>打开连接，再一项项开权限</h2>
+<ol class="steps">
+<li>在工作台侧栏「工具」下面点「智能体」。</li>
+<li>打开「允许 AI 与自动化连接」。下面一行显示「运行中 · 127.0.0.1」加端口号，就是开好了。</li>
+<li>在「权限」里只打开这次要用的几项。十个开关一开始都是关着的；第一次用，先只开「读取普通影片库」。</li>
+<li>在「多久问一次」里选改东西之前问不问你：「每次都问」是默认的；「大改动才问」会直接做小改动，动文件、超过十个、整个文件夹或片库才问；「完全权限」十项都打开，什么都不问，私密空间仍然除外。</li>
+</ol>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/agents-mac.jpg" alt="Mac 上的「智能体」页：「允许 AI 与自动化连接」已打开，运行在 127.0.0.1，下面是读取普通影片库、读取播放状态、读取媒体源三个开关" width="1600" height="575" loading="lazy" decoding="async"><figcaption>「智能体」页：上面是总开关和运行状态，下面一项项给权限。</figcaption></figure>
+<div class="tbl"><div class="tbl-s"><table>
+<thead><tr><th>权限</th><th>打开以后，工具能</th></tr></thead>
+<tbody>
+<tr><td>读取普通影片库</td><td>检索影片、人物、标签、合集和文件路径</td></tr>
+<tr><td>读取播放状态</td><td>知道当前在放什么、进度和队列</td></tr>
+<tr><td>读取媒体源</td><td>查看 NAS、网盘和 Emby、Jellyfin、Plex 上的影视、人物与文件夹</td></tr>
+<tr><td>控制播放器</td><td>打开、播放、暂停、停止、定位、跳转、调音量和切换队列</td></tr>
+<tr><td>修改影片资料</td><td>改收藏、评分、标签、人物、备注与合集；不会移动文件</td></tr>
+<tr><td>修正识别</td><td>改片名、集数、海报这些匹配结果，不动影片文件；你自己定的不会被后面的识别覆盖</td></tr>
+<tr><td>修改媒体服务器</td><td>在 Emby、Jellyfin、Plex 上标记已看和收藏</td></tr>
+<tr><td>人物识别</td><td>分析人脸、扫描影片库、确认或忽略识别建议</td></tr>
+<tr><td>归档文件</td><td>按归档规则把收件箱里的影片移进影片库，先预览再执行</td></tr>
+<tr><td>清理重复项</td><td>把多余的重复文件移到废纸篓，不会永久删除</td></tr>
+</tbody>
+</table></div></div>
+<p>每一项下面的「具体方法」会列出它放出的工具方法。关掉总开关，所有权限一起失效，但各自的设置会记住；这时工具的每次调用都会被拒绝。</p>
+</section>
+
+<section id="connect">
+<h2>接上你的 AI 工具</h2>
+<p>「连接工具」里预设了十个：Claude Code、Codex、Cursor、Windsurf、VS Code、Gemini CLI、Qoder、WorkBuddy、Kimi CLI、Grok。这台 Mac 上装了的标着「已检测到」。Nsuve 不会去改别的 App 的配置，只把命令或配置交给你。</p>
+<ol class="steps">
+<li>选中要接的工具。</li>
+<li>命令行一类的工具（比如 Claude Code、Codex、Gemini CLI），点「复制命令」，在终端里运行一次，之后每次启动都会自动连上。</li>
+<li>Cursor、Windsurf、WorkBuddy 用配置文件：点「复制配置」，合并进页面上写的那个文件，再重启这个工具；「显示配置文件」会在访达里找到它。Cursor 也可以直接点「在 Cursor 中安装」。</li>
+<li>回到工具里，问一个只读的问题，确认能连上。</li>
+</ol>
+<p>以 Claude Code 为例，复制出来的命令大致是 <code>claude mcp add --transport stdio --scope user nsuve -- …/nsuve mcp serve --client claude</code>。中间是这台 Mac 上 <code>nsuve</code> 命令行的路径，请从你自己的 App 里复制，不要照抄这里。</p>
+<h3>访问令牌</h3>
+<p>所有工具默认共用一个访问令牌，页面上只显示它的末四位。担心泄露，就点「轮换」换一个，已连接的工具下次调用时会自动用上新的。也可以在「专属令牌」旁边点「签发」，单独给某个工具一个，之后能单独把它设成「只读」，或者单独「撤销」。</p>
+</section>
+
+<section id="ask">
+<h2>今天就能这样问</h2>
+<p>先从一个结果容易核对的只读问题开始。每句后面写着它要用到的权限。</p>
+<ul>
+<li>「片库里有哪几部诺兰导演的电影？只列出来，什么都别改。」——读取普通影片库</li>
+<li>「NAS 上这周新到了哪些片？」——读取普通影片库、读取媒体源</li>
+<li>「这部认错了，改成 1927 年的《大都会》。」——修正识别</li>
+<li>「收件箱里还有几部没归档？」——读取普通影片库</li>
+<li>「片库里有没有重复的文件？先列给我看。」——读取普通影片库</li>
+<li>「我有哪些片子还没看完？列出来，我挑一部接着放。」——读取普通影片库、控制播放器</li>
+<li>「现在放的是哪一部，还剩多久？」——读取播放状态</li>
+<li>「暂停一下」「往后跳 10 分钟」「音量调小一点」——控制播放器</li>
+<li>「把《星际穿越》《沙丘2》《银翼杀手2049》建成一个合集，叫『周末科幻』。」——修改影片资料</li>
+</ul>
+<p>要你确认的请求排在「等你确认」里，点「允许」才执行，十分钟不点就过期。做完以后看看页面下方的「最近活动」：哪个工具做了什么、结果怎样，每次都写成一句话。</p>
+</section>
+
+<section id="not-yet">
+<h2>AI 做不到的</h2>
+<ul>
+<li><b>添加媒体源。</b>要你自己在 App 里加。</li>
+<li><b>私密空间。</b>AI 永远看不到，解锁了也一样。</li>
+</ul>
+<aside class="note"><strong>不想用了</strong><p>关掉「允许 AI 与自动化连接」，所有工具的调用都会被拒绝。只想停掉某一个，给它签发专属令牌，再点「撤销」。</p></aside>
+</section>
+
+<div class="next"><h2>接下来可以读</h2><ul class="cards"><li><a href="/guides/make-a-collection.html"><em>整理</em><b>为一个主题，留一份片单</b><span>用手动合集和按标签自动成组的智能合集整理片单；不想被别人看到的影片，放进私密空间。</span></a></li><li><a href="/guides/organize-and-deduplicate.html"><em>整理</em><b>先过收件箱，再清重复项</b><span>在 Mac 上用收件箱把新下载的片子认好、按规则归档进影片库，随时能停下、能撤销；再用重复项找出多余的副本，放进废纸篓。</span></a></li></ul></div>
+</main></div>

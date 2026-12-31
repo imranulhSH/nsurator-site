@@ -18,191 +18,197 @@ if(want&&want!=="en")location.replace("/guides/watch-and-resume.html"+location.s
 <meta property="og:title" content="Watch: resume, subtitles and picture · Nsuve Guides">
 <meta property="og:description" content="Resume where you left off in Nsuve, set autoplay and when a video counts as watched, pick subtitles and audio, adjust the picture, see which formats play and which use hardware decoding, and open Playback Diagnostics with ⌥⌘I.">
 <meta property="og:url" content="https://nsurator.com/guides/en/watch-and-resume.html">
-<meta property="og:image" content="https://nsurator.com/home-assets/web/page-d-first.en.jpg?v=20261227">
-<meta name="theme-color" content="#EEE7DB">
+<meta property="og:image" content="https://nsurator.com/home-assets/n27/en/og.jpg">
+<meta name="theme-color" content="#14100E">
 <link rel="icon" type="image/png" href="/home-assets/AppIcon-1024.png">
 <link rel="apple-touch-icon" href="/home-assets/AppIcon-1024.png">
-<link rel="preload" href="/home-assets/fonts/851GBaiMarker-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Caprasimo;src:url("/home-assets/fonts/Caprasimo-Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Figtree;src:url("/home-assets/fonts/Figtree-VariableFont_wght.ttf") format("truetype");font-weight:300 900;font-display:swap}
-@font-face{font-family:'851 GBai Marker';src:url("/home-assets/fonts/851GBaiMarker-latin.woff2") format("woff2");font-display:swap}
-@property --fl{syntax:'<length>';inherits:false;initial-value:0px}
-@property --fr{syntax:'<length>';inherits:false;initial-value:0px}
-:root{--ink:#201E1D;--ink2:#474238;--ink3:#645C50;--paper:#EEE7DB;--coral:#D9523F;--rust:#8C491A;--line:rgba(32,30,29,.12);
-  --gl:max(24px,env(safe-area-inset-left,0px));--gr:max(24px,env(safe-area-inset-right,0px));
-  --mist-l:linear-gradient(180deg,rgba(238,231,219,0) 70%,#EEE7DB),radial-gradient(46% 40% at 12% 8%,rgba(246,200,180,.85),rgba(246,200,180,0) 70%),radial-gradient(44% 40% at 92% 14%,rgba(203,221,180,.8),rgba(203,221,180,0) 70%),radial-gradient(40% 30% at 60% 22%,rgba(244,179,158,.45),rgba(244,179,158,0) 70%),#EEE7DB;
-  color-scheme:light}
+:root{--bg:#14100E;--ink:#F9F4ED;--dim:rgba(249,244,237,.76);--coral:#E15A3E;--coral2:#7E3022;--cream:#EEE7DB;--paper:#F9F4ED;--dark:#201E1D;--pad:clamp(20px,5.4vw,84px);--gap:clamp(96px,13vw,200px)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.8 Figtree,'PingFang SC','Noto Sans SC',sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--rust);text-underline-offset:3px}
-img{max-width:100%}
-.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:#F9F4ED;padding:8px 14px;border-radius:8px}
-.skip:focus{left:12px}
-.pg{background:var(--mist-l);background-repeat:no-repeat;background-size:100% 900px}
-/* header: one frosted bar the width of the window; what is in it keeps the page's 1120 column and gutters. On a phone the
-   same box is two rows tall: a second layer with its own backdrop-filter gets no blur of the page in Chrome. */
-.hd{position:sticky;top:0;z-index:50;background:rgba(238,231,219,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
-.hd-in{max-width:1120px;min-height:64px;margin:0 auto;padding:0 var(--gr) 0 var(--gl);display:flex;align-items:center;gap:0 22px}
-.hd-mark{display:flex;align-items:center;height:44px;margin-right:auto}
-.hd-mark img{height:28px;width:auto;display:block}
-.hd-nav{display:flex;gap:2px;margin:0 -10px;font:600 14.5px/1 Figtree,'PingFang SC',sans-serif}
-.hd-nav a{display:flex;align-items:center;height:44px;padding:0 10px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.hd-nav a[aria-current]{color:var(--rust)}
-.hd-lang{display:flex;height:32px;padding:3px;border-radius:999px;background:rgba(32,30,29,.08);font:700 13px/1 Figtree,sans-serif}
-.hd-lang a{position:relative;min-width:38px;padding:0 9px;border-radius:999px;display:grid;place-items:center;color:var(--ink3);text-decoration:none}
-.hd-lang a::after{content:'';position:absolute;inset:-9px 0}
-.hd-lang a[aria-current]{background:var(--ink);color:#F9F4ED}
-.hd-badge{display:flex;align-items:center;height:44px}.hd-badge img{height:32px;width:auto;display:block}
-@media (max-width:720px){.hd-badge{display:none}}
-@media (pointer:coarse){.hd-lang a{min-width:44px}}
-@media (max-width:600px){.hd{border-bottom:1px solid var(--line)}.hd-in{flex-wrap:wrap;min-height:0}.hd-mark{height:56px}.hd-mark img{height:24px}.hd-lang a{min-width:44px}
-  .hd-nav{order:3;flex:0 0 auto;width:calc(100% + var(--gl) + var(--gr));margin:0 calc(-1*var(--gr)) 0 calc(-1*var(--gl));padding:0 calc(var(--gr) - 10px) 0 calc(var(--gl) - 10px);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-  .hd-nav::-webkit-scrollbar{display:none}
-  .hd-nav a[aria-current]{background:linear-gradient(var(--coral),var(--coral)) 10px 100%/calc(100% - 20px) 2px no-repeat}
-  html{scroll-padding-top:118px}}
-@media (prefers-reduced-transparency:reduce){.hd{background:#EEE7DB!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hd{background:rgba(238,231,219,.97)}}
-/* page head */
-.ph{max-width:1120px;margin:0 auto;padding:72px var(--gr) 32px var(--gl)}
-.ph-tabs{padding-top:40px;padding-bottom:0}.ph-tabs~[data-doc] .ph{padding-top:52px}
-.eb{display:flex;align-items:center;gap:12px;margin:0;font:800 13px/1.2 Figtree,'PingFang SC',sans-serif;letter-spacing:.16em;color:var(--rust)}
-.eb::before{content:'';width:28px;height:2px;border-radius:1px;background:var(--coral);flex:none}
-.eb a{position:relative;color:inherit;text-decoration:none}
-.eb a::after{content:'';position:absolute;inset:-15px -8px}
-h1.t{margin:18px 0 0;font:400 clamp(40px,7vw,72px)/1.12 '851 GBai Marker','PingFang SC',sans-serif;letter-spacing:-.005em;text-wrap:balance}
-h1.t:lang(zh){font-family:Figtree,'PingFang SC','Noto Sans SC',sans-serif;font-weight:700}
-.lead{max-width:680px;margin:22px 0 0;font-size:19px;line-height:1.75;color:var(--ink2);text-wrap:pretty}
-.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;font:600 13.5px/1.5 Figtree,'PingFang SC',sans-serif;color:var(--ink3)}
-@media (max-width:600px){.ph{padding-top:44px}.ph-tabs{padding-top:24px}.ph-tabs~[data-doc] .ph{padding-top:40px}.lead{font-size:18px}}
-/* body: text column + table of contents */
-.wrap{max-width:1120px;margin:0 auto;padding:16px var(--gr) 96px var(--gl);display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(40px,5vw,64px);align-items:start}
-.wrap.solo{grid-template-columns:minmax(0,1fr)}
-.toc{position:sticky;top:96px;font:600 14px/1.5 Figtree,'PingFang SC',sans-serif;order:2}
-.toc p{margin:0 0 10px;font-size:13px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
-.toc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;border-left:2px solid var(--line)}
-.toc a{display:block;padding-left:14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none}
-.toc a[aria-current]{border-color:var(--coral);color:var(--ink)}
-@media (max-width:960px){.wrap{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;order:0}
-  .toc ol{flex-direction:row;flex-wrap:wrap;gap:8px;border:0}
-  .toc a{position:relative;display:flex;align-items:center;min-height:36px;padding:4px 14px;margin:0;border:0;border-radius:999px;background:rgba(32,30,29,.06)}
-  .toc a::after{content:'';position:absolute;inset:-4px 0}}
-/* a touch screen wide enough for the side list (an iPad on its side): rows a finger can hit */
-@media (pointer:coarse) and (min-width:961px){.toc ol{gap:0}.toc a{display:flex;align-items:center;min-height:44px}}
-.doc{min-width:0;max-width:760px;overflow-wrap:break-word}
-.doc.wide{max-width:none}.doc.wide>p{max-width:760px}
-.doc section{margin:0 0 56px}
-.doc h2{margin:0 0 14px;font:700 28px/1.3 Figtree,'PingFang SC','Noto Sans SC',sans-serif;letter-spacing:-.01em;text-wrap:balance}
-.doc h3{margin:30px 0 8px;font:700 20px/1.4 Figtree,'PingFang SC','Noto Sans SC',sans-serif}
-.doc p,.doc li{color:var(--ink2);text-wrap:pretty}
-.doc p{margin:0 0 16px}
-.doc ul,.doc ol{margin:0 0 18px;padding-left:1.3em}
-.doc li+li{margin-top:6px}
-.doc b,.doc strong{color:var(--ink);font-weight:700}
-.doc code{font:500 max(13px,.9em)/1.4 ui-monospace,Menlo,monospace;background:rgba(32,30,29,.07);padding:2px 6px;border-radius:6px;color:var(--ink)}
-.doc pre{margin:0 0 18px;padding:16px 18px;border-radius:14px;background:#2A2522;color:#F2EBDF;font:500 14px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto}
-.doc kbd{font:600 max(13px,.85em)/1 Figtree,sans-serif;padding:3px 7px;border-radius:6px;background:#F9F4ED;border:1px solid var(--line)}
-ol.steps{list-style:none;padding:0;counter-reset:st;display:flex;flex-direction:column;gap:14px}
-ol.steps>li{position:relative;padding-left:46px;counter-increment:st;margin:0}
-ol.steps>li::before{content:counter(st);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#F9F4ED;font:700 14px/1 Figtree,sans-serif}
-.note{margin:0 0 20px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.55);color:var(--ink2)}
-.note p:last-child{margin:0}
-.note strong:first-child{display:block;margin-bottom:4px;font:800 13px/1.4 Figtree,'PingFang SC',sans-serif;letter-spacing:.12em;color:var(--rust)}
-/* tables: the card, ground and all, fades out at an edge while there is more that way (.tbl-s is added
-   at render time; data-l / data-r follow the scroll position; without script a wide table on a phone keeps the right fade) */
-.tbl{margin:0 0 20px;border-radius:16px;overflow:hidden}
-.tbl-s,.tbl>table{background:rgba(255,255,255,.55)}
-.tbl-s{overflow-x:auto;border-radius:16px;transition:--fl .18s,--fr .18s;
-  -webkit-mask-image:linear-gradient(90deg,transparent calc(var(--fl,0px) - 40px),#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent calc(100% - var(--fr,0px) + 40px));
-  mask-image:linear-gradient(90deg,transparent calc(var(--fl,0px) - 40px),#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent calc(100% - var(--fr,0px) + 40px))}
-.tbl-s[data-l]{--fl:40px}.tbl-s[data-r]{--fr:40px}
-@media (max-width:567px){.tbl.wide .tbl-s:not([data-js]){--fr:40px}}
-.tbl-s:focus-visible{outline:2px solid var(--rust);outline-offset:-2px}
-.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
-.tbl.wide table{min-width:520px}
-.tbl th,.tbl td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-.tbl tr:last-child td{border-bottom:0}
-.tbl th{font-weight:700;color:var(--ink)}
-.tbl td{color:var(--ink2)}
-figure.shot{margin:8px 0 28px}
-figure.shot img{display:block;width:100%;height:auto;border-radius:14px;background:#1B1714}
-figure.shot.dev-phone img{max-width:360px;border-radius:28px}
-figure.shot.dev-tv img,figure.shot.dev-vision img{border-radius:18px}
-figure.shot figcaption{margin-top:10px;font-size:14px;line-height:1.6;color:var(--ink3)}
-details{margin:0 0 10px;border-radius:16px;background:rgba(255,255,255,.55)}
-details summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;position:relative;font:700 17px/1.5 Figtree,'PingFang SC',sans-serif;color:var(--ink)}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:'+';position:absolute;right:20px;top:13px;font:400 24px/1 Figtree,sans-serif;color:var(--rust)}
-details[open] summary::after{content:'–'}
-details>div{padding:0 20px 6px}
-/* cards: one column on a phone, two from 600 px (a row of two never leaves a dead third column) */
-.cards,.doc ul.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 24px;padding:0;list-style:none}
-.doc .cards li{margin:0}
-.cards a{display:flex;flex-direction:column;gap:6px;height:100%;padding:22px;border-radius:20px;background:rgba(255,255,255,.55);color:var(--ink);text-decoration:none}
-.cards a:hover{background:rgba(255,255,255,.8)}
-.cards b{font:700 19px/1.4 Figtree,'PingFang SC',sans-serif}
-.cards span{font-size:15px;line-height:1.6;color:var(--ink2)}
-.cards em{font:800 13px/1.4 Figtree,'PingFang SC',sans-serif;font-style:normal;letter-spacing:.1em;color:var(--rust)}
-.cards small{margin-top:auto;padding-top:10px;font:600 13.5px/1.5 Figtree,'PingFang SC',sans-serif;color:var(--ink3)}
-@media (min-width:600px){.cards,.doc ul.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* the guide index: each group is a row — its number and name, then its guides — across the whole content width */
-.gi{display:grid;gap:40px;margin:32px 0 0}
-.doc .gi-g{margin:0}
-.gi-n{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:800 13px/1.2 Figtree,sans-serif;letter-spacing:.16em;color:var(--rust)}
-.gi-n::before{content:'';width:20px;height:2px;border-radius:1px;background:var(--coral)}
-.doc .gi-g h2{margin:0 0 16px}
-.doc .gi-g .cards{margin:0}
-@media (min-width:961px){.gi{gap:16px}.gi-g{display:grid;grid-template-columns:208px minmax(0,1fr);gap:24px;align-items:start}
-  .gi-h{padding-top:22px}.doc .gi-g h2{margin:0;font-size:26px}}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.tabs a{position:relative;display:flex;align-items:center;min-height:38px;padding:4px 16px;border-radius:999px;background:rgba(32,30,29,.07);color:var(--ink);text-decoration:none;font:700 14.5px/1.3 Figtree,'PingFang SC',sans-serif}
-.tabs a::after{content:'';position:absolute;inset:-3px 0}
-.tabs a[aria-current]{background:var(--ink);color:#F9F4ED}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Figtree,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:12px}
+main{display:block;overflow:clip}
+section{position:relative}
+h1,h2{margin:0;font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(46px,6.5vw,104px)}
+h2{font-size:clamp(38px,5.2vw,82px)}
+:lang(zh-CN) h1,:lang(zh-CN) h2{font-family:NsuveHead,"PingFang SC","Noto Sans SC",sans-serif;font-weight:700;line-height:1.16;letter-spacing:.01em;-webkit-text-stroke:.02em currentColor;word-break:keep-all}
+:lang(zh-CN) h1{font-size:clamp(50px,7.6vw,118px)}
+:lang(zh-CN) h2{font-size:clamp(36px,4.9vw,76px)}
+.sub{margin-top:clamp(12px,1.3vw,20px);font-size:clamp(18px,1.6vw,24px);line-height:1.45;color:var(--dim);text-wrap:balance}
+.skip{position:fixed;left:16px;top:-60px;z-index:90;background:var(--paper);color:var(--dark);padding:10px 18px;border-radius:99px}
+.skip:focus{top:16px}
+
+.nav{position:fixed;z-index:50;left:0;right:0;top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);height:56px;padding:0 8px 0 20px;border-radius:28px;background:rgba(30,24,21,.8);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.logo img{width:88px;height:28px}
+.bar nav{display:flex}
+.bar nav a{padding:10px clamp(9px,1vw,15px);font-weight:600;font-size:16px;color:var(--dim);border-radius:20px;transition:color .2s}
+.bar nav a:hover,.bar nav a.on{color:var(--ink)}
+.lang{min-width:44px;height:44px;display:grid;place-items:center;font-weight:600;font-size:16px;color:var(--dim)}
+.lang:hover{color:var(--ink)}
+.get{height:40px;padding:0 20px;border-radius:20px;display:grid;place-items:center;background:var(--coral);color:#fff;font-weight:700;font-size:16px}
+.get:hover{background:#D24E33}
+
+footer{background:var(--bg);color:var(--dim);font-size:15px;line-height:1.65;padding:0 var(--pad) 48px}
+footer .in{max-width:1180px;margin:0 auto;border-top:1px solid rgba(249,244,237,.16);padding-top:36px;display:grid;gap:18px}
+.fl{width:88px;height:28px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:16px;font-weight:600;color:var(--ink)}
+footer nav a{padding:8px 0}
+footer a:hover{color:#FFB59F}
+.tm a{display:inline-block;vertical-align:middle;margin-right:12px}
+.tm img{width:124px;height:9px}
+.reg{display:flex;flex-wrap:wrap;gap:4px 20px}
+html{scroll-padding-top:96px}
+.bar nav a[aria-current]{color:var(--ink)}
+
+.ph{position:relative;overflow:hidden;min-height:clamp(400px,62vh,640px);display:flex;flex-direction:column;justify-content:flex-end;padding:150px max(var(--pad),calc((100% - 1180px)/2)) clamp(88px,8vw,116px);background:#1B1411}
+.ph>*{position:relative;max-width:1000px}
+.ph .art{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--at,50% 40%)}
+.ph::after{content:"";position:absolute;inset:0;max-width:none;background:linear-gradient(rgba(20,16,14,.5),rgba(20,16,14,.06) 34%,rgba(20,16,14,.88)),linear-gradient(90deg,rgba(20,16,14,.6),rgba(20,16,14,0) 62%)}
+.ph>:not(.art){z-index:1}
+.eb{font-weight:600;font-size:17px;color:var(--dim)}
+.eb a{color:var(--ink)}
+.eb a:hover{color:#FFB59F}
+h1.t{margin-top:10px;font-size:clamp(38px,5.6vw,84px)}
+h1.t:lang(zh-CN){font-size:clamp(38px,5.4vw,82px);word-break:normal}
+.lead{margin-top:18px;max-width:42em;font-size:clamp(17px,1.4vw,21px);line-height:1.6;text-wrap:pretty}
+.ph .lead{text-wrap:balance}
+.lead a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:16px;font-size:16px;color:var(--dim)}
+
+.ph-tabs{position:absolute;z-index:4;top:calc(94px + env(safe-area-inset-top));left:0;right:0;min-height:0;display:block;padding-top:0;padding-bottom:0;background:none;overflow:visible}
+.ph-tabs::after{content:none}
+.ph.ph-tabs>*{max-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{display:flex;align-items:center;height:44px;padding:0 19px;border-radius:22px;background:rgba(30,24,21,.62);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);font-weight:600;font-size:16px;color:rgba(249,244,237,.86)}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current]{background:var(--coral);color:#fff}
 [data-doc][hidden]{display:none!important}
-.doc a.lk{position:relative}.doc a.lk::after{content:'';position:absolute;inset:-12px 0}
-.next{margin:40px 0 0;padding-top:28px;border-top:1px solid var(--line)}
-.pv-rule{max-width:1120px;margin:0 auto;padding:0 var(--gr) 0 var(--gl)}.pv-rule::before{content:'';display:block;border-top:1px solid var(--line)}
-/* footer: the homepage's dark end */
-.ft{background:#1B1714;color:#F2EBDF;padding:56px var(--gr) calc(40px + env(safe-area-inset-bottom,0px)) var(--gl)}
-.ft-in{max-width:1072px;margin:0 auto}
-.ft-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px}
-.ft-brand img.w{height:30px;width:auto;display:block}
-.ft-by{display:flex;align-items:center;gap:8px;margin-top:8px;font:600 13px/1 Figtree,sans-serif;color:rgba(242,235,223,.6)}
-.ft-by img{height:22px;width:auto}
-.ft-links{display:flex;flex-wrap:wrap;gap:10px 24px;font:600 14px/1.4 Figtree,'PingFang SC',sans-serif}
-.ft-links a{color:#F2EBDF;text-decoration:none}
-.ft-reg{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:13px;line-height:1.6}.ft-reg a{color:rgba(242,235,223,.55);text-decoration:none}
-.ft-note{margin:36px 0 0;padding-top:22px;border-top:1px solid rgba(242,235,223,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;line-height:1.7;color:rgba(242,235,223,.6)}
-@media (max-width:960px),(pointer:coarse){.ft-top{gap:16px 28px}.ft-links{gap:0 24px}.ft-links a,.ft-reg a{position:relative;display:flex;align-items:center;min-height:44px}.ft-links a::after,.ft-reg a::after{content:'';position:absolute;inset:0 -8px}.ft-reg{gap:0 20px;margin-top:4px}.ft-note{margin-top:20px}}
-/* zh titles drawn as SVG */
-.zh-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.zh-p{display:inline-block;max-width:100%}
-.zh-g{white-space:nowrap}
-.zh-s{display:inline-block;width:0.16em}
-.zh-l{font-family:'851 GBai Marker',sans-serif;font-weight:400;letter-spacing:0}
-svg.zg{position:static!important;display:inline-block!important;fill:currentColor;overflow:visible!important}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.tbl-s{transition:none}}
+
+.wrap{position:relative;z-index:2;margin-top:-44px;border-radius:44px 44px 0 0;background:var(--cream);color:var(--dark);padding:clamp(56px,6vw,88px) max(var(--pad),calc((100% - 1180px)/2)) var(--gap);display:grid;grid-template-columns:248px minmax(0,760px);gap:clamp(40px,6vw,96px);align-items:start}
+.wrap.solo{grid-template-columns:minmax(0,1fr)}
+.toc{position:sticky;top:104px;font-size:16px;line-height:1.4}
+.toc p{font-weight:700}
+.toc ol{list-style:none;margin:12px 0 0;padding:0}
+.toc a{text-wrap:balance;display:block;padding:8px 0;color:rgba(32,30,29,.7)}
+.toc a:hover{color:var(--dark)}
+.toc a[aria-current]{color:#B5381D;font-weight:700}
+main.doc{overflow:visible;min-width:0;overflow-wrap:break-word;line-height:1.75}
+.doc>section{margin:0 0 72px}
+.doc h2{margin:0 0 18px;font-family:inherit!important;font-weight:800;font-size:clamp(26px,2.3vw,32px);line-height:1.3;letter-spacing:0;-webkit-text-stroke:0;word-break:normal}
+.doc h3{margin:38px 0 10px;font-weight:700;font-size:20px;line-height:1.45}
+.doc p{margin:0 0 16px;text-wrap:pretty}
+.doc ul,.doc ol{margin:0 0 20px;padding-left:1.25em}
+.doc ul{list-style:disc}
+.doc li{margin:0 0 8px;padding-left:.2em;text-wrap:pretty}
+.doc li::marker{color:rgba(32,30,29,.5)}
+.doc b,.doc strong{font-weight:700}
+.doc a:not(.gc){color:#A3341B;text-decoration:underline;text-decoration-color:rgba(163,52,27,.4);text-underline-offset:4px;text-decoration-thickness:1px}
+.doc a:not(.gc):hover{text-decoration-color:currentColor}
+.doc code{font:500 .88em/1.5 ui-monospace,Menlo,monospace;background:rgba(32,30,29,.08);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.doc kbd{font:700 .88em/1 Figtree,sans-serif;padding:3px 8px;border-radius:7px;background:var(--paper)}
+.doc ol.steps{list-style:none;padding:0;counter-reset:st;margin-bottom:24px}
+.steps>li{position:relative;padding:0 0 0 52px;margin:0 0 18px;counter-increment:st}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:-1px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font:700 17px/1 Figtree,sans-serif}
+.note{margin:28px 0;padding:22px 26px;border-radius:24px;background:var(--paper)}
+.note strong:first-child{display:block;margin-bottom:4px}
+.note p:last-child{margin:0}
+.tbl{margin:8px 0 28px}
+.tbl table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55}
+.tbl th,.tbl td{padding:13px 20px 13px 0;text-align:left;vertical-align:top;border-top:1px solid rgba(32,30,29,.18)}
+.tbl th{border-top:0;font-weight:700;color:rgba(32,30,29,.7)}
+.tbl td:first-child{font-weight:700;min-width:7.5em}
+.tbl tr:last-child td{border-bottom:1px solid rgba(32,30,29,.18)}
+figure{margin:32px 0 40px}
+figure img{width:100%;height:auto;background:#1B1714}
+.dev-mac img{border-radius:12px}
+.dev-ipad img{border-radius:26px;box-shadow:0 0 0 12px #070606,0 0 0 13.5px #6f675e;margin:14px;width:calc(100% - 28px)}
+.dev-phone img{width:min(300px,72vw);border-radius:44px;box-shadow:0 0 0 7px #070606,0 0 0 8.5px #6f675e;margin:10px}
+figcaption{margin-top:16px;font-size:16px;line-height:1.55;color:rgba(32,30,29,.74)}
+.doc details{border-top:1px solid rgba(32,30,29,.18)}
+.doc details:last-of-type{border-bottom:1px solid rgba(32,30,29,.18)}
+.doc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:700;font-size:19px;line-height:1.45}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:"";flex:none;width:11px;height:11px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.doc details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.doc details>div{padding:0 0 14px}
+
+.doc ul.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(18px,2.4vw,34px)}
+.doc .cards li{margin:0;padding:0}
+.gc{display:block}
+.gc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:24px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.gc:hover img{transform:scale(1.015)}
+.gc em{display:none}
+.gc b{display:block;margin-top:18px;font-size:clamp(20px,1.8vw,25px);line-height:1.3;font-weight:800}
+.gc span{display:block;margin-top:8px;line-height:1.6;color:rgba(32,30,29,.8)}
+.gc small{display:block;margin-top:8px;font-size:16px;color:rgba(32,30,29,.66)}
+.next{margin-top:24px}
+.gi{margin-top:56px;display:grid;gap:72px}
+.gi h2{margin-bottom:24px}
+.solo .doc>p{max-width:46em;font-size:19px}
+
+[data-lang=zh] .only-en,[data-lang=en] .only-zh,[data-lang=zh] #english,[data-lang=en] #zh-hans{display:none!important}
+
+@media (max-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .toc{position:static;margin:0 calc(-1*var(--pad))}
+  .toc p{display:none}
+  .toc ol{display:flex;gap:8px;overflow-x:auto;margin:0;padding:0 var(--pad);scrollbar-width:none}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc li{flex:none}
+  .toc a,.toc a[aria-current]{display:flex;align-items:center;height:44px;padding:0 17px;border-radius:22px;background:rgba(32,30,29,.08);color:var(--dark);font-weight:600}
+  .doc{max-width:760px}
+}
+@media (max-width:720px){
+  .bar nav{display:none}
+  .bar{width:100%}
+  .lang{margin-left:auto}
+}
+@media (max-width:560px){
+  .bar{padding-left:16px;height:54px}
+  .get{padding:0 18px}
+  .wrap{border-radius:32px 32px 0 0;margin-top:-32px}
+  .ph{min-height:56svh;padding-top:190px;padding-bottom:72px}
+  .ph-tabs{padding-top:0;padding-bottom:0;top:calc(84px + env(safe-area-inset-top))}
+  .ph-tabs .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--pad));padding:0 var(--pad);scrollbar-width:none}
+  .ph-tabs .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none}
+  .doc ul.cards{grid-template-columns:1fr}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl tr{border-top:1px solid rgba(32,30,29,.18);padding:14px 0}
+  .tbl tr:last-child{border-bottom:1px solid rgba(32,30,29,.18)}
+  .tbl td,.tbl tr:last-child td{border:0;padding:0 0 2px}
+  .cmp td+td{display:flex;gap:12px}
+  .cmp td+td::before{content:attr(data-th);flex:0 0 7em;color:rgba(32,30,29,.66)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="hd-in">
-  <a class="hd-mark" href="/nsuve/en/" aria-label="Nsuve"><img src="/home-assets/brand/nsuve-ink.svg" alt="Nsuve" width="88" height="28"></a>
-  <nav class="hd-nav" aria-label="Main"><a href="/nsuve/en/">Home</a><a href="/guides/en/" aria-current="page">Guides</a><a href="/en/support.html">Support</a><a href="/privacy.html#english">Privacy</a></nav>
-  <div class="hd-lang"><a href="/guides/watch-and-resume.html?lang=zh" lang="zh-CN" hreflang="zh-Hans">中</a><a href="/guides/en/watch-and-resume.html?lang=en" lang="en" hreflang="en" aria-current="true">EN</a></div>
-  <a class="hd-badge" href="https://apps.apple.com/app/id6831920036"><img src="/home-assets/web/badge-as-en.svg" alt="Download on the App Store" width="96" height="32"></a>
-</div></header>
-<div class="pg"><div class="ph">
+<header class="nav"><div class="bar"><a class="logo" href="/nsuve/en/" aria-label="Nsuve"><img src="/home-assets/brand/nsuve-cream.svg" width="97" height="30" alt=""></a><nav aria-label="Main"><a href="/nsuve/en/">Home</a><a href="/guides/en/" aria-current=page>Guides</a><a href="/en/support.html?lang=en">Support</a><a href="/privacy.html?lang=en#english">Privacy</a></nav><a class="lang" href="/guides/watch-and-resume.html?lang=zh" hreflang="zh-CN" lang="zh-CN" aria-label="中文">中</a><a class="get" href="https://apps.apple.com/app/id6831920036">Download</a></div></header>
+<div class="ph">
+  <img class="art" src="/home-assets/n27/sub-charge.webp" srcset="/home-assets/n27/sub-charge-s.webp 960w, /home-assets/n27/sub-charge.webp 1920w" sizes="100vw" style="--at:50% 30%" alt="" decoding="async" fetchpriority=high>
   <p class="eb"><a href="/guides/en/">Guides</a> · Watching</p>
   <h1 class="t">Pick up where you left off</h1>
   <p class="lead">Organizing is for watching. Anything you didn't finish is one click away, and subtitles, audio and picture all live in the player's side panel.</p>
   <ul class="meta"><li>7 min read</li><li>For Mac, iPhone, iPad</li></ul>
 </div>
-<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#resume">Resume where you left off</a></li><li><a href="#tracks">Subtitles and audio</a></li><li><a href="#picture">When the picture looks off</a></li><li><a href="#formats">What plays</a></li><li><a href="#diagnose">When playback stutters: Playback Diagnostics</a></li></ol></nav><main class="doc" id="main"><section id="resume">
+<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#resume">Resume where you left off</a></li><li><a href="#tracks">Subtitles and audio</a></li><li><a href="#translate">Translate subtitles</a></li><li><a href="#picture">When the picture looks off</a></li><li><a href="#formats">What plays</a></li><li><a href="#calendar">Watch calendar and Year in review</a></li><li><a href="#diagnose">When playback stutters: Playback Diagnostics</a></li></ol></nav><main class="doc" id="main"><section id="resume">
 <h2>Resume where you left off</h2>
 <p>On the Mac, press <kbd>⌘1</kbd> to switch to <b>Play</b>. The <b>Continue Watching</b> row holds everything you're partway through: pick one with the arrow keys and press Return. To get back to your files, press <kbd>⌘2</kbd> for the <b>Workbench</b>. <b>Play</b> on a title page also starts from where you stopped, and older viewings are under <b>History</b> in the sidebar.</p>
-<p>On iPhone and iPad, the <b>History</b> row on <b>Home</b> shows what you've been watching; tap one to carry on. Tap the row's heading to see everything, with <b>Resume playback</b> and <b>Play from beginning</b> right there.</p>
-<p>On the Mac, <b>Settings → Playback</b> decides when something counts as watched and what happens next:</p>
+<p>On iPhone, the large picture at the top of <b>Home</b> is Continue Watching; <b>Home</b> on iPad also has a <b>History</b> row. Everything is in <b>Manage → History</b>, with <b>Resume playback</b> and <b>Play from beginning</b>.</p>
+<p><b>Settings → Playback</b> on the Mac, and <b>Manage → Playback &amp; Output</b> on iPhone and iPad, decide when something counts as watched and what happens next:</p>
 <ul>
 <li><b>When a Video Counts as Completed</b>: past this point the resume point clears and the video counts as watched. If films drop out of Continue Watching before the credits end, or linger after you've finished them, adjust this.</li>
 <li><b>Autoplay Next Item</b>: a show goes on to the next episode; movies and personal videos follow the order of the current list. An 8-second countdown comes first.</li>
@@ -213,7 +219,7 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <section id="tracks">
 <h2>Subtitles and audio</h2>
 <p>Along the bottom of the Mac player: volume on the left, play/pause and skipping in the middle, and subtitles, audio, speed, more and full screen on the right. Click subtitles or audio and the side panel opens. It has seven pages, Episodes, Subtitles, Audio, Picture, Playback Options, Output and Info, and <kbd>⌥⌘1</kbd> through <kbd>⌥⌘7</kbd> jump straight to each one. (Episodes appears only when there's a next episode or a playlist.)</p>
-<figure class="shot dev-mac"><img src="/guides/assets/shots/watch-and-resume-1.en.jpg" alt="The Nsuve player on the Mac with the side panel open on Subtitles: embedded Chinese and English tracks and an ASS file that sits next to the film" width="1440" height="810" loading="lazy" decoding="async"><figcaption>The player's side panel, Subtitles page. Embedded tracks and subtitle files next to the film are listed together.</figcaption></figure>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/player-mac.en.jpg" alt="The Mac player over a desert scene: volume on the left, play in the middle, subtitles, audio and speed on the right" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>The player on the Mac. Subtitles, audio and speed are at the bottom right.</figcaption></figure>
 <ul>
 <li><b>Main</b>: embedded subtitle tracks and matching subtitle files next to the video, all in one list. Click one to switch.</li>
 <li><b>Second</b>: add a second track, shown at the top of the picture. Handy for comparing two languages.</li>
@@ -222,6 +228,18 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 </ul>
 <p>To get it right every time, set <b>Subtitle Language Priority</b> and <b>Audio Track Priority</b> in <b>Settings → Playback</b>, and turn on <b>Remember My Subtitle Choice</b>, <b>Remember My Audio Choice</b> or <b>Load Sidecar Subtitles</b> if you like. Font, color and position live in <b>Subtitle Appearance</b> and apply to every film.</p>
 <p>On iPhone and iPad, switch tracks with the subtitle and audio buttons while a film plays; default languages and the look of subtitles are under <b>Manage → Subtitles</b> and <b>Manage → Sound</b>.</p>
+</section>
+
+<section id="translate">
+<h2>Translate subtitles</h2>
+<p>While a film plays on iPhone or iPad, open the subtitle panel and tap <b>Translate to English</b>, or <b>Other Languages</b> for another one. Requires iOS or iPadOS 26.4.</p>
+<ul>
+<li>Text subtitles only, not picture subtitles.</li>
+<li>The first time, tap <b>Download and Translate</b> to get the system's translation pack.</li>
+<li>Show <b>Translation</b>, <b>Both</b> or <b>Original</b>.</li>
+</ul>
+<figure class="shot dev-ipad"><img src="/guides/assets/shots/both-ipad.en.jpg" alt="Two subtitle lines in the iPad player: the translation and the original" width="1376" height="1032" loading="lazy" decoding="async"><figcaption>Both on iPad: the translation and the original together.</figcaption></figure>
+<p>On Apple TV 4K, choose Translate to… in the subtitle menu and pick your iPhone or iPad. The phone translates; the TV shows the result.</p>
 </section>
 
 <section id="picture">
@@ -250,10 +268,15 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <p><b>On the TV</b>: the Mac can send to AirPlay, Chromecast, DLNA and Roku devices from the side panel's <b>Output</b> page; formats the receiver can't play are converted to HLS on the fly. iPhone and iPad use AirPlay.</p>
 </section>
 
+<section id="calendar">
+<h2>Watch calendar and Year in review</h2>
+<p>What you finish is recorded in <b>Watch calendar</b>: <b>Manage → Watch calendar</b> on iPhone and iPad, <b>Home</b> on Apple TV.</p>
+<p>Switch to <b>Year</b>. Once you've finished three titles that year, <b>Year in review</b> is in the ⋯ menu on iPhone and iPad, and a button at the top on Apple TV.</p>
+</section>
+
 <section id="diagnose">
 <h2>When playback stutters: Playback Diagnostics</h2>
 <p>On the Mac, with the player window in front, press <kbd>⌥⌘I</kbd> to open <b>Playback Diagnostics</b>. The top line says whether playback is healthy. Below it are the last 60 seconds of speed, bitrate and buffer ahead, the <b>Decoding route</b> (hardware or software this time) and how many times it rebuffered. If something's wrong, <b>Things to try</b> suggests what to do.</p>
-<figure class="shot dev-mac"><img src="/guides/assets/shots/watch-and-resume-2.en.jpg" alt="Playback Diagnostics open over the Mac player: playback is healthy, HEVC Main 10 is hardware decoded, with Copy Diagnostics and Report This Problem buttons at the bottom" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Playback Diagnostics, opened with ⌥⌘I. This 4K HDR10 HEVC film is hardware decoded.</figcaption></figure>
 <ul>
 <li><b>Copy Diagnostics</b>: copies the details without file paths or accounts, ready to paste anywhere.</li>
 <li><b>Report This Problem…</b>: sends the diagnostics straight to the developer. A report may include titles and paths from your Private Space; they're used only to fix the problem and are never made public.</li>
@@ -262,26 +285,20 @@ svg.zg{position:static!important;display:inline-block!important;fill:currentColo
 <aside class="note"><strong>Free plan</strong><p>The free plan includes 15 plays a month. A play counts once a video has actually played for 10 seconds; pausing and seeking don't count. The count resets on the 1st of each month, and each device keeps its own. When you start a 16th play you're asked to upgrade, but nothing that's already playing is interrupted. Nsuve Pro has no limit; see <a href="/nsuve/en/#pricing">pricing</a>.</p></aside>
 </section>
 
-<div class="next"><h2>Read next</h2><ul class="cards"><li><a href="/guides/en/every-screen.html"><em>Watching</em><b>One library. Six screens.</b><span>What the Mac, iPhone, iPad and iPhone Duo each do, how Nsuve Link plays your Mac's films on a phone, and how one Pro purchase covers your devices.</span></a></li><li><a href="/guides/en/make-a-collection.html"><em>Organizing</em><b>One theme, one list</b><span>Group films by hand, let a tag build a smart collection for you, and keep what's private in Private Space.</span></a></li></ul></div>
-</main></div></div>
-<footer class="ft">
-  <div class="ft-in">
-    <div class="ft-top">
-      <div class="ft-brand"><img class="w" src="/home-assets/brand/nsuve-cream.svg" alt="Nsuve" width="94" height="30"><div class="ft-by">by <img src="/home-assets/brand/nsurator-swatch-cream.svg" alt="Nsurator" width="110" height="22"></div></div>
-      <nav class="ft-links" aria-label="Footer"><a href="/en/support.html">Support</a><a href="/privacy.html#english">Privacy</a><a href="/en/support.html?doc=terms#terms">Terms</a><a href="/guides/en/">Guides</a><a href="/en/support.html?doc=oss#oss">Open source</a><a href="/en/credits.html">Credits</a></nav>
-    </div>
-    <div class="ft-note"><span>Film and TV data and images come from TMDB. This product uses the TMDB API.</span><span>© 2026 Nsurator</span></div>
-    <div class="ft-reg"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026029765号</a><a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33011002019488" target="_blank" rel="noopener noreferrer">浙公网安备33011002019488号</a></div>
+<div class="next"><h2>Read next</h2><ul class="cards"><li><a href="/guides/en/every-screen.html" class="gc"><img src="/home-assets/n27/sub-warp-s.webp" style="object-position:50% 70%" width="960" height="540" alt="" loading="lazy" decoding="async"><em>Watching</em><b>One library. Six screens.</b><span>What the Mac, iPhone, iPad and iPhone Duo each do, how Nsuve Link plays your Mac's films on a phone, and how one Pro purchase covers your devices.</span></a></li><li><a href="/guides/en/make-a-collection.html" class="gc"><img src="/home-assets/n27/sub-sita-s.webp" style="object-position:50% 40%" width="960" height="540" alt="" loading="lazy" decoding="async"><em>Organizing</em><b>One theme, one list</b><span>Group films by hand, let a tag build a smart collection for you, and keep what's private in Private Space.</span></a></li></ul></div>
+</main></div>
+<footer>
+  <div class="in">
+    <img class="fl" src="/home-assets/brand/nsuve-cream.svg" width="97" height="30" alt="Nsuve" loading="lazy">
+    <nav aria-label="Nsuve"><a href="/en/support.html?lang=en">Support</a><a href="/guides/en/">Guides</a><a href="/privacy.html?lang=en#english">Privacy</a><a href="/en/support.html?lang=en&amp;doc=terms#terms">Terms</a><a href="/en/support.html?lang=en&amp;doc=oss#oss">Open source</a><a href="/en/credits.html?lang=en">Credits</a></nav>
+    <p class="tm"><a href="https://www.themoviedb.org/"><img src="/home-assets/web/tmdb.svg" width="70" height="30" alt="TMDB" loading="lazy"></a>Film and TV data and images come from TMDB. This product uses the TMDB API.</p>
+    <p class="reg"><span>© 2026 Nsurator</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026029765号</a><a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33011002019488" target="_blank" rel="noopener noreferrer">浙公网安备33011002019488号</a></p>
   </div>
 </footer>
 <script>(function(){var l=[].slice.call(document.querySelectorAll('.toc a'));if(!l.length||!('IntersectionObserver' in window))return;
 var m={};l.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});var cur=null;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(cur)cur.removeAttribute('aria-current');cur=m[e.target.id];if(cur)cur.setAttribute('aria-current','true')}})},{rootMargin:'-20% 0px -70% 0px'});
-l.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)io.observe(s)});})();</script><script>(function(){var s=[].slice.call(document.querySelectorAll('.tbl-s'));if(!s.length)return;
-function u(e){var m=e.scrollWidth-e.clientWidth,x=e.scrollLeft;e.setAttribute('data-js','');
-e.toggleAttribute('data-l',m>1&&x>1);e.toggleAttribute('data-r',m>1&&x<m-1);if(m>1)e.tabIndex=0;else e.removeAttribute('tabindex')}
-s.forEach(function(e){e.addEventListener('scroll',function(){u(e)},{passive:true});u(e)});
-if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(x){u(x.target)})});s.forEach(function(e){ro.observe(e)})}
-else window.addEventListener('resize',function(){s.forEach(u)});})();</script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(cur)cur.removeAttribute('aria-current');cur=m[e.target.id];if(cur){cur.setAttribute('aria-current','true');
+var o=cur.closest('ol');if(o.scrollWidth>o.clientWidth)o.scrollTo({left:cur.parentNode.offsetLeft-o.clientWidth/2+cur.offsetWidth/2})}}})},{rootMargin:'-20% 0px -70% 0px'});
+l.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)io.observe(s)});})();</script>
 </body>
 </html>

@@ -1,0 +1,79 @@
+{"title": "Connect sources: NAS, media servers and cloud drives · Nsuve Guides", "desc": "Connect a NAS (SMB, WebDAV, SFTP; Synology, QNAP, UGREEN), Emby, Jellyfin, Plex and cloud drives to Nsuve and get one library. What each device can connect, and what happens when a source is offline.", "nav": "/guides/en/"}
+<div class="ph">
+  <p class="eb"><a href="/guides/en/">Guides</a> · Getting started</p>
+  <h1 class="t">Connect your NAS, servers and drives</h1>
+  <p class="lead">Your films can live anywhere. Once a source is connected, Nsuve reads its folders, recognizes what's there and builds an index. The files stay put and play straight from the source.</p>
+  <ul class="meta"><li>6 min read</li><li>For Mac, iPhone, iPad, Apple TV and Vision Pro</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how">Connected, not copied</a></li><li><a href="#add">Add a source</a></li><li><a href="#servers">Media servers get a page of their own</a></li><li><a href="#cloud">Cloud drives</a></li><li><a href="#offline">When a source is offline</a></li></ol></nav><main class="doc" id="main"><section id="how">
+<h2>Connected, not copied</h2>
+<p>When you connect a source, Nsuve reads its folders, recognizes the films and shows, and keeps an index on this device. Nothing is moved and nothing has to be downloaded first: open a film and it streams from the source as it plays.</p>
+<p>Everything you connect adds up to one library. A film that sits on both your NAS and a media server still counts once. On the Mac, the source menu at the top of <b>List</b> switches between <b>All Sources</b>, this Mac and each NAS when you want to see just one.</p>
+<p>On iPhone and iPad, your NAS library (matches, the fixes you made, the versions you picked, each NAS's settings, how far you got and its file list) can sync, encrypted, between your devices through your own iCloud. On the Mac, watch progress, watched state, file lists and source settings sync.</p>
+</section>
+
+<section id="add">
+<h2>Add a source</h2>
+<p>On the Mac:</p>
+<ol class="steps">
+<li>In the Workbench sidebar, open <b>All Sources</b> under Media Sources and click <b>Add Media Source</b>. You can also right-click <b>Media Sources</b> in the sidebar and choose <b>Add Source…</b>.</li>
+<li>In <b>Add Media Source</b>, pick a type: This Mac, NAS &amp; Servers, Media Servers or Cloud Drives.</li>
+<li>Fill in the form. The host is required, and SFTP also needs a username; the port has a default. Leave the username and password empty to sign in as a guest. For SMB, Nsuve lists the shared folders so you can pick one.</li>
+<li>Click <b>Test Connection</b>, then <b>Save</b>.</li>
+</ol>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/add-mac.en.jpg" alt="Add Media Source on the Mac: source types on the left, the SMB form on the right" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Adding a source on the Mac: pick a type on the left, fill in the form on the right.</figcaption></figure>
+<p>On iPhone and iPad:</p>
+<ol class="steps">
+<li>Tap <b>＋</b> and choose <b>Add a Source</b>.</li>
+<li><b>Found on This Network</b> comes first: NAS boxes and media servers on the same network show up by themselves, address included. Or pick a type under <b>NAS</b>, <b>Protocols</b>, <b>Media Servers</b>, <b>Cloud Drives</b> or <b>Your Devices</b>.</li>
+<li>Fill it in and save.</li>
+</ol>
+<p>What each device can connect:</p>
+<div class="tbl cmp"><div class="tbl-s"><table>
+<thead><tr><th>Source</th><th>Mac</th><th>iPhone, iPad</th><th>Apple TV</th><th>Vision Pro</th></tr></thead>
+<tbody>
+<tr><td>SMB, WebDAV, SFTP</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Synology, QNAP, UGREEN, TrueNAS, Unraid</td><td>Own entries</td><td>Own entries</td><td>Use one of the three above</td><td>Use one of the three above</td></tr>
+<tr><td>Emby, Jellyfin, Plex</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Baidu Netdisk, OneDrive, Dropbox, Google Drive</td><td>Yes</td><td>Yes</td><td>—</td><td>Yes</td></tr>
+<tr><td>Guangya Cloud, MagentaCLOUD, HiDrive, Koofr, kDrive</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>MEGA</td><td>Yes</td><td>—</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Nextcloud, DLNA / UPnP, mounted shares</td><td>Yes</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Files on the device</td><td>External drives, local folders</td><td>On the device and in the Files app</td><td>—</td><td>Files app, Photos</td></tr>
+<tr><td>A Mac (Nsuve Link)</td><td>—</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table></div></div>
+<p>A few details. Plex lets you sign in and pick a server, or type the server address yourself. SFTP can sign in with a private key. Media servers accept custom request headers, and on iPhone and iPad a media server can keep several addresses and use whichever one answers. FTP is no longer offered when adding a source, but FTP sources you added before keep working.</p>
+<p>To watch your Mac's library on iPhone or iPad, choose <b>Mac · Nsuve Link</b> under <b>Your Devices</b>. On the Mac, open <b>Nsuve Link</b> in the sidebar, scan the QR code with your phone, check that the 4 digits match, then click <b>Allow</b> on the Mac. Nsuve Link stays on your local network and never goes through the cloud.</p>
+</section>
+
+<section id="servers">
+<h2>Media servers get a page of their own</h2>
+<p>Connect Emby, Jellyfin or Plex and Nsuve builds a page for it that looks like the Apple TV app's home screen: a featured row at the top, then Continue Watching, each of the server's libraries, and genres.</p>
+<figure class="shot dev-ipad"><img src="/guides/assets/shots/server-ipad.en.jpg" alt="An Emby server’s page on iPad: Charge featured at the top, Continue Watching and the libraries below" width="1376" height="1032" loading="lazy" decoding="async"><figcaption>An Emby server’s page on iPad: a featured film, Continue Watching, then the libraries.</figcaption></figure>
+<p>Open a library and you get that server's poster wall. Nsuve uses the server's own posters, overviews and title logos, and each cast member opens to a page with their photo, credits and bio. When you search with <kbd>⌘K</kbd> on the Mac, each media source gets its own section in the results.</p>
+<p>iPhone and iPad have the same page.</p>
+</section>
+
+<section id="cloud">
+<h2>Cloud drives</h2>
+<p>The Mac connects directly to Baidu Netdisk, OneDrive, Google Drive, Dropbox, Guangya Cloud and MEGA, as well as Nextcloud, MagentaCLOUD, HiDrive, Koofr and kDrive. As with any other source, Nsuve only reads the folders and builds an index; films stream when you open them.</p>
+<p>Google Drive needs a Google client of your own first: create one and enter its client ID, on every device. Guangya Cloud needs its VIP membership.</p>
+<p>Dropbox, OneDrive and Google Drive are authorized through each service's own sign-in, and MEGA through its official SDK; those tokens never pass through Nsurator's servers. Baidu Netdisk is the exception: its authorization goes through a small Nsurator relay that keeps the encrypted result for at most 24 hours.</p>
+<p>For folders a sync client already keeps on your Mac, such as iCloud Drive or anything under <code>~/Library/CloudStorage</code>, choose <b>Synced Folder</b> and add them like any local folder.</p>
+</section>
+
+<section id="offline">
+<h2>When a source is offline</h2>
+<p>Your library's info lives on this device, so you can still browse and search while a source is unreachable. To play, the source has to be back.</p>
+<ul>
+<li>An unplugged external drive shows as <b>Not connected</b>, and its info stays.</li>
+<li>A NAS that can't be reached is marked as offline in the source menu at the top of <b>List</b>.</li>
+<li>A media server that can't be reached keeps the page it last loaded, dimmed.</li>
+<li>On the Mac, <b>Check All</b> on the All Sources page checks every source in one go.</li>
+</ul>
+<p>On a slow connection the player shows how much is buffered, and after a stall it waits until it has enough before carrying on; a slow connection is swapped for a faster one. More in <a href="/guides/en/watch-and-resume.html">Pick up where you left off</a>.</p>
+</section>
+
+<div class="next"><h2>Read next</h2><ul class="cards"><li><a href="/guides/en/watch-and-resume.html"><em>Watching</em><b>Pick up where you left off</b><span>Resume where you left off in Nsuve, set autoplay and when a video counts as watched, pick subtitles and audio, adjust the picture, see which formats play and which use hardware decoding, and open Playback Diagnostics with ⌥⌘I.</span></a></li><li><a href="/guides/en/every-screen.html"><em>Watching</em><b>One library. Six screens.</b><span>What the Mac, iPhone, iPad and iPhone Duo each do, how Nsuve Link plays your Mac's films on a phone, and how one Pro purchase covers your devices.</span></a></li></ul></div>
+</main></div>

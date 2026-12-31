@@ -1,0 +1,71 @@
+{"title": "一份片库，在每块屏上 · Nsuve 使用攻略", "desc": "了解各台设备能做什么、如何用 Nsuve 互联在手机上看 Mac 里的片子，以及一份 Pro 能用在哪些设备上。", "nav": "/guides/"}
+<div class="ph">
+  <p class="eb"><a href="/guides/">使用攻略</a> · 观看</p>
+  <h1 class="t">一份片库，六块屏</h1>
+  <p class="lead">Mac 是片库的家，iPhone 和 iPad 是随身带着的那一半。它们可以各自直接连 NAS 和媒体服务器，也可以通过 Nsuve 互联，看 Mac 上的片子。</p>
+  <ul class="meta"><li>约 7 分钟读完</li><li>适用 Mac、iPhone、iPad、Apple TV 和 Vision Pro</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="本篇内容"><p>本篇内容</p><ol><li><a href="#screens">每块屏做什么</a></li><li><a href="#phone">在 iPhone、iPad 上</a></li><li><a href="#link">Nsuve 互联：在手机上看 Mac 里的片子</a></li><li><a href="#pro">Pro 买一次，各端通用</a></li></ol></nav><main class="doc" id="main"><section id="screens">
+<h2>每块屏做什么</h2>
+<p>Nsuve 已在 Mac、iPhone、iPad、Apple TV 和 Vision Pro 上线。iPhone 和 iPad 共用一个 App，iPhone Duo 使用 iPhone 版。Windows 和 Android 版即将推出。</p>
+<div class="tbl wide"><div class="tbl-s"><table>
+<thead><tr><th>屏</th><th>状态和要求</th><th>在这块屏上</th></tr></thead>
+<tbody>
+<tr><td>Mac</td><td>macOS 14 或更新，只支持 Apple 芯片</td><td>片库的家：收件箱、整理和重复项、人物识别、AI 智能体、互联、备份与搬家都在这里。</td></tr>
+<tr><td>iPhone</td><td>iOS 17 或更新</td><td>直接放 NAS 和媒体服务器上的片子；把视频「送到 Mac」；在别的 App 里分享时选「保存到 Nsuve」；画中画。</td></tr>
+<tr><td>iPad</td><td>和 iPhone 是同一个 App</td><td>双栏，右栏默认收起。</td></tr>
+<tr><td>iPhone Duo</td><td>用 iPhone 的 App</td><td>合上是手机的样子，展开是双栏；折起来时，外屏上也能放片。</td></tr>
+<tr><td>Apple TV</td><td>tvOS 17 或更新</td><td>遥控器选片；首页有观影日历，字幕能交给 iPhone 翻译。没有私密空间。</td></tr>
+<tr><td>Vision Pro</td><td>visionOS 27 或更新</td><td>10 个影院、3 个秘境，海面巨幕有 11 种天色；点「实时 3D」，普通影片变立体。</td></tr>
+</tbody>
+</table></div></div>
+<figure class="shot dev-phone"><img src="/guides/assets/shots/title-iphone.jpg" alt="iPhone 上《Cosmos Laundromat》的影视页：「继续 剩 5 分钟」按钮和来源「书房 Emby」" width="660" height="1434" loading="lazy" decoding="async"><figcaption>iPhone 上的影视页，片子直接从书房的 Emby 播放。</figcaption></figure>
+</section>
+
+<section id="phone">
+<h2>在 iPhone、iPad 上</h2>
+<p>底栏是「首页」「媒体源」「文件」「管理」四项，再加一个「＋」；iPad 上它们在左边的侧栏里。</p>
+<p>手机能直接连的媒体源有 WebDAV、SMB、SFTP、Emby、Jellyfin、Plex，百度网盘、光鸭云盘、OneDrive、Dropbox、Google Drive 等网盘，再加上本机文件和「文件」App 里的位置；配对过的 Mac 也会出现在「媒体源」里。DLNA 只在 Mac 上有。</p>
+<figure class="shot dev-ipad"><img src="/guides/assets/shots/sources-ipad.jpg" alt="iPad 的「媒体源」页：客厅 NAS、书房 Emby、家里的 Plex，下面是百度网盘、OneDrive 和书房 Mac" width="1376" height="1032" loading="lazy" decoding="async"><figcaption>iPad 上，NAS、媒体服务器、网盘和配对过的 Mac 并排列在「媒体源」里。</figcaption></figure>
+<h3>用 iCloud 在你的设备之间同步</h3>
+<p>同步有两个开关，默认都开着：媒体源「同步到其他设备」里的「用 iCloud 同步这个媒体源」，同步它的设置，「密码也一起同步」开着时连密码一起；「管理 → 影视资料」里的「在我的设备间同步」，同步识别结果、手动修正、观看进度和 NAS 的文件清单等。都加密存在你的 iCloud 里，只有你的设备读得到。私密空间和图片不同步。</p>
+<p>Mac 在「设置 → 影视资料 → 同步」里打开「在我的设备间同步」。它同步 NAS 影片的观看进度、已看状态和文件清单，以及媒体源设置；识别结果、手动修正和 Mac 本机的影片不同步。想在手机上看 Mac 里的片子，用下面的 Nsuve 互联。</p>
+</section>
+
+<section id="link">
+<h2>Nsuve 互联：在手机上看 Mac 里的片子</h2>
+<p>互联把 Mac 当成家里的片库中心。配对过的 iPhone、iPad、Apple TV 和 Vision Pro 能浏览 Mac 共享出来的文件夹和海报，直接播放。默认只接受本地网络里的连接，不经过云端中转。</p>
+<ol class="steps">
+<li>在 Mac 的工作台侧栏点「互联」，打开「让其他设备播放这台 Mac 上的影片」。在你家的网络上它会自动打开，到了别的网络先暂停。</li>
+<li>在「共享的文件夹」里勾上要给其他设备看的文件夹，再点「添加设备…」，选「用 iPhone 扫码」。Mac 上会出现一个二维码。</li>
+<li>在 iPhone 或 iPad 的 Nsuve 里，点「＋」→「添加媒体源」→「Mac · Nsuve 互联」，点「扫码」，对准 Mac 屏幕上的二维码。扫不了，可以「在附近找」。</li>
+<li>Mac 上会弹出「某某想连接」和一个核对码。和手机上的数字一样，再点「允许」。允许之前，可以选它能看哪些文件夹，以及要不要允许「保存到设备」「用 Mac 转码」「送到收件箱」。</li>
+</ol>
+<p>连 Apple TV 和 Vision Pro，在 Mac 上点「添加设备…」以后选「用核对码」。</p>
+<p>配对以后，这台 Mac 会出现在手机的「媒体源」里，点进去就能浏览和播放。还有几件事要知道：</p>
+<ul>
+<li>只共享资料库文件夹里的影片；媒体源（外置硬盘、本机文件夹、NAS、网盘）里的片子不会出现在其他设备上。私密空间和收件箱从不共享。</li>
+<li>Mac 睡眠或 Nsuve 退出时，其他设备就看不到了；正在给某台设备播放时，Mac 不会自动睡眠。</li>
+<li>在手机上看 Mac 的片子，看到哪里只记在这台手机上。</li>
+<li>不想让某台设备再看，在 Mac 的「互联」里点它旁边的「撤销…」。它已经保存到本机的副本收不回来。</li>
+</ul>
+<h3>把手机里的视频送到 Mac</h3>
+<p>在 iPhone 上，文件的 ⋯ 里有「送到 Mac」。视频会送进 Mac 的收件箱，在 Mac 上整理进共享的文件夹以后，家里其他设备也能看。只能送视频，字幕暂时不会一起送过去；送的时候让 Nsuve 开着，断了能接着传。这台设备要先在 Mac 上被允许「送到收件箱」。</p>
+</section>
+
+<section id="pro">
+<h2>Pro 买一次，各端通用</h2>
+<p>Pro 跟着你的 Apple 账户走，不跟着某一台设备。</p>
+<ul>
+<li><b>Pro 年订阅</b>：前 7 天免费，所有设备通用。</li>
+<li><b>终身 Pro</b>：分桌面版（Mac）、移动版（iPhone + iPad）、全平台三种。全平台版适用于 Mac、iPhone、iPad、Apple TV 和 Vision Pro。</li>
+<li>已经有一个单端终身的，可以「升级到全平台」；Mac 和 iPhone + iPad 两个单端终身都有的，直接算全平台。</li>
+<li>只买了 iPhone + iPad 终身的，在 Mac 上仍是免费版。</li>
+<li>首发时不开家庭共享。</li>
+</ul>
+<p>免费版除了 AI 工具连接，别的功能都能用，每月可以播放 15 次。实际放满 10 秒才算一次，暂停和拖动不算；每月 1 日重新计数，每台设备各算各的。Pro 不限次数。</p>
+<p>价格见<a href="/nsuve/#pricing">首页的价格部分</a>，以 App Store 显示的为准。</p>
+</section>
+
+<div class="next"><h2>接下来可以读</h2><ul class="cards"><li><a href="/guides/connect-sources.html"><em>开始使用</em><b>连上 NAS、服务器和网盘</b><span>把 NAS（SMB、WebDAV、SFTP，群晖、威联通、飞牛）、Emby、Jellyfin、Plex 和网盘连到 Nsuve，聚成一份片库；各端能连什么，连不上的时候会怎样。</span></a></li><li><a href="/guides/watch-and-resume.html"><em>观看</em><b>从停下的地方接着看</b><span>在 Nsuve 里接着上次看、设好连播和「算看完」，选字幕和音轨、调画面；它能放哪些格式，哪些走硬件解码；放得不顺时按 ⌥⌘I 看播放诊断。</span></a></li></ul></div>
+</main></div>

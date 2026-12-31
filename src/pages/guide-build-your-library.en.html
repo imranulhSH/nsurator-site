@@ -1,0 +1,88 @@
+{"title": "Build your library: from folders to a poster wall · Nsuve Guides", "desc": "Add folders, external drives and NAS shares to Nsuve and let it recognize your films and shows. Use local NFO files and artwork, fix a wrong match, and choose between the built-in Nsurator Library DB and your own TMDB key.", "nav": "/guides/en/"}
+<div class="ph">
+  <p class="eb"><a href="/guides/en/">Guides</a> · Getting started</p>
+  <h1 class="t">From folders to a poster wall</h1>
+  <p class="lead">Tell Nsuve where your films are. It reads the folders, recognizes what's inside and adds the artwork. Your files stay exactly where they are.</p>
+  <ul class="meta"><li>7 min read</li><li>For Mac, iPhone, iPad</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#folders">Start with one folder</a></li><li><a href="#recognize">How Nsuve recognizes films</a></li><li><a href="#local">Use your local NFO files and artwork</a></li><li><a href="#fix">Fix a wrong match</a></li><li><a href="#sources">The built-in library or your own TMDB key</a></li></ol></nav><main class="doc" id="main"><section id="folders">
+<h2>Start with one folder</h2>
+<p>There's no need to add your whole collection on day one. Pick a folder with a few films you know well and make sure each one shows up in the list, has the right details and plays. Then add the rest.</p>
+<p>On the Mac:</p>
+<ol class="steps">
+<li>Open <b>List</b> in the Workbench sidebar, click the source menu at the top (it usually reads <b>All Sources</b>) and choose <b>Folders in List…</b>.</li>
+<li>For a folder on this Mac, click <b>Add Folder…</b>. For a folder on your NAS, click <b>Add NAS Folder…</b> (connect the NAS under Media Sources first). Subfolders are included.</li>
+<li>Answer <b>What's in…?</b>: Movies, TV Shows or Mixed.</li>
+<li>Pick <b>Where info comes from</b> (see the table below) and click <b>Add to List</b>. Nsuve starts scanning, and films appear in the list as they're recognized.</li>
+</ol>
+<p>External drives work the same way. Plug in a drive Nsuve hasn't seen while the app is open and it offers to add it. Unplug it and the drive shows as <b>Not connected</b>; everything Nsuve knows about those films stays, and they play again as soon as the drive is back.</p>
+<p>On iPhone and iPad, the poster wall comes from your NAS and media servers. Connect them under <b>Sources</b> and Nsuve recognizes the films on your NAS and lays them out as a library. See <a href="/guides/en/connect-sources.html">Connect your NAS, servers and drives</a>.</p>
+<aside class="note"><strong>Tip</strong><p>Folders in the list are indexed, never rearranged. If you want new downloads moved into your library by a set of rules, that's the Inbox's job; see <a href="/guides/en/organize-and-deduplicate.html">Inbox first, then duplicates</a>.</p></aside>
+</section>
+
+<section id="recognize">
+<h2>How Nsuve recognizes films</h2>
+<p>Nsuve starts with the file and folder names and reads out the title, year, season and episode. If there's an NFO or artwork next to the video, it reads those too. Then it looks the title up and fills in the overview, artwork and cast.</p>
+<p>By default it asks the <b>Nsurator Library DB</b>, which is built into Nsuve. Its data comes from TMDB and Bangumi, so recognition works without any key. What goes out is a query (title, year, season and episode numbers), never the video itself.</p>
+<p>When the same film sits in more than one place, say once on your NAS and once on Emby, Nsuve matches the copies by their TMDB, IMDb and TVDB IDs and shows the film once on the poster wall.</p>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/title-mac.en.jpg" alt="The page for Charge in Nsuve for Mac: a still from the film, its title and overview" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>A recognized film gets its own page: title, overview, cast and crew, and the source it comes from.</figcaption></figure>
+<p>Open a film and check three things: the title and year, whether the overview fits, and whether the version listed is the file you meant. If all three look right, hit <b>Play</b>.</p>
+</section>
+
+<section id="local">
+<h2>Use your local NFO files and artwork</h2>
+<p>If tools like Kodi or Jellyfin have tidied your collection before, you'll often find NFO files and images next to the videos. An NFO is a small text file with the title, year and overview. With one film per folder, this layout works:</p>
+<ul>
+<li><code>Interstellar (2014)/Interstellar.2014.mp4</code>: the film</li>
+<li><code>Interstellar (2014)/movie.nfo</code>: title, year and overview</li>
+<li><code>Interstellar (2014)/poster.jpg</code>: the portrait poster</li>
+<li><code>Interstellar (2014)/fanart.jpg</code>: the landscape backdrop</li>
+</ul>
+<p>If several films share a folder, name the extras after the video, like <code>Interstellar.2014.nfo</code> and <code>Interstellar.2014-poster.jpg</code>, so they aren't taken as info for the whole folder.</p>
+<p><b>Where info comes from</b> decides how local and online info mix:</p>
+<div class="tbl wide"><div class="tbl-s"><table>
+<thead><tr><th>Option</th><th>Good for</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Local first (default)</td><td>Some films already have NFO files and artwork</td><td>Uses the NFO and artwork when they're there, and fills the gaps online.</td></tr>
+<tr><td>Online first</td><td>You'd rather use the library's info</td><td>Looks online first; titles, overviews and artwork come from there.</td></tr>
+<tr><td>Local only</td><td>Your info is complete, or you'd rather stay offline</td><td>Never goes online: NFO files, artwork and file names only.</td></tr>
+</tbody>
+</table></div></div>
+<p>On the Mac you set this per folder in <b>Folders in List…</b>. On iPhone and iPad you set it per NAS, under <b>Recognition</b> in <b>Edit Source…</b>.</p>
+<p>Want other apps to see your work? On the Mac, <b>Settings → Library</b> has <b>Generate NFO Files for Videos</b>: a movie gets <code>movie.nfo</code>, a show gets <code>tvshow.nfo</code> plus one per episode, and Kodi and Jellyfin read them as they are.</p>
+</section>
+
+<section id="fix">
+<h2>Fix a wrong match</h2>
+<p>Films with the same name, remakes or a wrong year can now and then be matched to the wrong title. Fix those before you archive or reorganize, so the wrong name doesn't end up in your folders.</p>
+<ol class="steps">
+<li>Choose <b>Fix Match…</b> from the <b>⋯</b> menu on the title page, the right-click menu in the list, or the details sidebar.</li>
+<li>Say whether it's a movie or a TV show, adjust the title and year, and search. No luck? Try without the year, or another spelling.</li>
+<li>Pick the right result and confirm. If none of them fit, choose <b>Fill In Manually…</b>.</li>
+<li>To keep future refreshes from changing the title and poster you settled on, turn on <b>Lock Info</b>.</li>
+</ol>
+<p>Don't like the poster? Choose <b>Change Artwork…</b> and pick from the posters and backdrops on offer, drag in your own image, or use <b>Paste Copied Image</b>.</p>
+<p>iPhone and iPad have <b>Fix Match</b> too. When you tap <b>Recognize This NAS Again</b> in <b>Edit Source…</b>, the matches you fixed by hand are kept.</p>
+</section>
+
+<section id="sources">
+<h2>The built-in library or your own TMDB key</h2>
+<p>Nsuve recognizes films without anything filled in. If you'd like a second route, add your own TMDB key. It's optional, it stays in this device's keychain, and when Nsuve uses it, it talks to TMDB directly.</p>
+<ol class="steps">
+<li>On the Mac, open <b>Settings → Movies &amp; TV</b>; on iPhone and iPad, open <b>Manage → Movie &amp; Show Info</b>. Find <b>My TMDB key</b>.</li>
+<li>Sign in at themoviedb.org (creating an account is free), open <b>Settings › API</b> and request a key.</li>
+<li>Copy the string next to <b>API Key</b> and paste it into Nsuve. On the Mac, clicking <b>Paste</b> checks the key straight away; when it says <b>Ready</b>, you're done.</li>
+</ol>
+<p>Once the key works, a new choice appears: <b>Ask</b>. It decides who is asked first when new films are recognized and when you search in <b>Fix Match</b>. Titles that are already recognized keep refreshing from wherever they were found.</p>
+<ul>
+<li><b>Nsurator Library DB First</b> (default): if it can't find a title or can't be reached, ask TMDB with your key.</li>
+<li><b>My TMDB First</b>: if TMDB can't find it or can't be reached, ask the Nsurator Library DB.</li>
+<li><b>Only Nsurator Library DB</b>: your key isn't used for now; it stays saved.</li>
+<li><b>Only My TMDB</b>: nothing is sent to the Nsurator Library DB.</li>
+</ul>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/build-your-library-2.en.jpg" alt="Movies &amp; TV settings in Nsuve for Mac: the Nsurator Library DB and My TMDB key both ready, with the four Ask options on the right" width="1440" height="900" loading="lazy" decoding="async"><figcaption>Settings → Movies &amp; TV. With both sources ready, all four Ask options are available.</figcaption></figure>
+<p>The same page sets the info language, the artwork language and how often info is refreshed. To keep a folder offline on the Mac, set its <b>Where info comes from</b> to <b>Local only</b>. On iPhone and iPad you can turn off <b>Recognize Online</b> on the same settings page, and the first time Nsuve wants to recognize online it asks you with a card.</p>
+</section>
+
+<div class="next"><h2>Read next</h2><ul class="cards"><li><a href="/guides/en/connect-sources.html"><em>Getting started</em><b>Connect your NAS, servers and drives</b><span>Connect a NAS (SMB, WebDAV, SFTP; Synology, QNAP, UGREEN), Emby, Jellyfin, Plex and cloud drives to Nsuve and get one library. What each device can connect, and what happens when a source is offline.</span></a></li><li><a href="/guides/en/organize-and-deduplicate.html"><em>Organizing</em><b>Inbox first, then duplicates</b><span>On the Mac, let the Inbox recognize new downloads and archive them into your library by your rules, with Stop and Undo at hand; then use Duplicates to find spare copies and move them to the Trash.</span></a></li></ul></div>
+</main></div>

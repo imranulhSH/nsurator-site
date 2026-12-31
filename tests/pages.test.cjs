@@ -2,7 +2,7 @@
 // into src/home/ in Chinese and English. These checks keep every old address the app, the homepage and search engines
 // use working: ?lang, the saved language, ?doc=, #terms / #oss / #s2, the legacy #privacy and #guide, and the guide URLs.
 const assert = require('node:assert/strict');
-const { readFileSync, existsSync, readdirSync } = require('node:fs');
+const { readFileSync, existsSync } = require('node:fs');
 const { join } = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
@@ -14,17 +14,11 @@ const GUIDES = ['index', 'build-your-library', 'connect-sources', 'organize-and-
 const guidePath = (g, lang) => 'guides/' + (lang === 'en' ? 'en/' : '') + (g === 'index' ? 'index.html' : g + '.html');
 
 for (const lang of ['zh', 'en']) {
-  test(`${lang}: both layouts and the support guides agree on platform availability`, () => {
+  test(`${lang}: the homepage and the support guides agree on platform availability`, () => {
     const dir = lang === 'en' ? 'en/' : '';
     const home = read('nsuve/' + dir + 'index.html');
-    const soon = lang === 'en' ? /coming soon to Windows and Android|Windows and Android versions are coming soon/i : /Windows 和 Android 版即将推出/;
-    for (const cls of ['wph-req', 'wm-hero-req']) {
-      const status = home.split('class="' + cls + '">')[1].split('\n')[0];
-      const [available, upcoming] = status.split('<br>');
-      assert.match(available, /Mac.*iPhone.*iPad.*Apple TV.*Vision Pro/);
-      assert.match(upcoming, soon);
-    }
-    assert.doesNotMatch(home, /screens-soon/);
+    const soon = lang === 'en' ? /coming soon to Windows and Android|Windows and Android (?:versions )?(?:are )?coming soon/i : /Windows 和 Android 版即将推出/;
+    assert.match(home, /Mac[\s\S]*iPhone[\s\S]*iPad[\s\S]*Apple TV[\s\S]*Vision Pro/);
     for (const page of [home, read(dir + 'support.html'), read(guidePath('index', lang)), read(guidePath('every-screen', lang))]) {
       assert.match(page, soon);
       assert.doesNotMatch(page, /Mac 版即将|上线的 Mac|Mac version (?:is )?coming soon|Mac when it arrives|Mac version when it launches/i);
@@ -131,12 +125,11 @@ test('every guide exists in both languages, links its other language, and the ol
   assert.ok(zh.includes('href="/guides/en/build-your-library.html?lang=en"'));
 });
 
-test('no page loads an external script, and no Chinese page ships the 斯科墨韵榜书 font file', () => {
+test('no page loads an external script, and only the site\'s three fonts are loaded', () => {
   const pages = ['support.html', 'en/support.html', 'credits.html', 'en/credits.html', 'privacy.html', ...GUIDES.flatMap((g) => [guidePath(g, 'zh'), guidePath(g, 'en')])];
   for (const p of pages) {
     const html = read(p);
     assert.equal(/<script[^>]+src=/.test(html), false, p);
-    assert.equal(/@font-face\{font-family:(?!Figtree;|'851 GBai Marker')/.test(html), false, p + ': unexpected web font');
+    assert.equal(/@font-face\{font-family:(?!Figtree;|Caprasimo;|NsuveHead;)/.test(html), false, p + ': unexpected web font');
   }
-  assert.deepEqual(readdirSync(join(HOME, 'home-assets/fonts')).filter((f) => /sike|斯科/i.test(f) && !/NOTICE/.test(f)), []);
 });

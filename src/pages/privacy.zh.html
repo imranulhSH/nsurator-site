@@ -1,0 +1,366 @@
+{"title": "Nsuve 隐私政策 · Privacy Policy", "desc": "Nsuve 隐私政策：哪些资料留在你的设备上，认片、问题报告、媒体源、网盘、多端同步和购买各会发送什么、发去哪里。", "nav": "/privacy.html#zh-hans"}
+<section id="zh-hans" lang="zh-CN" class="pv">
+<div class="ph">
+  <h1 class="t">隐私政策</h1>
+  <p class="lead">Nsuve 是 Nsurator 的 App。这份政策说明 Nsuve 在 Mac、iPhone、iPad、Apple TV、Vision Pro 和 Android 上会处理哪些数据：哪些只留在你的设备上，哪些会离开、发去哪里、保存多久。</p>
+  <ul class="meta"><li>生效日期 2026-11-09</li><li>最后更新 2026-12-27</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="本篇内容"><p>本篇内容</p><ol><li><a href="#zh-scope">1. 适用范围</a></li><li><a href="#zh-device">2. 留在你设备上的资料</a></li><li><a href="#zh-files">3. 文件与权限</a></li><li><a href="#zh-library">4. 认片：Nsurator 资料库与你的 TMDB 密钥</a></li><li><a href="#zh-reports">5. 问题报告</a></li><li><a href="#zh-sources">6. NAS、媒体服务器与网盘</a></li><li><a href="#zh-icloud">7. 多端同步与备份</a></li><li><a href="#zh-other">8. 其他联网功能</a></li><li><a href="#zh-tracking">9. 我们不做的事，以及旧版试用</a></li><li><a href="#zh-retention">10. 保存期限与安全</a></li><li><a href="#zh-choices">11. 你的选择与权利</a></li><li><a href="#zh-contact">12. 未成年人、政策变更与联系</a></li></ol></nav><main class="doc" id="main"><section id="zh-scope">
+<h2>1. 适用范围</h2>
+<p>Nsuve 是 Nsurator 开发的影片库与播放器。本政策适用于 Mac、iPhone（含 iPhone Duo）、iPad、Apple TV、Vision Pro 和 Android 版 Nsuve。本政策也适用于 Nsurator 为 Nsuve 运营的服务（Nsurator 资料库、问题报告服务、百度网盘授权中转和光鸭云盘设备码服务）及 nsurator.com 和 nsurator.com.cn 网站。下文的「我们」指 Nsurator。</p>
+<p>使用 Nsuve 不需要注册 Nsurator 账户。</p>
+</section>
+
+<section id="zh-device">
+<h2>2. 留在你设备上的资料</h2>
+<p>Nsuve 会在你的设备上保存片库信息，包括文件路径、片名及其他影视资料、人物、合集、标签、评分、收藏、笔记、观看记录与进度、缩略图、缓存、安全作用域书签和 App 设置。免费版的播放次数也只记在这台设备上。Mac 上的人脸特征与人脸底库、MetricKit 性能记录和本机日志同样只存在本机；日志只在你发送问题报告时附上最近的一段。开启同步后，部分资料也会发送到你选择的服务或文件夹，见<a href="#zh-icloud">第 7 节</a>。</p>
+<p>建库、播放和认片时，Nsuve 不会把你的影片上传到 Nsurator 的服务器。你主动附在问题报告里的图片或视频见第 5 节。</p>
+<h3>私密空间</h3>
+<ul>
+<li><b>Mac</b>：只能放已经归档进影片库的文件，NAS 上的文件不能放。私密文件会被移到该影片库里隐藏的 <code>.nsurator-private</code> 区域。这个区域只是隐藏，<b>没有加密</b>。锁定后，App 会从清单、搜索、合集、Spotlight 和界面中移除私密片名、封面以及相关的辅助功能元素，也不保留可读的缩略图。</li>
+<li><b>iPhone、iPad</b>：私密空间是一个<b>加密</b>保险库（256 位密钥），用面容 ID（或触控 ID）或设备密码解锁，入口在「文件」根目录的卡片上。</li>
+<li><b>Vision Pro</b>：私密空间只在这台设备上隐藏你选的视频和文件夹，用 Optic ID 或设备密码打开。文件不移动、不改名，也<b>没有加密</b>。</li>
+<li>Apple 设备的解锁凭据由系统的钥匙串与生物识别管理，我们不持有，也无法绕过。</li>
+<li><b>Android</b> 的私密空间单独解锁。新版会分块加密存入私密空间的本地视频副本和本地字幕，还会单独加密本机的私密条目（含片名）、私密标签和文件夹，以及从私密视频生成的缩略图。App 内自动保存的本机备份快照会加密。你另选的同步文件夹中存放的是可读文件，见<a href="#zh-icloud">第 7 节</a>。</li>
+<li>旧副本在解锁后逐项升级。空间不足或处理中断时，部分旧文件可能仍未加密。普通片库、索引和外部备份不保证加密。此保护不涵盖相册或原位置的文件、远程媒体，以及你主动导出或交给其他设备的副本。</li>
+<li>密钥由本机 Android Keystore 保护。普通备份不含私密内容。清除 App 数据、卸载或换机可能导致私密副本无法恢复，请另行保留重要原件。为避免旧备份把已永久删除的私密项目恢复到普通片库，App 在本机保留相应的项目编号，清除 App 数据时一并删除。</li>
+<li>AI 智能体、全局搜索和 iCloud 同步都碰不到私密空间。Apple TV 版没有私密空间。</li>
+<li>例外：你主动发送的问题报告里，诊断信息可能包含私密空间里的名称和路径，见<a href="#zh-reports">第 5 节</a>。</li>
+<li>另一个例外：Vision Pro 上隐藏的 NAS 视频，文件名仍在同步到你 iCloud 的 NAS 文件清单里。</li>
+</ul>
+</section>
+
+<section id="zh-files">
+<h2>3. 文件与权限</h2>
+<ul>
+<li><b>Mac</b>：App 只访问你通过 macOS 选择或明确授权的文件夹和文件，并按你的操作进行扫描、播放、整理、重命名、移动、归档或删除。扫描文件夹本身不会触发文件移动或删除。</li>
+<li><b>iPhone、iPad、Vision Pro</b>：App 只用你选的文件，包括「文件」App 里你授权的位置、你导入的文件和你从「相册」里选的视频。导入时存一份副本，原位置的文件留在原处。</li>
+<li><b>Apple TV</b>：App 只访问你添加的媒体源和配对的 Mac。</li>
+<li><b>Android</b> 通过系统选择器读取你选的视频、音频、字幕、文件夹和备份，也能接收你从其他应用打开或分享的文件和链接。导入会保存副本，按原位置添加则尝试保留所选文件的访问权限，以便下次打开。原件保留在原处，除非你另行确认删除。删除原件时，系统可能要求你重新选择文件或确认删除。你可在系统设置中撤销权限。</li>
+<li>Android 使用网络和 Wi-Fi 状态、局域网组播来发现和连接设备。播放、投送、下载、导入和备份时，前台服务和唤醒锁让任务能在切换应用后继续。通知可显示播放控制和任务进度。系统完成生物识别，Nsuve 只收到验证结果。</li>
+<li>Android 扫码配对 Mac 时会请求相机权限。二维码在手机上识别，画面不会保存或上传。也可以不用相机，手动连接。见<a href="#zh-other">第 8 节</a>。</li>
+<li><b>相机</b>：只用来扫描 Nsuve 互联的配对二维码。</li>
+<li><b>本地网络</b>：用于 Nsuve 互联、投送，发现局域网里的 DLNA 设备与媒体服务器，以及连接你局域网里的 NAS。</li>
+<li><b>面容 ID / 触控 ID / Optic ID</b>：验证由系统完成，App 只知道验证是否通过，拿不到你的生物特征。</li>
+</ul>
+</section>
+
+<section id="zh-library">
+<h2>4. 认片：Nsurator 资料库与你的 TMDB 密钥</h2>
+<h3>Nsurator 资料库</h3>
+<p>联网识别默认开着，Apple TV 上默认关着。认片时，App 会向 Nsurator 资料库服务发送：</p>
+<ul>
+<li>搜索用的文字，通常是从文件名里解析出的片名、年份和季集号；</li>
+<li>你按外部编号识别时的编号（例如 TMDB、IMDb、TVDB 编号），以及资料和片名的语言；</li>
+<li>海报、剧照等图片的请求，图片也经由这项服务取回。</li>
+</ul>
+<p>认片时不会向资料库发送影片文件。服务分两个区：中国大陆（<code>www.nsurator.com.cn</code>）和美国（<code>meta-us.nsurator.com</code>）。在支持的 Apple 设备上，App 用 Apple 的 App Attest 证明请求来自正版 Nsuve，换取一个 24 小时有效的访问令牌；这个过程不带你的 Apple 账户信息。为了防止滥用和限流，服务会按这台设备上 Nsuve 的证明密钥编号（经过单向处理）记录请求次数，最长保存约 9 天，不和你的身份或问题报告对上。</p>
+<p>Mac 上用不了 App Attest 时，App 改用 App Store 签发的下载记录换取这个令牌：把下载记录、设备验证编号和 Apple 的一次性 DeviceCheck 令牌发给服务。下载记录里没有你的名字和邮箱，但有 App Store 按 Apple 账户分配的下载编号。服务只保存下载编号和设备验证编号单向处理后的值，用来限制一份下载记录能用在几台设备上，最长 30 天，不和你的身份或问题报告对上。因滥用被封的，会一直保留，并在 Apple 那边给这台设备留一个标记。</p>
+<p>服务不记录完整的请求地址、片名、令牌或原始 IP 地址，资料和图片的访问日志是关闭的，只记录错误；为了限流，服务在处理请求时会短暂用到你的 IP 地址。资料来自 TMDB 和 Bangumi 番组计划：服务用自己的连接向它们查询（大陆区经由 Nsurator 在 Cloudflare 上的出口），它们看不到你的设备和 IP 地址。</p>
+<p>iPhone、iPad、Apple TV、Vision Pro 第一次联网认片前会先征得你的同意。要关掉联网识别：iPhone、iPad 上在「管理 → 影视资料」关掉「联网识别」；Mac 上把文件夹的资料来源设为「只用本地」；Apple TV 上在「设置 → 影片资料」关掉「在线影片资料」；Vision Pro 上在「设置 → 在线影视资料」关掉「联网识别」。</p>
+<p>Android 首次使用 Nsurator 资料库认片前会征得同意。App 会测试两区的连接，发送 Android 平台信息和应用版本，申请临时访问令牌。允许后，普通片库里的影片可以自动认片。私密空间不参与自动认片。你可以在「管理 → 影视资料」关闭「联网识别」，也可以限制为仅在 Wi-Fi 下使用。</p>
+<h3>你自己的 TMDB 密钥（选填）</h3>
+<p>只有你填了密钥，并且「问哪边」会问 TMDB 时（Vision Pro 上是 Nsurator 资料库认不准时），App 才用你的密钥直接连接 TMDB，发送搜索文字和你的密钥。密钥保存在本机，在 Apple 设备上使用钥匙串，在 Android 上由 Android Keystore 保护，不经过 Nsurator 的服务器，也不会同步到其他设备。TMDB 按它自己的<a href="https://www.themoviedb.org/privacy-policy">隐私政策</a>处理这些请求。</p>
+</section>
+
+<section id="zh-reports">
+<h2>5. 问题报告</h2>
+<h3>Mac、iPhone、iPad、Apple TV、Vision Pro</h3>
+<p>你点「发送」时，报告会上传到 Nsurator 的报告服务（<code>www.nsurator.com.cn</code>，位于中国大陆）。报告包含：你选的类别和写的描述、你加的 0–3 个截图或录屏、设备型号、App 与系统版本、诊断信息和本机日志的最近一段（记着最近的操作，例如打开了哪些视频、来自哪个媒体源、播了多久）。诊断和日志<b>可能包含私密空间里的片名和路径</b>；账号、密码等凭据会被滤掉。发送前，App 会告诉你这一点。</p>
+<p>Apple TV 和 Vision Pro 的报告里没有截图、录屏和最近操作的记录。诊断信息是正在播放的视频的片名或文件名、来源、网络状况和播放位置（包括受保护媒体源里的视频），或者媒体源数量、会员类型这类 App 状态。</p>
+<p>报告正文、设备与版本文字、开发者回复、附件名和附件内容都在服务端加密保存（AES-256-GCM）。附件内容在 180 天后自动删除。加密的附件名、报告文字、处理状态和开发者回复随报告保留。服务不会把请求正文、请求号、查询参数或原始 IP 地址写入访问日志。</p>
+<p>发过报告以后，App 会用报告的请求号去查进度和回复，请求里不带账号或设备标识；服务会记下回复第一次取走的时间。「已反馈的问题」列表经你自己的 iCloud 在你的设备之间同步，见<a href="#zh-icloud">第 7 节</a>。</p>
+<h3>Android</h3>
+<p>你发送报告或补充说明时，Nsuve 会把你填写的文字、报告或补充说明编号、设备型号、App 和系统版本发到位于中国大陆的 <code>www.nsurator.com.cn</code>。新报告还包含你选择的类别。</p>
+<p>普通报告会附带诊断文件，包含设备厂商信息。涉及播放问题时，文件还可能包含最近一次播放错误。普通报告和补充说明每次可添加最多 3 个截图或录屏。请先检查画面、声音和文字中是否有不想分享的信息。</p>
+<p>从私密空间发送的报告只包含你填写的原文、类别、报告编号、设备型号、App 和系统版本。Nsuve 不会另附设备厂商信息、诊断文件、播放错误、截图或录屏。开发者的回复可能引用原文，因此不会显示在「消息」页。</p>
+<p>暂时发不出去时，App 会把待发内容保存在本机并重试。发送后按报告编号查询进度和回复。Android 不通过 iCloud 同步报告。服务器的保存期限和删除方式见第 10、11 节。</p>
+<h3>iPhone、iPad 的 1.2.1 和更早版本</h3>
+<p>报告通过「邮件」发到 support@nsurator.com，我们会收到你的发件地址，以及你在「邮件」里设的发件人名字。附件里有诊断信息和本机播放日志：播放日志记着最近打开了哪些视频、来自哪个媒体源、播了多久，同样可能包含私密空间里的名称。邮件由你的邮件服务商和我们的邮箱服务商传递和保存。</p>
+<h3>用途</h3>
+<p>报告只用来查找和修复你报告的问题，不会公开。想删除服务器上的某份报告，请写信给我们并附上报告编号。</p>
+<p id="zh-report-rate">为防止滥用，服务对发送报告、补充说明、查询进度和读取公告分别限流。服务根据来源 IP 地址和请求类型计算一个标记，短期保存标记和请求时间。限流记录不含原始 IP 地址。默认按最近 1 小时的请求计数，过期记录在后续请求时清理。</p>
+</section>
+
+<section id="zh-sources">
+<h2>6. NAS、媒体服务器与网盘</h2>
+<p>你添加的 WebDAV、SMB（直连或已挂载）、NFS、SFTP、Emby、Jellyfin、Plex、飞牛 fnOS、群晖、威联通、Nextcloud、DLNA / UPnP 等媒体源，App 都直接连接你配置的服务器。连接设置保存在本地；在支持的情况下，密码和访问令牌由 Apple 钥匙串或 Android Keystore 保护。媒体源的运营方按它自己的隐私政策处理你的请求。</p>
+<p>Android 连接你添加的媒体源或打开的链接时，目标服务器可看到你的 IP 地址、请求的路径和必要的登录信息。Emby、Jellyfin、Plex 等服务还可能收到本次安装随机生成的客户端编号、播放进度、已看状态或收藏操作。使用 Plex 账号登录时还会连接 Plex。HTTP 等未加密连接可能让同一网络上的人看到传输内容，请优先使用加密连接。</p>
+<h3>网盘登录</h3>
+<p>网盘服务商会收到登录、列目录和读取文件的请求，也可能提供临时播放链接。文件内容由设备直接向服务商或其存储节点读取，不经过 Nsurator 的授权中转服务。百度网盘和光鸭云盘需要中转的步骤见下文。</p>
+<p>Apple 设备用系统钥匙串保存登录信息，开启网盘同步时也会加密同步到你的 iCloud。Android 用本机 Keystore 保护密码和令牌，不把它们写入备份或同步文件。直接授权的网盘还会在本机保存账号或网盘编号的摘要，用来核对重新登录的账号。移除来源会删除本机保存的相应凭据。</p>
+<ul>
+<li><b>Microsoft OneDrive</b> 支持个人账号。Android 在 Microsoft 登录页使用设备码授权，通过 Microsoft OAuth 申请 <code>openid</code> 和 <code>profile</code> 确认账号身份，申请 <code>offline_access</code> 保持登录。文件权限只有 <code>Files.Read</code>，用于列出目录、读取文件名、编号和播放资料、获取临时下载地址。不会申请上传、修改、移动或删除文件的权限。请求直接发往 Microsoft，适用<a href="https://privacy.microsoft.com/privacystatement">《Microsoft 隐私声明》</a>。</li>
+<li><b>Dropbox</b> 通过官方 OAuth（PKCE）登录，只申请读取账号信息、文件资料和文件内容的权限。Android 由你将一次性授权码填回 App。</li>
+<li><b>Google Drive</b> 在支持直接登录的 Apple 设备上通过 Google OAuth（PKCE）申请只读的 <code>drive.readonly</code> 权限。Android 的「Google Drive 等」使用系统文件选择器，只取得你所选文件的访问权，不获取 Google 账号令牌或整盘权限。</li>
+<li><b>pCloud</b> 在支持直接登录的 Apple 设备上通过官方授权页登录并保存访问令牌。Android 用你填写的邮箱和密码，通过 WebDAV 直接连接你选择的美国或欧洲数据区。</li>
+<li>支持 <b>MEGA</b> 的版本通过其官方 SDK 直接登录 MEGA。</li>
+<li><b>MagentaCLOUD、HiDrive、Koofr、kDrive</b> 通过 WebDAV 直接连接各自的服务器，使用你填写的账号和相应的密码或应用专用密码。</li>
+<li><b>百度网盘</b> 通过浏览器完成百度 OAuth 授权。Nsurator 的中转服务（<code>www.nsurator.com.cn/oauth/baidu/</code>）处理一次性交易编号、校验信息和授权结果，结果可能包含访问令牌和刷新令牌。续期时，App 将刷新令牌和操作编号发给中转服务换取新令牌。为交付和重试临时加密保存的授权结果见<a href="#zh-retention">第 10 节</a>。中转服务的必要 Cookie 只用于完成授权，不用于跟踪。另见<a href="https://privacy.baidu.com/policy.html">《百度隐私权保护声明》</a>。</li>
+<li><b>光鸭云盘</b> 使用设备码登录时，Nsurator 的中转服务（<code>www.nsurator.com.cn/oauth/guangya/device-code</code>）只协助发起授权并返回设备码和验证地址。Android 会为这次授权生成一个随机设备编号（<code>deviceId</code>）并发给中转服务。授权确认、领取和更新令牌、浏览与播放都由设备直接联系光鸭，令牌不经过中转服务。</li>
+</ul>
+<p>你可以随时在服务商那边撤销对 Nsuve 的授权。</p>
+</section>
+
+<section id="zh-icloud">
+<h2>7. 多端同步与备份</h2>
+<h3>Android 多端同步</h3>
+<p>Android 不使用 iCloud。「多端同步」默认关闭。连接 Trakt 或选好文件夹后，还要分别打开相应开关。开启后，回到 App 时可自动同步，也可手动同步。私密空间、回收站和通过「互联」浏览的 Mac 目录不参与同步。Emby、Jellyfin 和 Plex 的记录需另行选择纳入。</p>
+<ul>
+<li><b>Trakt</b> 通过浏览器授权，登录令牌由本机 Keystore 保护。开启观看记录及「双向同步观看记录」后，Nsuve 直接与 Trakt 交换已识别影片的 TMDB 或 IMDb 编号、季集号、已看状态、观看时间和续播进度。另行开启实时上报后，开始、暂停和停止播放时也会自动向 Trakt 发送影片编号和进度。不会发送视频、文件名或路径。断开连接会清除本机令牌并尝试向 Trakt 撤销授权，已同步的记录仍在 Trakt，可在该服务中管理。</li>
+<li><b>同步文件夹</b> 供其他 Android 设备使用。Nsuve 在你选定的文件夹中读写 JSON 快照，包括随机生成的设备标识、版本时间、文件指纹、影片匹配编号、季集号和收藏。开启观看记录时也会写入已看状态、观看时间、时长和进度。快照不含原始文件名、路径、视频或登录凭据，但可通过编号识别影片。</li>
+</ul>
+<p><b>同步文件没有经过 App 加密。</b>能访问文件夹的人或存储服务可以读取这些记录。停用同步、断开文件夹、在本机删除影片或移入私密空间，都不会删除之前写出的快照。如需清除，请在所选文件夹中删除相应文件，包括旧版本。</p>
+<h3>Android 备份</h3>
+<p>你可以把普通片库的资料备份或包含视频的完整备份保存到自己选择的位置。新建的两种备份都排除私密空间和回收站。要备份回收站里的项目，请先恢复它们。已有备份不会自动清理，仍可还原其中的回收站项目。分享、导出或把备份存到云端时，你选择的应用、接收方或存储服务可以读取交给它的内容。请妥善保管这些文件。</p>
+<h3>Apple 设备的 iCloud 同步</h3>
+<p>Apple 设备同步的数据存在你自己 iCloud 账户里 Nsuve 的私有数据库中，我们读不到；Apple 按它的隐私政策处理 iCloud 数据。</p>
+<ul>
+<li><b>iPhone、iPad 的影视资料</b>：「管理 → 影视资料」里的「在我的设备间同步」默认打开，同步识别结果、手动修正、版本合并、每台 NAS 的识别方式、NAS 上的观看进度，以及每台 NAS 最近一次扫描的文件清单（文件夹和文件的名字、大小、时间），都加密存放，只有你的设备读得到。NAS 的地址和密码、私密空间、海报、你的 TMDB 密钥和「问哪边」不在其中。在同一页可以把它们从 iCloud 删掉，这台设备上的不动。</li>
+<li><b>Mac 的影视资料</b>：「设置 → 影视资料」里的「在我的设备间同步」也默认打开，只同步 NAS 上的观看进度和每台 NAS 最近一次扫描的文件清单，加密存放，只有你的设备读得到。</li>
+<li><b>Apple TV、Vision Pro 的影视资料</b>：「在我的设备间同步」也默认打开（Apple TV 在「设置 → 影片资料」，Vision Pro 在「设置 → 同步」），同步的内容和 Mac 一样，再加上每台 NAS 打开以后先看哪一页，同样加密存放。</li>
+<li><b>媒体源</b>：新添加的媒体源默认经 iCloud 同步到同一个 Apple 账户下你的其他设备，同步的是地址、名称、线路等设置。只想把它留在这台设备上，就在这个媒体源的「同步到其他设备」里关掉「用 iCloud 同步这个媒体源」。「密码也一起同步」默认打开：密码等登录信息加密同步，只有你的设备读得到，收到后存进各台设备自己的钥匙串。SFTP 的私钥从不同步。网盘的登录总是跟网盘一起同步，同样加密；不想同步，就关掉这个网盘的「同步到其他设备」。这项功能推出前保存的媒体源，更新后也会打开同步，你关掉过的除外。</li>
+<li><b>「已反馈的问题」和「消息」</b>：反馈列表和已读时间经你的 iCloud 同步，文字存在加密字段里。</li>
+</ul>
+<p>iCloud 里 Nsuve 的私有数据库不放私密空间（Vision Pro 的例外见<a href="#zh-device">第 2 节</a>）、图片、诊断、日志和截图。</p>
+</section>
+
+<section id="zh-other">
+<h2>8. 其他联网功能</h2>
+<h3>Nsuve 互联</h3>
+<p>配对时，iPhone 或 iPad 扫描 Mac 上显示的二维码，核对 4 位数字；Apple TV 和 Vision Pro 只核对 6 位数字。然后在 Mac 上点「允许」。配对以后，这些设备通过局域网读取 Mac 共享出来的文件夹、片库目录和海报，并直接播放其中的视频；iPhone 上的「送到 Mac」会把你选的视频经局域网送进 Mac 的收件箱。设备之间用 Bonjour 互相发现，连接用固定的证书指纹校验，只在局域网里进行，不经过云端中转。私密空间里的内容不会共享。</p>
+<p><b>Android 与 Mac 配对</b>时，手机向 Mac 发送你填写的设备名称、设备类型和配对公钥。扫码时核对 4 位数字，手动配对时核对 6 位数字，并在 Mac 上允许连接。手机在本机加密保存配对凭据，核对 Mac 的公钥指纹，通过局域网直接读取获准访问的片库目录，播放原片或请求 Mac 转码。目录只在内存中临时使用，视频不经过云端中转。</p>
+<p>Mac 允许离线保存时，你可以把所选视频保存到手机「文件」中。「送到 Mac」则把你选的普通本地视频、通用文件名、大小和校验值发到配对 Mac 的收件箱，不另发原文件名、路径或观看记录。停止共享或解除配对不会删除已经保存或发送的副本。若只在手机上移除配对，可在 Mac 的「互联」中撤销这台设备。</p>
+<h3>投送</h3>
+<p>当你选择 AirPlay、Chromecast、DLNA、Roku 或其他受支持的接收设备时（Mac；iPhone、iPad 上是 AirPlay），所选的媒体数据、媒体资料和播放控制消息会通过你的网络发送到你选的设备。播放期间可能使用临时的本地服务器地址或内存中的访问令牌，会话结束后失效。</p>
+<p>Android 投送到 Chromecast 或 DLNA 设备时，接收方可收到片名、播放位置与控制指令、视频流或可播放链接，以及你选用的字幕。公开链接可能由电视直接访问。手机也可能通过局域网临时 HTTP 地址传送视频或字幕，请只在可信网络上投送到你认识的设备。</p>
+<h3>人物识别（Mac）</h3>
+<p>识别在本机完成，画面和人脸特征不离开这台 Mac。识别用的两个模型文件由你自己导入，App 不会联网下载。</p>
+<h3>AI 工具（Mac）</h3>
+<p>AI 连接默认关闭，内置服务只在本机回环地址上。你连接第三方 AI 或自动化工具后，只有你授权的资料和操作会提供给它，私密空间永远不在其中。Nsuve 不会自动把片库数据库上传到任何 AI 服务；但你连接的工具可能把它拿到的结果发给它自己的远端模型，这部分由该工具的提供方按其政策处理。</p>
+<h3>公告</h3>
+<p>Apple 设备上的 App 会从 Nsurator 的服务器（<code>www.nsurator.com.cn</code>，位于中国大陆）读取公告。请求里有会员类型（免费、试用、订阅或终身）、App Store 的国家或地区和设备类别，用来挑出给你的公告；不带账号或设备标识，服务器也不记录。</p>
+<p>Android 会自动向同一服务查询公共公告，可能附带缓存版本号，以便只获取更新。请求不附带会员类型、商店地区或设备编号。</p>
+<p>各平台读取公告时，服务会根据来源 IP 地址限流，详见<a href="#zh-report-rate">第 5 节</a>。</p>
+<h3>购买</h3>
+<p>App Store 的购买和订阅由 Apple 处理。Nsuve 只接收交易和权益状态并保存在本地，不会收到你的完整银行卡资料。请参阅<a href="https://www.apple.com/legal/privacy/">《Apple 隐私政策》</a>。</p>
+<p>Apple 设备上的 App 会在启动时，以及回到前台且距上次超过一小时时，从官网读取一个公开的购买配置文件（<code>nsurator.com/app/nsuve-purchase.json</code>，中国站有一份镜像），它决定早鸟优惠是否开启、哪些购买项目在售。这个请求不附带账户、设备标识、购买记录或任何其他个人资料。</p>
+<h3>本网站</h3>
+<p>nsurator.com 和 nsurator.com.cn 分别托管在 GitHub Pages 和阿里云上。托管方和 Nsurator 运营的反向代理可能出于安全、防滥用和服务稳定处理常规请求数据，例如 IP 地址、时间戳和浏览器标识。网站不使用统计或跟踪脚本，字体都放在我们自己的站点上；你选的网站语言只记在你的浏览器里。</p>
+</section>
+
+<section id="zh-tracking">
+<h2>9. 我们不做的事，以及旧版试用</h2>
+<p>Nsurator 不出售个人数据，不展示行为广告，也不包含第三方广告跟踪器或分析 SDK。Apple 设备上的 Nsuve 只通过 Mac App Store 和 App Store 分发，不使用自建的试用服务器。</p>
+<p>旧版 Nsurator 的部分较早的独立分发版本或中国区试用版本，可能会把随机生成的持久设备标识、设备指纹哈希、平台与 App 版本以及试用令牌发送到 Nsurator 授权服务器，仅用于判断试用资格和防止重复试用滥用。Nsuve 不会这样做。</p>
+</section>
+
+<section id="zh-retention">
+<h2>10. 保存期限与安全</h2>
+<ul>
+<li>本地数据会一直留在你的设备上，直到你将其删除。卸载 App 不一定会删除媒体文件、影片库文件夹、备份或钥匙串项目。</li>
+<li>Nsurator 资料库不保存访问日志，只记录排查故障所需的错误。</li>
+<li>问题报告的附件内容在 180 天后自动删除。你可以写信要求删除报告及其余记录。</li>
+<li>百度网盘中转服务加密保存的 OAuth 授权结果仅在短期交付和重试窗口内保存，最长不超过 24 小时，之后会清除机密内容。为保证可靠性和防止滥用，最少量的终态交易记录和安全日志可能被短期保留。</li>
+<li>iCloud 里的数据存在你自己的 iCloud 账户里，直到你删除。</li>
+<li>你通过邮件发给我们的信息，会在解决问题和履行法律义务所需的期间内保存。</li>
+</ul>
+<p>在适用场景下，我们使用 HTTPS、系统钥匙串、沙盒辅助进程、加密的 OAuth 结果交付和报告的服务端加密等措施。任何安全措施都无法保证绝对安全；Mac 上私密空间的隐藏区域也不属于加密存储。</p>
+</section>
+
+<section id="zh-choices">
+<h2>11. 你的选择与权利</h2>
+<p>你可以在不启用任何可选联网功能的情况下使用本地影片库：关掉联网识别，不连接媒体源，关掉多端同步和 iCloud 同步，不发送报告。你可以移除已配置的媒体源、撤销第三方授权、删除本地影片库数据、在 App 提供相关功能时清除历史和缓存，或在「访达」或「文件」里删除文件；iPhone、iPad 上还可以删除 iCloud 里的识别结果。要删除服务器上的问题报告，请写信并附上报告编号。</p>
+<p>根据你所在地区的法律，你还可能有权请求访问、更正、删除或限制由 Nsurator 运营服务处理的数据，并了解相关处理情况。</p>
+</section>
+
+<section id="zh-contact">
+<h2>12. 未成年人、政策变更与联系</h2>
+<p>Nsuve 是面向普通用户的媒体工具，并非专门面向未成年人。我们不会故意通过 Nsurator 运营的服务收集儿童个人信息。</p>
+<p>当 App 功能或法律要求发生变化时，我们可能更新本政策，并同步更新页面顶部的日期。</p>
+<p>如有隐私问题或权利请求，请发送邮件至 <a href="mailto:support@nsurator.com">support@nsurator.com</a>，或访问<a href="/support.html">支持页面</a>。</p>
+</section>
+</main></div></section>
+<div class="pv-rule"></div>
+<section id="english" lang="en" class="pv">
+<div class="ph">
+  <h1 class="t">Privacy Policy</h1>
+  <p class="lead">Nsuve is an app by Nsurator. This policy explains what data Nsuve processes on Mac, iPhone, iPad, Apple TV, Vision Pro and Android: what stays on your device, and what leaves it, where it goes and how long it is kept.</p>
+  <ul class="meta"><li>Effective November 9, 2026</li><li>Last updated December 27, 2026</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#en-scope">1. Scope</a></li><li><a href="#en-device">2. What stays on your device</a></li><li><a href="#en-files">3. Files and permissions</a></li><li><a href="#en-library">4. Recognition: Nsurator Library DB and your TMDB key</a></li><li><a href="#en-reports">5. Problem reports</a></li><li><a href="#en-sources">6. NAS, media servers and cloud drives</a></li><li><a href="#en-icloud">7. Device sync and backups</a></li><li><a href="#en-other">8. Other online features</a></li><li><a href="#en-tracking">9. What we don't do, and legacy trial builds</a></li><li><a href="#en-retention">10. Retention and security</a></li><li><a href="#en-choices">11. Your choices and rights</a></li><li><a href="#en-contact">12. Children, changes and contact</a></li></ol></nav><main class="doc"><section id="en-scope">
+<h2>1. Scope</h2>
+<p>Nsuve is a film library and player made by Nsurator. This policy covers Nsuve on Mac, iPhone (including iPhone Duo), iPad, Apple TV, Vision Pro and Android. It also covers the services Nsurator runs for Nsuve (Nsurator Library DB, the problem-report service, the Baidu Netdisk authorization broker and the Guangya Drive device-code service) and the nsurator.com and nsurator.com.cn websites. "We" means Nsurator.</p>
+<p>You do not need a Nsurator account to use Nsuve.</p>
+</section>
+
+<section id="en-device">
+<h2>2. What stays on your device</h2>
+<p>Nsuve stores library information on your device, including file paths, titles and other film and TV information, people, collections, tags, ratings, favorites, notes, watch history and progress, thumbnails, caches, security-scoped bookmarks and app settings. The free version's play count is also kept only on the device. On the Mac, face features and the face library, MetricKit performance records and on-device logs also stay on the Mac; the most recent part of the log is attached only when you send a problem report. If you enable sync, some of this data also goes to your chosen service or folder. See <a href="#en-icloud">section 7</a>.</p>
+<p>Building your library, playing videos and recognizing titles do not upload your videos to Nsurator. Section 5 explains what happens to images and videos you choose to attach to reports.</p>
+<h3>Private Space</h3>
+<ul>
+<li><b>Mac</b>: Private Space is available only for files archived into the movie library; files on a NAS can't be added. Private files are moved into the hidden <code>.nsurator-private</code> area of that library. This area is hidden but <b>not encrypted</b>. When Private Space is locked, the app removes private titles, artwork and related accessibility elements from lists, search, collections, Spotlight and the interface, and keeps no readable thumbnails.</li>
+<li><b>iPhone and iPad</b>: Private Space is an <b>encrypted</b> vault (256-bit key), unlocked with Face ID (or Touch ID) or the device passcode, and opened from the card at the root of Files.</li>
+<li><b>Vision Pro</b>: Private Space only hides the videos and folders you choose on this device, and opens with Optic ID or the device passcode. Files are not moved or renamed, and they are <b>not encrypted</b>.</li>
+<li>On Apple devices, unlocking is handled by the system's Keychain and biometrics. We don't hold those credentials and can't bypass them.</li>
+<li><b>Android</b> requires a separate unlock for Private Space. Newer versions encrypt local video copies and local subtitle files in Private Space in chunks. They separately encrypt private entries stored on this device (including titles), private tags and folders, and thumbnails generated from private videos. Nsuve encrypts its automatic in-app backup snapshots. Files written to a sync folder you choose are readable. See <a href="#en-icloud">section 7</a>.</li>
+<li>Older copies are upgraded one at a time after you unlock. Some older files may remain unencrypted if space runs out or the process stops. Encryption is not guaranteed for the public library, indexes or external backups. This protection does not cover originals in your gallery or elsewhere, remote media, or copies you export or send to another device.</li>
+<li>Android Keystore on this device protects the keys. Ordinary backups exclude private content. Clearing app data, uninstalling or changing phones can make private copies unrecoverable. Keep important originals separately. To stop old backups from returning permanently deleted private items to the public library, the app keeps their item IDs locally until you clear app data.</li>
+<li>AI agents, global search and iCloud sync never reach Private Space. The Apple TV version has no Private Space.</li>
+<li>One exception: the diagnostics in a problem report you choose to send may include names and paths from Private Space; see <a href="#en-reports">section 5</a>.</li>
+<li>Another exception: the file names of NAS videos hidden on Vision Pro are still in the NAS file list that syncs to your iCloud.</li>
+</ul>
+</section>
+
+<section id="en-files">
+<h2>3. Files and permissions</h2>
+<ul>
+<li><b>Mac</b>: the app accesses only folders and files that you select or otherwise authorize through macOS. It uses that access to scan, play, organize, rename, move, archive or delete files when you request those actions. A file is never moved or deleted merely because a folder was scanned.</li>
+<li><b>iPhone, iPad and Vision Pro</b>: the app uses only the files you choose: locations you authorize in the Files app, files you import and videos you pick from Photos. Importing stores a copy, and the original stays where it was.</li>
+<li><b>Apple TV</b>: the app accesses only the media sources you add and the Mac you pair.</li>
+<li><b>Android</b> uses the system picker for the videos, audio, subtitles, folders and backups you select. It can also open files and links you send from other apps. Importing saves a copy. When you add a file in place, Nsuve tries to retain access to it so you can reopen it. Originals stay in place unless you separately confirm deletion. Android may ask you to select originals again or confirm their deletion. You can revoke permissions in system settings.</li>
+<li>On Android, network and Wi-Fi status and local multicast help find and connect to devices. Foreground services and wake locks let playback, casting, downloads, imports and backups continue when you switch apps. Notifications can show playback controls and task progress. Android performs biometric checks and returns only the result to Nsuve.</li>
+<li>Android asks for camera access when you scan a pairing code on your Mac. Nsuve reads the code on your phone without saving or uploading camera images. You can pair manually without the camera. See <a href="#en-other">section 8</a>.</li>
+<li><b>Camera</b>: used only to scan the Nsuve Link pairing code.</li>
+<li><b>Local network</b>: used for Nsuve Link, casting, finding DLNA devices and media servers on your network, and connecting to a NAS on your local network.</li>
+<li><b>Face ID, Touch ID and Optic ID</b>: the system performs the check; the app only learns whether it succeeded and never receives biometric data.</li>
+</ul>
+</section>
+
+<section id="en-library">
+<h2>4. Recognition: Nsurator Library DB and your TMDB key</h2>
+<h3>Nsurator Library DB</h3>
+<p>Online recognition is on by default, and off by default on Apple TV. To recognize a film or show, the app sends the Nsurator Library DB service:</p>
+<ul>
+<li>search text, usually the title, year and season and episode numbers worked out from the file name;</li>
+<li>an external ID when you identify a title by one (such as a TMDB, IMDb or TVDB ID), and the languages you want the information and titles in;</li>
+<li>requests for posters, stills and other images, which are also fetched through the service.</li>
+</ul>
+<p>Recognition requests exclude video files. The service runs in two regions: mainland China (<code>www.nsurator.com.cn</code>) and the United States (<code>meta-us.nsurator.com</code>). On supported Apple devices, the app uses Apple's App Attest to prove that requests come from a genuine copy of Nsuve, and receives an access token valid for 24 hours; this does not involve your Apple Account details. To prevent abuse and enforce rate limits, the service counts requests by a one-way processed identifier of Nsuve's attestation key on this device, keeps the count for up to about 9 days, and never links it to your identity or to a problem report.</p>
+<p>On a Mac where App Attest isn't available, the app gets this token with the download record signed by the App Store instead: it sends the service the download record, the device verification ID and a one-time DeviceCheck token from Apple. The download record holds no name or email address, but it does carry a download ID the App Store assigns per Apple Account. The service keeps only one-way processed values of the download ID and the device verification ID, to limit how many devices one download record can be used on, for up to 30 days, and never links them to your identity or to a problem report. For those blocked for abuse, the values are kept, and a flag is set for the device with Apple.</p>
+<p>The service does not log full request URLs, titles, tokens or raw IP addresses; access logs for information and image requests are turned off, and only errors are recorded. To enforce rate limits, the service briefly uses your IP address while it handles a request. The data comes from TMDB and Bangumi: the service queries them over its own connections (in the mainland China region, through Nsurator's own outbound relay on Cloudflare), so they don't see your device or IP address.</p>
+<p>On iPhone, iPad, Apple TV and Vision Pro, the app asks for your consent before its first online recognition. To turn online recognition off: on iPhone and iPad, turn off Recognize Online in Manage → Movie &amp; Show Info; on the Mac, set a folder's information source to Local only; on Apple TV, turn off Online Movie &amp; Show Info in Settings → Movie &amp; Show Info; on Vision Pro, turn off Recognize Online in Settings → Online Movie Info.</p>
+<p>Android asks before using Nsurator Library DB for recognition. The app checks connectivity to the two regions and sends its platform and app version to request a temporary token. Once you agree, public library items can be matched automatically. Private Space is excluded from automatic recognition. In Manage → Movie &amp; Show Info you can turn off Recognize Online or limit it to Wi-Fi.</p>
+<h3>Your own TMDB key (optional)</h3>
+<p>Only if you add a key, and the Ask setting includes TMDB (on Vision Pro, when Nsurator Library DB can't confirm a match), does the app connect to TMDB directly, sending the search text and your key. The key is stored locally in the Apple Keychain or protected by Android Keystore, never passes through Nsurator's servers and is not synced to your other devices. TMDB processes these requests under its own <a href="https://www.themoviedb.org/privacy-policy">privacy policy</a>.</p>
+</section>
+
+<section id="en-reports">
+<h2>5. Problem reports</h2>
+<h3>Mac, iPhone, iPad, Apple TV and Vision Pro</h3>
+<p>When you click Send, the report is uploaded to Nsurator's report service (<code>www.nsurator.com.cn</code>, located in mainland China). It contains the category you chose and what you wrote, the 0–3 screenshots or screen recordings you added, the device model, the app and system versions, diagnostics and the most recent part of the on-device log (a record of recent actions, such as which videos were opened, from which media source and for how long). Diagnostics and logs <b>may include the names and paths of items in Private Space</b>; credentials such as account names and passwords are filtered out. The app tells you this before you send.</p>
+<p>Reports from Apple TV and Vision Pro hold no screenshots, screen recordings or record of recent actions. Their diagnostics hold the title or file name, source, network conditions and position of the video being played (including videos in protected sources), or the state of the app, such as how many media sources you have and your membership type.</p>
+<p>The report text, device and version details, developer replies, attachment names and attachment contents are stored encrypted on the server (AES-256-GCM). Attachment contents are deleted automatically after 180 days. Encrypted attachment names, the report text, status and developer replies remain with the report in Sent Reports. The service keeps request bodies, request IDs, query parameters and raw IP addresses out of access logs.</p>
+<p>After you send a report, the app uses its request ID to check for progress and replies. The request carries no account or device identifier, and the service records when a reply is first fetched. The Sent Reports list syncs between your devices through your own iCloud; see <a href="#en-icloud">section 7</a>.</p>
+<h3>Android</h3>
+<p>When you send a report or follow-up, Nsuve sends your text, the report or follow-up ID, your device model and the app and OS versions to <code>www.nsurator.com.cn</code> in mainland China. New reports also include the category you chose.</p>
+<p>Ordinary reports include a diagnostic file with the device manufacturer. For playback issues, the file may also include the latest playback error. You can add up to three screenshots or screen recordings to each ordinary report or follow-up. Check the images, audio and text for anything you want to keep private.</p>
+<p>Reports from Private Space include only your text, the category, the report ID, your device model, the app version and the OS version. Nsuve does not add manufacturer details, diagnostic files, playback errors, screenshots or recordings. Developer replies may quote your report, so Nsuve keeps them out of Messages.</p>
+<p>If delivery is delayed, the app keeps the pending content on your device and retries. It uses the report ID to check progress and replies. Android does not sync these reports through iCloud. Sections 10 and 11 explain server retention and deletion.</p>
+<h3>iPhone and iPad, version 1.2.1 and earlier</h3>
+<p>Reports are sent by Mail to support@nsurator.com, so we receive your sending address and the sender name set in Mail. Diagnostics and the on-device playback log are attached: the playback log records which videos were opened recently, from which media source and for how long, and these may also include names from Private Space. The email is carried and stored by your email provider and ours.</p>
+<h3>Use</h3>
+<p>Reports are used only to find and fix the problem you reported, and are never made public. To have a report deleted from the server, email us with its report number.</p>
+<p id="en-report-rate">To prevent abuse, the service sets separate rate limits for reports, follow-ups, status checks and announcements. It briefly stores a value derived from the source IP address and request type, along with request timestamps. These records contain no raw IP addresses. By default, the service counts requests over the past hour and clears expired records as new requests arrive.</p>
+</section>
+
+<section id="en-sources">
+<h2>6. NAS, media servers and cloud drives</h2>
+<p>For WebDAV, SMB (direct or mounted), NFS, SFTP, Emby, Jellyfin, Plex, fnOS, Synology, QNAP, Nextcloud, DLNA / UPnP and the other sources you add, the app connects directly to the server you configure. Connection settings are stored locally; where supported, passwords and access tokens are protected by the Apple Keychain or Android Keystore. The operator of that source processes your requests under its own privacy policy.</p>
+<p>On Android, servers for the sources and links you open can receive your IP address, requested paths and the credentials needed to connect. Services such as Emby, Jellyfin and Plex may also receive a random client ID generated for this app installation, playback progress, watched status or favorite changes. Signing in with Plex contacts Plex. Other people on the network may see data sent over unencrypted connections such as HTTP. Prefer encrypted connections when available.</p>
+<h3>Cloud-drive sign-in</h3>
+<p>Cloud providers receive sign-in, folder listing and file requests and may supply temporary playback links. Your device reads files directly from the provider or its storage servers. Nsurator’s authorization services do not relay file contents. The steps they handle for Baidu Netdisk and Guangya Drive are described below.</p>
+<p>Apple devices store credentials in the system Keychain and sync them encrypted through your iCloud account if drive sync is on. Android protects passwords and tokens with the device’s Keystore and excludes them from backups and sync files. For directly authorized drives, it stores a hash of the account or drive ID to check that you reconnect the same account. Removing a source deletes its locally stored credentials.</p>
+<ul>
+<li><b>Microsoft OneDrive</b> supports personal accounts. Android uses a device code on Microsoft’s sign-in page. It requests <code>openid</code> and <code>profile</code> to identify your account and <code>offline_access</code> to keep you signed in. The only file permission requested is <code>Files.Read</code>, for listing folders, reading names, IDs and playback metadata, and obtaining temporary download links. Nsuve requests no permission to upload, edit, move or delete files. Requests go directly to Microsoft under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</li>
+<li><b>Dropbox</b> uses its official OAuth flow with PKCE for read-only access to account information, file metadata and file contents. On Android, you enter the one-time authorization code in the app.</li>
+<li><b>Google Drive</b> uses Google OAuth with PKCE and the read-only <code>drive.readonly</code> scope on Apple devices that support direct sign-in. On Android, “Google Drive and more” uses the system file picker. It grants access only to the files you select, without a Google account token or access to the whole drive.</li>
+<li><b>pCloud</b> uses its official authorization page and stores the resulting access token on Apple devices that support direct sign-in. Android connects directly over WebDAV to the US or European region you select, using the email address and password you enter.</li>
+<li>Versions that support <b>MEGA</b> sign in directly using MEGA’s official SDK.</li>
+<li><b>MagentaCLOUD, HiDrive, Koofr and kDrive</b> connect directly to the provider’s WebDAV server using your account and the required password or app password.</li>
+<li><b>Baidu Netdisk</b> uses Baidu OAuth in your browser. Nsurator’s broker (<code>www.nsurator.com.cn/oauth/baidu/</code>) processes a one-time transaction ID, verification data and the authorization result, which may contain access and refresh tokens. To renew access, the app sends the refresh token and an operation ID to the broker for new tokens. See <a href="#en-retention">section 10</a> for temporary encrypted storage during delivery and retries. The broker uses a necessary cookie only to complete authorization, never for tracking. See <a href="https://privacy.baidu.com/policy.html">Baidu’s Privacy Policy</a>.</li>
+<li><b>Guangya Drive</b> uses Nsurator’s broker (<code>www.nsurator.com.cn/oauth/guangya/device-code</code>) only to start device-code sign-in and return the code and verification address. Android sends the broker a random device ID (<code>deviceId</code>) generated for this authorization. Your device contacts Guangya directly for approval, token exchange and renewal, browsing and playback. Access and refresh tokens do not pass through the broker.</li>
+</ul>
+<p>You can revoke Nsuve's access at any time from the provider's side.</p>
+</section>
+
+<section id="en-icloud">
+<h2>7. Device sync and backups</h2>
+<h3>Device Sync on Android</h3>
+<p>Android does not use iCloud. Device Sync is off by default. After connecting Trakt or choosing a folder, you decide which options to turn on. Sync can then run when you return to the app or start it manually. It skips Private Space, trash and the Mac catalog you browse through Link. Including Emby, Jellyfin or Plex activity requires a separate choice.</p>
+<ul>
+<li><b>Trakt</b> sign-in uses your browser. Android Keystore protects the tokens on this device. With watch history and Sync Watch History Both Ways on, Nsuve exchanges TMDB or IMDb IDs, season and episode numbers, watched status, viewing times and resume points directly with Trakt for identified titles. If you separately enable live reporting, the app automatically sends title IDs and progress when playback starts, pauses or stops. It does not send videos, file names or paths. Disconnecting clears the local token and requests revocation from Trakt. You can manage previously synced records in Trakt.</li>
+<li><b>Sync Folder</b> lets you sync with other Android devices. Nsuve reads and writes JSON snapshots in the folder you select. They contain a randomly generated device identifier, a revision timestamp, file fingerprints, title match IDs, season and episode numbers and favorites. When watch history is on, they can also include watched status, viewing times, duration and progress. These files omit original file names, paths, videos and credentials, but IDs can reveal which titles you have.</li>
+</ul>
+<p><b>Nsuve does not encrypt sync files.</b> People and storage services with access to the folder can read them. Turning sync off, disconnecting the folder, deleting a title locally or moving it into Private Space leaves earlier snapshots in place. To clear them, delete the relevant files in the selected folder, including older versions.</p>
+<h3>Android backups</h3>
+<p>You can save a backup of your regular library metadata or a full backup with videos to a location you choose. Both types of new backup exclude Private Space and trash. Restore an item from trash first if you want to back it up. Existing backups remain unchanged and can still restore items they included from trash. When you share, export or save a backup to cloud storage, the app, recipient or storage service you choose can read the content you send. Keep these files secure.</p>
+<h3>iCloud sync on Apple devices</h3>
+<p>Data synced on Apple devices is kept in Nsuve's private database in your own iCloud account, which we cannot read; Apple processes iCloud data under its own privacy policy.</p>
+<ul>
+<li><b>Movie &amp; Show Info on iPhone and iPad</b>: Sync Across My Devices in Manage → Movie &amp; Show Info is on by default. It syncs recognition results, manual corrections, merged versions, how each NAS is recognized, watch progress for titles on a NAS, and the file list from each NAS's latest scan (folder and file names, sizes and dates), all encrypted and readable only by your devices. NAS addresses and passwords, Private Space, posters, your TMDB key and Ask setting are not included. You can delete them from iCloud on the same page without touching this device.</li>
+<li><b>Movies &amp; TV on the Mac</b>: Sync Across My Devices in Settings → Movies &amp; TV is also on by default. It syncs only watch progress for titles on a NAS and the file list from each NAS's latest scan, encrypted and readable only by your devices.</li>
+<li><b>Movies &amp; TV on Apple TV and Vision Pro</b>: Sync Across My Devices is also on by default (in Settings → Movie &amp; Show Info on Apple TV, in Settings → Sync on Vision Pro). It syncs the same things as on the Mac, plus which page each NAS opens to, encrypted the same way.</li>
+<li><b>Media sources</b>: a media source you add syncs through iCloud by default to your other devices on the same Apple Account, with its address, name, routes and other settings. To keep a source on this device only, turn off Sync This Source with iCloud on that source's Sync to Other Devices page. Sync Passwords Too is on by default: passwords and other sign-in details sync encrypted, readable only by your devices, and each device keeps them in its own Keychain. An SFTP private key never syncs. A cloud drive's sign-in always syncs with the drive, encrypted the same way; to stop it, turn off Sync to Other Devices for that drive. Sources saved before this feature existed also start syncing after the update, unless you turned syncing off for them.</li>
+<li><b>Sent Reports and Notifications</b>: the list of reports and which notifications you have read sync through your iCloud, with the text in encrypted fields.</li>
+</ul>
+<p>Nothing in Nsuve's private database in iCloud includes Private Space (see <a href="#en-device">section 2</a> for the exception on Vision Pro), images, diagnostics, logs or screenshots.</p>
+</section>
+
+<section id="en-other">
+<h2>8. Other online features</h2>
+<h3>Nsuve Link</h3>
+<p>To pair, your iPhone or iPad scans the code shown on the Mac and you compare 4 digits; on Apple TV and Vision Pro you only compare 6 digits. Then you click Allow on the Mac. After that, these devices read the folders, library listing and posters the Mac shares over your local network and play their videos directly; Send to Mac on the iPhone sends videos you choose to the Mac's Inbox over the local network. Devices find each other with Bonjour, connections are checked against a pinned certificate fingerprint, and everything stays on your local network with no cloud relay. Nothing in Private Space is shared.</p>
+<p><b>When you pair Android with a Mac</b>, your phone sends the device name you enter, device type and pairing public key to the Mac. Compare four digits when scanning a code or six when pairing manually, then approve on the Mac. The phone encrypts pairing credentials locally and checks the Mac’s public-key fingerprint. It reads the authorized catalog and plays originals or requests transcoding directly from the Mac over the local network. The catalog stays in memory and video does not pass through a cloud relay.</p>
+<p>If the Mac allows offline copies, you can save selected videos to Files on your phone. Send to Mac transfers a local video you select outside Private Space to the paired Mac’s Inbox with a generic file name, size and checksum. Nsuve does not separately send the original file name, path or watch history. Ending sharing or unpairing leaves completed copies on the receiving device. If you remove the pairing only on your phone, you can revoke that device in Link on the Mac.</p>
+<h3>Casting</h3>
+<p>When you choose AirPlay, Chromecast, DLNA, Roku or another supported receiver (on the Mac; AirPlay on iPhone and iPad), the selected media bytes, media information and playback-control messages may be sent over your network to the device you selected. Temporary local-server URLs or in-memory access tokens may be used during that session and expire when the session ends.</p>
+<p>When casting from Android to Chromecast or DLNA, the receiver can get the title, playback position and controls, a stream or playable URL, and the selected subtitles. The TV may open a public link directly. Your phone may also serve video or subtitles over a temporary local HTTP address. Cast only to devices you recognize on networks you trust.</p>
+<h3>People recognition (Mac)</h3>
+<p>Recognition runs on your Mac, and images and face features never leave it. You import the two model files it uses yourself; the app doesn't download them.</p>
+<h3>AI tools (Mac)</h3>
+<p>AI connections are off by default, and the built-in service is limited to the local loopback interface. If you connect a third-party AI or automation tool, only the data and actions you authorize are made available to it, and Private Space never is. Nsuve does not automatically upload your library database to any AI service, but the tool you connect may send what it receives to its own remote model; that is handled by the tool's provider under its own policy.</p>
+<h3>Announcements</h3>
+<p>On Apple devices, the app reads announcements from Nsurator's server (<code>www.nsurator.com.cn</code>, located in mainland China). The request carries your membership type (free, trial, subscription or lifetime), your App Store country or region and the kind of device, which decide the announcements you get. It carries no account or device identifier, and the server does not record it.</p>
+<p>Android automatically checks the same service for public announcements. Requests can include a cache version to fetch updates and omit membership type, store region and device ID.</p>
+<p>On all platforms, the service limits how often each IP address can request announcements. See <a href="#en-report-rate">section 5</a>.</p>
+<h3>Purchases</h3>
+<p>App Store purchases and subscriptions are processed by Apple. Nsuve receives transaction and entitlement status and stores entitlement state locally; it does not receive your full payment-card details. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+<p>At launch, and when it returns to the foreground more than an hour after the last check, the app on Apple devices reads a public purchase configuration file from the official website (<code>nsurator.com/app/nsuve-purchase.json</code>, mirrored on the China site), which sets whether the early-bird offer is on and which purchases are offered. The request carries no account information, device identifiers, purchase records or other personal data.</p>
+<h3>This website</h3>
+<p>GitHub Pages hosts nsurator.com and Alibaba Cloud hosts nsurator.com.cn. The hosts and Nsurator-operated reverse proxies may process ordinary request data, such as IP address, timestamp and user agent, for security, abuse prevention and service reliability. The site uses no analytics or tracking scripts, its fonts are served from our own site, and the language you choose is remembered only in your browser.</p>
+</section>
+
+<section id="en-tracking">
+<h2>9. What we don't do, and legacy trial builds</h2>
+<p>Nsurator does not sell personal data, show behavioral advertising, or include third-party advertising trackers or analytics SDKs. Nsuve for Apple devices is distributed only through the Mac App Store and the App Store and does not use a self-managed trial server.</p>
+<p>Some older direct-distribution or China-region trial builds of the earlier Nsurator app may send a randomly generated persistent device identifier, a device-fingerprint hash, platform and app version, and a trial token to a Nsurator authorization server solely to determine trial eligibility and prevent repeated-trial abuse. Nsuve does not.</p>
+</section>
+
+<section id="en-retention">
+<h2>10. Retention and security</h2>
+<ul>
+<li>Local data remains on your device until you delete it. Removing the app may not remove media files, library folders, backups or Keychain entries.</li>
+<li>Nsurator Library DB keeps no access logs, only the errors needed to troubleshoot the service.</li>
+<li>Problem-report attachment contents are deleted automatically after 180 days. You can ask us to delete the report and its remaining records.</li>
+<li>The Baidu Netdisk broker retains encrypted OAuth results only for delivery and retries, for up to 24 hours. It then clears the secret payloads. Minimal terminal transaction records and security logs may be retained briefly for reliability and abuse prevention.</li>
+<li>Data in iCloud stays in your own iCloud account until you delete it.</li>
+<li>Information you email us is retained as needed to resolve the request and meet legal obligations.</li>
+</ul>
+<p>We use measures such as HTTPS, the system Keychain, sandboxed helper processes, encrypted OAuth result delivery and server-side encryption of reports where applicable. No security measure is absolute, and the hidden Private Space area on the Mac is not encryption.</p>
+</section>
+
+<section id="en-choices">
+<h2>11. Your choices and rights</h2>
+<p>You can use the local library without enabling any optional online feature: turn off online recognition, connect no sources, turn off Device Sync and iCloud sync and send no reports. You may remove a configured source, revoke third-party authorization, delete local library data, clear history and caches in the app where available, or delete files in Finder or Files; on iPhone and iPad you can also delete the recognition results stored in iCloud. To have a problem report deleted from the server, email us with its report number.</p>
+<p>Depending on where you live, you may have rights to request access, correction, deletion, restriction, or information about data processed by Nsurator-operated services.</p>
+</section>
+
+<section id="en-contact">
+<h2>12. Children, changes and contact</h2>
+<p>Nsuve is a general-audience media utility and is not directed to children. We do not knowingly collect children's personal information through Nsurator-operated services.</p>
+<p>We may update this policy when app features or legal requirements change, and will update the dates at the top of this policy.</p>
+<p>For privacy questions or requests, email <a href="mailto:support@nsurator.com">support@nsurator.com</a> or visit the <a href="/en/support.html">Support page</a>.</p>
+</section>
+</main></div></section>

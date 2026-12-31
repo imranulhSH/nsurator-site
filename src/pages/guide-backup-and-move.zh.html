@@ -1,0 +1,65 @@
+{"title": "备份，以及换一台 Mac · Nsuve 使用攻略", "desc": "备份包里有什么、怎样定时备份，换 Mac 或换硬盘时怎样把整理好的资料带过去；恢复只合并，不覆盖。", "nav": "/guides/"}
+<div class="ph">
+  <p class="eb"><a href="/guides/">使用攻略</a> · 进阶</p>
+  <h1 class="t">换一台 Mac，资料跟着走</h1>
+  <p class="lead">影片可以重新拷，花时间整理出来的片名、海报、人物和合集更值得保护。Nsuve 的备份只装这些资料，不装视频本身。</p>
+  <ul class="meta"><li>约 6 分钟读完</li><li>适用 Mac</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="本篇内容"><p>本篇内容</p><ol><li><a href="#contents">备份里有什么</a></li><li><a href="#backup">做一次备份，再交给自动备份</a></li><li><a href="#move">换一台 Mac</a></li><li><a href="#merge">恢复只合并，不覆盖</a></li><li><a href="#phone">在 iPhone、iPad 上</a></li></ol></nav><main class="doc" id="main"><section id="contents">
+<h2>备份里有什么</h2>
+<p>按 <kbd>⌘,</kbd> 打开设置，选「备份与搬家」。「备份里有什么」一行把含的和不含的都列了出来。</p>
+<ul>
+<li><b>含</b>：影片资料库、海报和剧照、你改过的影视资料、人脸底库、合集与收藏、加入清单的文件夹。</li>
+<li><b>不含</b>：视频文件、TMDB 密钥、订阅与授权、预览缓存、互联的设备。私密空间默认也不含。</li>
+</ul>
+<p>所以影片所在的硬盘或文件夹，要你自己另外保管。想把私密空间也带上，打开「备份中包含私密空间」，打开时要验证一次身份。</p>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/backup-and-move-1.jpg" alt="Mac 设置里的「备份与搬家」：上次备份成功，备份位置、每周自动备份、备份中包含私密空间的开关，以及备份里含和不含的项目" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>「设置 → 备份与搬家」：上面是上次备份，中间是以后怎么备份，下面是从备份恢复。</figcaption></figure>
+<aside class="note"><strong>备份没有加密</strong><p>备份文件本身不加密，请放在只有你能打开的地方。</p></aside>
+</section>
+
+<section id="backup">
+<h2>做一次备份，再交给自动备份</h2>
+<ol class="steps">
+<li>在「以后怎么备份」里，给「备份位置」选一个文件夹，最好在另一块硬盘上。它不能和影片库是同一个位置。</li>
+<li>点「立即备份」。还没选过位置的话，会先请你选一个。</li>
+<li>做完以后，「备份现在什么情况」里会写上这次备份的时间和「成功」；点「在访达中显示」，能看到这份以 <code>.nsuvebackup</code> 结尾的备份。</li>
+<li>「自动备份」选「每天」或「每周」。Nsuve 开着的时候才会按时备一份，只保留最近 5 份。</li>
+</ol>
+<p>App 很久没打开，就不会有新的自动备份。准备大规模整理、搬动很多文件之前，先手动备一份。</p>
+</section>
+
+<section id="move">
+<h2>换一台 Mac</h2>
+<ol class="steps">
+<li>在旧 Mac 的「设置 → 备份与搬家」里点「打一个包带走…」。打包只是把资料读一遍，中途出错也不会留下半个包。</li>
+<li>把这个包和影片文件夹一起拷到新 Mac 上：移动硬盘、隔空投送、网盘都行。</li>
+<li>在新 Mac 上打开 Nsuve，第一次启动时选「从备份恢复」，或者直接双击这个包。</li>
+<li>指一下影片文件夹在哪，再合并。封面、人物、合集、收藏、播放进度，一样不少。</li>
+</ol>
+<p>只是换了一块硬盘，影片都在？在「设置 → 整理媒体库」里把影片库的位置指到新盘，Nsuve 会按文件重新对上。个别没对上的，在影片详情里点「重新链接文件」。</p>
+</section>
+
+<section id="merge">
+<h2>恢复只合并，不覆盖</h2>
+<p>不管是另一台 Mac 打的包，还是这台 Mac 自己的备份，恢复都是把备份「合并」进来：备份里有、现在没有的补回来，<b>不删任何东西</b>。在「设置 → 备份与搬家」里点「选择备份包…」，窗口会带你走完：</p>
+<ol class="steps">
+<li><b>选一个备份。</b>以前的 <code>.nsuratorbackup</code> 也能打开。</li>
+<li><b>影片在哪。</b>备份里的影片要放在这台 Mac 的影片库文件夹里。暂时找不到的不用急，合并完在影片详情里「重新链接文件」也能接上。</li>
+<li><b>看清会变成什么样。</b>Nsuve 先预演一遍，列出新增几部、两边都有几部、找不到几部。两边都改过的同一部，听改得晚的那边，另一边原来的值记在「合并细节」里。</li>
+<li><b>合并到这台 Mac。</b>个别项目写不进去时，可以「跳过这 N 项，继续」。</li>
+</ol>
+<p>如果这台 Mac 的私密空间里有东西，合并前要先解锁。不想解锁，就选「跳过私密内容」：备份里的私密内容全部跳过，不会有任何私密的东西变成公开。备份来自更新版本的 Nsuve 时，先把这台 Mac 上的 Nsuve 更新一下。</p>
+</section>
+
+<section id="phone">
+<h2>在 iPhone、iPad 上</h2>
+<p>手机有自己的「管理 → 备份与恢复」，备份格式也和 Mac 的不一样。</p>
+<ul>
+<li><b>完整备份</b>：连同存在这台设备上的视频和整理资料一起备份。私密空间默认在里面，私密部分单独加密；不想带，关掉「包含私密空间」。</li>
+<li><b>仅资料备份</b>：只有资料，不含视频，也不含私密空间。</li>
+</ul>
+<p>在新的 iPhone 或 iPad 上选「从备份文件恢复…」，用面容 ID（或触控 ID、锁屏密码）确认一次，私密空间就回来了，仍然锁着。新设备要登录同一个 Apple 账户，并打开 iCloud 钥匙串。只用 iPhone 自带的换机方式（快速开始、iCloud 云备份）时，私密空间不会跟过去。</p>
+</section>
+
+<div class="next"><h2>接下来可以读</h2><ul class="cards"><li><a href="/guides/every-screen.html"><em>观看</em><b>一份片库，六块屏</b><span>Mac、iPhone、iPad、iPhone Duo 各做什么；怎样用 Nsuve 互联在手机上看 Mac 里的片子；Pro 怎样买一次、各端通用。</span></a></li><li><a href="/guides/build-your-library.html"><em>开始使用</em><b>从文件夹到海报墙</b><span>把文件夹、外置硬盘和 NAS 加进 Nsuve，让它认出电影和剧集；用好本地 NFO 和海报，认错了怎么修，自带的 Nsurator 资料库和自己的 TMDB 密钥怎么选。</span></a></li></ul></div>
+</main></div>

@@ -1,0 +1,72 @@
+{"title": "Organize: the Inbox and Duplicates · Nsuve Guides", "desc": "On the Mac, let the Inbox recognize new downloads and archive them into your library by your rules, with Stop and Undo at hand; then use Duplicates to find spare copies and move them to the Trash.", "nav": "/guides/en/"}
+<div class="ph">
+  <p class="eb"><a href="/guides/en/">Guides</a> · Organizing</p>
+  <h1 class="t">Inbox first, then duplicates</h1>
+  <p class="lead">New downloads land in the Inbox and are archived once they're recognized. Copies you already have are compared side by side before anything goes. At every step you can see which files will move.</p>
+  <ul class="meta"><li>7 min read</li><li>For Mac</li></ul>
+</div>
+<div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#places">Your library and your Inbox</a></li><li><a href="#rules">Set your archive rules first</a></li><li><a href="#inbox">Archive from the Inbox</a></li><li><a href="#duplicates">Clear out duplicates</a></li></ol></nav><main class="doc" id="main"><section id="places">
+<h2>Your library and your Inbox</h2>
+<p>Nsuve only ever moves files in two places: your <b>library</b>, where archived films live, and your <b>Inbox</b>, where new ones land first. Most people point the Inbox at their downloads folder. Every other folder or NAS in the list is indexed and never touched.</p>
+<ol class="steps">
+<li>Open <b>Settings → Library</b> and, under <b>Where Your Videos Live</b>, choose a folder for <b>Library</b> and one for <b>Inbox</b>. Grant access when asked.</li>
+<li>Turn on <b>Update Inbox Automatically</b> and new files appear in the Inbox on their own. With it off, you can refresh by hand.</li>
+</ol>
+<p>The Inbox watches only the folder you chose, and files still downloading stay out of it: a file shows up once it's complete and its size has stopped changing.</p>
+</section>
+
+<section id="rules">
+<h2>Set your archive rules first</h2>
+<p>Before archiving, decide what archived films are called and where they go. In <b>Settings → Library</b>, scroll to <b>Archive Folder Rules</b>:</p>
+<ul>
+<li><b>Movies</b>: <b>Title (Release Year)</b> by default, for example <code>Library/Movies/Dune Part Two (2024)/Dune Part Two (2024).mkv</code>.</li>
+<li><b>TV shows</b>: <b>Show / Season</b> by default, one folder per season, with season and episode numbers like S01E03 in the file name.</li>
+<li><b>Personal videos</b>: <b>Source / Month</b> by default.</li>
+</ul>
+<p>For something else, choose <b>Custom…</b> and build a pattern from variables for the title, year, season, episode and more. Each rule shows a sample path underneath, so you can see the result before you commit.</p>
+<figure class="shot dev-mac"><img src="/guides/assets/shots/organize-and-deduplicate-1.en.jpg" alt="Archive Folder Rules in the Mac's settings: one row each for movies, TV shows and personal videos with a sample path, then the name-conflict choice and applying rules to existing videos" width="1220" height="742" loading="lazy" decoding="async"><figcaption>Archive Folder Rules in Settings → Library. Every rule comes with a sample path.</figcaption></figure>
+<p>Three more settings sit on the same page:</p>
+<ul>
+<li><b>When a Name Already Exists</b>: <b>Rename New File</b> adds a number to the new file's name and never overwrites the old one; <b>Skip Archive</b> leaves the new file in the Inbox; <b>Replace Existing File</b> puts the new one in its place.</li>
+<li><b>Re-archive After Edits</b>: when this is on and you change a title or year, the file moves to where the rules now say it belongs.</li>
+<li><b>Apply the New Rules to Existing Videos</b>: to bring older films in line with new rules, click <b>Generate Preview</b> first; it only reads and moves nothing. If the preview looks right, click <b>Confirm Move…</b>. Films in your Private Space are never moved.</li>
+</ul>
+<aside class="note"><strong>Tip</strong><p>Before moving a lot of older films, make a backup first; see <a href="/guides/en/backup-and-move.html">Backup and moving</a>.</p></aside>
+</section>
+
+<section id="inbox">
+<h2>Archive from the Inbox</h2>
+<p>Open <b>Inbox</b> in the sidebar. New films are looked up online and sorted into two lanes, with a third, <b>On Hold</b>, for what can’t be archived yet:</p>
+<ul>
+<li><b>Ready to Archive</b>: recognized with confidence and good to go.</li>
+<li><b>Needs Review</b>: guessed from the file name, close to several titles online, or already in your library. These wait for a quick look from you.</li>
+</ul>
+<ol class="steps">
+<li>Click a card. The panel on the right shows what it was recognized as, where it <b>archives to</b>, and the subtitles and NFO files that <b>move along</b> with it.</li>
+<li>If the name is wrong, edit it, or use <b>Fix Match…</b> to pick another title.</li>
+<li>For a film, click <b>Archive</b>. A whole season of a show is one card: <b>Archive Season</b> files it in one go. To archive everything that's ready, click <b>Archive All</b>.</li>
+<li>When it's done, a note confirms what was archived. Click <b>Undo</b> to take it back, or <b>View in List</b> to go and see it.</li>
+</ol>
+<p>Need to stop partway? Click <b>Stop</b>: Nsuve finishes the file it's moving and stops there; whatever already moved stays in the library. Some cards can't be archived yet, say a file is missing, access hasn't been granted, or two files claim the same episode. The card says why. You can leave those alone; they stay in the Inbox.</p>
+<aside class="note"><strong>Tip</strong><p>Videos on your iPhone can go straight into the Mac's Inbox with <b>Send to Mac</b>. It sends videos only, Nsuve needs to stay open while they transfer, and an interrupted transfer picks up where it stopped.</p></aside>
+</section>
+
+<section id="duplicates">
+<h2>Clear out duplicates</h2>
+<p>Open <b>Duplicates</b> in the sidebar. The copies of each film are grouped so you can compare them:</p>
+<ul>
+<li><b>Identical</b>: checked byte for byte; the contents are the same.</li>
+<li><b>Contents differ. Review</b>: they may carry different subtitles, audio tracks or picture quality. Look at each one before deciding; bigger or newer isn't always better.</li>
+</ul>
+<p>Each copy is marked with what will happen to it: <b>Keep</b> or <b>Will Move</b>. Click a row to change it. The one Nsuve would keep is marked <b>Suggested</b>.</p>
+<ol class="steps">
+<li>Open a group and check the full location of every copy. Make sure the one you're keeping is the one you want.</li>
+<li>Click <b>Apply Suggestion</b> for that group, or <b>Apply All Suggestions</b> for every group; the button shows how much space you'll free.</li>
+<li>Copies you move go to the system Trash first. Changed your mind? Put them back from the Trash.</li>
+</ol>
+<p>To stop seeing a group, choose <b>Ignore This Group</b>. <b>Scan Again</b> checks once more. Only copies in your library and Inbox can be moved from here.</p>
+<aside class="note"><strong>Tip</strong><p>Play the copy you kept before you empty the Trash.</p></aside>
+</section>
+
+<div class="next"><h2>Read next</h2><ul class="cards"><li><a href="/guides/en/make-a-collection.html"><em>Organizing</em><b>One theme, one list</b><span>Group films by hand, let a tag build a smart collection for you, and keep what's private in Private Space.</span></a></li><li><a href="/guides/en/backup-and-move.html"><em>Going further</em><b>New Mac, same library</b><span>What a backup holds, how to schedule one, and how to take your organized library to a new Mac or a new drive. Restoring only merges; it never overwrites.</span></a></li></ul></div>
+</main></div>

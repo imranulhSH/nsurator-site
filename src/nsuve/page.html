@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="{{lang}}" data-lang="{{code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="https://nsurator.com{{path}}">
+<link rel="alternate" hreflang="zh-Hans" href="https://nsurator.com/nsuve/">
+<link rel="alternate" hreflang="en" href="https://nsurator.com/nsuve/en/">
+<link rel="alternate" hreflang="x-default" href="https://nsurator.com/nsuve/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nsurator">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="https://nsurator.com{{path}}">
+<meta property="og:image" content="https://nsurator.com{{A}}/{{code}}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ogAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14100E">
+<link rel="icon" type="image/png" href="/home-assets/AppIcon-1024.png">
+<link rel="apple-touch-icon" href="/home-assets/AppIcon-1024.png">
+<script>
+/* language: ?lang wins, then the saved choice (shared with support / credits / privacy), else this page's own language */
+(function () {
+  var PAGE = "{{code}}", KEY = "nsurator-site-lang", want = null;
+  try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'zh' || q === 'en') want = q; } catch (e) {}
+  if (want) { try { localStorage.setItem(KEY, want); } catch (e) {} }
+  else { try { var s = localStorage.getItem(KEY); if (s === 'zh' || s === 'en') want = s; } catch (e) {} }
+  if (want && want !== PAGE && location.protocol !== 'file:') location.replace((want === 'en' ? '/nsuve/en/' : '/nsuve/') + location.search + location.hash);
+})();
+document.documentElement.classList.add('js');
+</script>
+<link rel="preload" href="{{headFont}}" as="font" type="{{headFontType}}" crossorigin>
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<a class="skip" href="#play">{{skip}}</a>
+<header class="nav">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Nsuve"><img src="/home-assets/brand/nsuve-cream.svg" width="97" height="30" alt=""></a>
+    <nav aria-label="{{navLabel}}">
+      <a href="#play">{{nPlay}}</a><a href="#sources">{{nSources}}</a><a href="#looks">{{nLooks}}</a><a href="#screens">{{nScreens}}</a><a href="#pricing">{{nPrice}}</a><a href="{{guidesHref}}">{{nGuides}}</a>
+    </nav>
+    <a class="lang" href="{{other}}" hreflang="{{otherCode}}" lang="{{otherCode}}" aria-label="{{otherName}}">{{otherLabel}}</a>
+    <a class="get" href="{{store}}">{{get}}</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top" data-n="0">
+  <div class="amb" aria-hidden="true"><i class="on" style="background-image:url({{A}}/amb-charge.webp)"></i><i style="background-image:url({{A}}/amb-cosmos-laundromat.webp)"></i><i style="background-image:url({{A}}/amb-caminandes-3.webp)"></i></div>
+  <h1>{{h1}}</h1>
+  <p class="sub">{{heroP}}</p>
+  <div class="cta"><a class="badge" href="{{store}}"><img src="/home-assets/web/{{badge}}" alt="{{badgeAlt}}" height="54"></a><p>{{plats}}</p></div>
+  <div class="trio" role="img" aria-label="{{heroAlt}}">{{heroPad}}{{heroPhone}}{{heroDuo}}</div>
+  <div class="films" role="group" aria-label="{{filmsLabel}}"><button type="button" aria-pressed="true"><span>Charge</span></button><button type="button" aria-pressed="false"><span>Cosmos Laundromat</span></button><button type="button" aria-pressed="false"><span>Caminandes</span></button></div>
+</section>
+
+<section class="scene" id="play" data-step="0">
+  <div class="pin">
+    <div class="screen">
+      <picture><source media="(max-width:700px)" srcset="{{A}}/desert-m.webp"><img src="{{A}}/desert.webp" width="2560" height="1071" alt="" loading="lazy" decoding="async"></picture>
+      <div class="fmt"><p class="file" aria-hidden="true">{{playName}}<b>.rmvb</b></p><ul>{{formats}}</ul></div>
+      <div class="cap"><p class="a">{{subA}}</p><p class="b">{{subB}}</p></div>
+    </div>
+    {{relayPhone}}
+    <div class="say s0"><h2>{{playH}}</h2><p>{{playP}}</p></div>
+    <div class="say s1"><h2>{{transH}}</h2><p>{{transP}}</p><small>{{need}}</small></div>
+    <div class="say s2"><h2>{{relayH}}</h2><p>{{relayP}}</p></div>
+  </div>
+</section>
+
+<section class="src" id="sources">
+  <div class="txt rise"><h2>{{srcH}}</h2><p class="sub">{{srcP}}</p>
+    <ul class="marks">{{marks}}</ul>
+    <p class="more">{{srcMore}}</p></div>
+  {{srcPad}}
+</section>
+
+<section class="match" id="match">
+  <div class="txt rise"><h2>{{matchH}}</h2><p class="sub">{{matchP}}</p></div>
+  <div class="shelf" aria-hidden="true">{{shelf}}</div>
+</section>
+
+<section class="looks" id="looks" data-n="0">
+  <div class="amb" aria-hidden="true"><i class="on" style="background-image:url({{A}}/amb-charge.webp)"></i><i class="light" style="background-image:url({{A}}/amb-caminandes-3.webp)"></i><i class="light" style="background-image:url({{A}}/amb-charge.webp)"></i><i style="background-image:url({{A}}/amb-cosmos-laundromat.webp)"></i></div>
+  <div class="txt rise"><h2>{{lookH}}</h2><p class="sub">{{lookP}}</p></div>
+  <div class="row">{{lookPhones}}</div>
+</section>
+
+<section class="det" id="film">
+  <img class="still" src="{{A}}/still-cosmos.webp" width="2048" height="858" alt="" loading="lazy" decoding="async">
+  <div class="txt rise"><h2>{{detH}}</h2><p class="sub">{{detP}}</p></div>
+  {{detPad}}
+</section>
+
+<section class="cal" id="calendar">
+  {{calDuo}}
+  <div class="txt rise"><h2>{{calH}}</h2><p class="sub">{{calP}}</p></div>
+</section>
+
+<section class="rep" id="year">
+  <div class="txt rise"><h2>{{repH}}</h2><p class="sub">{{repP}}</p></div>
+  <div class="pages" role="img" aria-label="{{repAlt}}">{{repPages}}</div>
+</section>
+
+<section class="mac" id="screens">
+  <div class="tabs" role="tablist" aria-label="{{macLabel}}">{{macTabs}}</div>
+  {{macPanels}}
+</section>
+
+<section class="tv" id="tv">
+  <div class="set"><div class="glass">{{tvMedia}}</div></div>
+  <div class="under"><h2>{{tvH}}</h2>{{tvTabs}}</div>
+</section>
+
+<section class="vis" id="vision">
+  {{visPanels}}
+  <div class="tabs" role="tablist" aria-label="{{visLabel}}">{{visTabs}}</div>
+</section>
+<section class="world">
+  <div class="txt rise"><h2>{{worldH}}</h2><p class="sub">{{worldP}}</p></div>
+  <ul class="places">{{places}}</ul>
+  <ul class="skies">{{skies}}</ul>
+</section>
+
+<div class="drawer">
+<section class="price" id="pricing">
+  <div class="txt"><h2>{{priceH}}</h2><p class="sub">{{priceP}}</p></div>
+  <div class="plans">
+    <article><h3>{{p1}}</h3><ul><li>{{p1a}}</li><li>{{p1b}}</li><li>{{p1c}}</li></ul><a class="btn" href="{{store}}">{{p1go}}</a></article>
+    <article class="pick"><h3>{{p2}}</h3><ul><li>{{p2a}}</li><li>{{p2b}}</li><li>{{p2c}}</li></ul><a class="btn" href="{{store}}">{{p2go}}</a></article>
+    <article><h3>{{p3}}</h3><ul><li>{{p3a}}</li><li>{{p3b}}</li><li>{{p3c}}</li></ul><a class="btn" href="{{store}}">{{p3go}}</a></article>
+  </div>
+  <p class="note">{{priceNote}}</p>
+</section>
+<section class="faq" id="faq">
+  <h2>{{faqH}}</h2>
+  <div class="qs">{{faq}}</div>
+</section>
+</div>
+
+<section class="end">
+  <div class="wall" aria-hidden="true">{{wall}}</div>
+  <h2>{{endH}}</h2>
+  <a class="badge" href="{{store}}"><img src="/home-assets/web/{{badge}}" alt="{{badgeAlt}}" height="54"></a>
+  <p>{{sys}}</p><p>{{soon}}</p>
+</section>
+</main>
+
+{{footer}}
+<script>
+{{script}}
+</script>
+</body>
+</html>
